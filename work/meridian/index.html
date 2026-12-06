@@ -1,167 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meridian Defense — Criminal Defense (Demonstration Website)</title>
-<meta name="description" content="Discreet criminal defense representation: careful preparation, clear communication and a considered strategy. A fictional firm built as a design demonstration.">
-<meta name="theme-color" content="#171A1C">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Meridian Defense — Criminal Defense (Demonstration Website)">
-<meta property="og:description" content="Discreet criminal defense representation: careful preparation, clear communication and a considered strategy. A fictional firm built as a design demonstration.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Defense | Criminal Defense</title>
+<meta name="description" content="Design sample: a law firm website with practice areas and a confidential callback form. Built by Eyad Said.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--n:#101828;--pp:#f3f1ec;--bd:#7b1e2b;--ln:#d4d0c6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--pp);color:var(--n);font:300 17px/1.75 'IBM Plex Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Libre Caslon Text',serif;font-weight:400;line-height:1.2}
+.strip{background:var(--n);color:#9aa4b8;font-size:12px;letter-spacing:.1em;padding:9px 6vw;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 6vw;border-bottom:1px solid var(--ln)}
+.logo{font:700 22px 'Libre Caslon Text',serif;letter-spacing:.12em}
+.logo small{display:block;font:400 10px 'IBM Plex Sans';letter-spacing:.35em;color:var(--bd)}
+header nav a{margin-left:30px;font-size:14px}
+.btn{display:inline-block;background:var(--bd);color:#fff;padding:14px 28px;font-size:14px;font-weight:500;letter-spacing:.04em}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:640px}
+.hero .t{padding:90px 6vw;display:flex;flex-direction:column;justify-content:center}
+.hero small{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--bd)}
+h1{font-size:clamp(38px,5vw,68px);margin:20px 0 24px}
+h1 i{color:var(--bd)}
+.hero p{max-width:500px;margin-bottom:32px;color:#46506a}
+.hero .im{background:url(https://images.unsplash.com/photo-1603644448048-28a7e5122f0a?auto=format&fit=crop&w=1200&q=70) center/cover;filter:grayscale(1) contrast(1.05)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);background:var(--n);color:#fff}
+.nums div{padding:40px 6vw 40px 3vw;border-right:1px solid #243049}
+.nums b{font:400 44px 'Libre Caslon Text',serif;display:block}
+.nums span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9aa4b8}
+section{padding:100px 6vw}
+.k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--bd)}
+h2{font-size:clamp(30px,3.8vw,50px);margin:12px 0 44px;max-width:700px}
+.prac{border-top:1px solid var(--n)}
+.row{display:grid;grid-template-columns:70px 1fr 1.4fr 40px;gap:20px;align-items:center;padding:30px 0;border-bottom:1px solid var(--ln);cursor:pointer;transition:.3s}
+.row:hover{padding-left:16px;background:#fff}
+.row span{font:italic 400 18px 'Libre Caslon Text',serif;color:var(--bd)}
+.row h3{font-size:26px}
+.row p{font-size:15px;color:#46506a}
+.row i{font-style:normal;font-size:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;background:#fff}
+.two img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.step{display:flex;gap:22px;margin-bottom:26px}
+.step b{font:italic 400 38px 'Libre Caslon Text',serif;color:var(--bd);line-height:1}
+.step p{color:#46506a;font-size:15px}
+.cb{background:var(--n);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.cb h2{color:#fff}.cb p{color:#9aa4b8}
+form{display:grid;gap:16px}
+form input,form select,form textarea{background:transparent;border:0;border-bottom:1px solid #43506b;color:#fff;padding:14px 0;font:inherit;width:100%}
+form option{color:#000}
+form button{background:var(--bd);color:#fff;border:0;padding:16px;font:500 15px 'IBM Plex Sans';cursor:pointer}
+#ok{display:none;color:#e6b8bf}
+footer{padding:36px 6vw;font-size:12px;color:#6b7590;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(20px);transition:.8s}.rv.on{opacity:1;transform:none}
+@media(max-width:860px){.hero,.two,.cb{grid-template-columns:1fr}.hero .im{min-height:300px}.nums{grid-template-columns:1fr 1fr}.row{grid-template-columns:44px 1fr 24px}.row p{grid-column:2/3;grid-row:2}header nav a:not(.btn){display:none}section{padding:64px 6vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="ann"><div class="wrap"><span>Demonstration website &middot; Meridian Defense is a fictional law firm</span><a href="privacy.html">Privacy &amp; disclaimer</a></div></div>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="index.html">Meridian<small>Defense</small></a>
-    <nav id="navlinks" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="practice-areas.html">Practice Areas</a>
-      <a href="approach.html">Our Approach</a>
-      <a href="team.html">Our Team</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <a class="btn" href="contact.html">Confidential callback</a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  </div>
-</header>
-<main id="main">
+<div class="strip">Design sample website. Meridian Defense is a fictional law firm.</div>
+<header><a class="logo" href="#">MERIDIAN<small>DEFENSE</small></a><nav><a href="#prac">Practice areas</a><a href="#how">Our approach</a><a class="btn" href="#cb">Confidential callback</a></nav></header>
+<div class="hero"><div class="t"><small>Criminal defense · By appointment</small><h1>When the stakes are high, <i>clarity matters.</i></h1><p>Discreet representation built on careful preparation, plain communication and a considered strategy from the first call.</p><div><a class="btn" href="#cb">Request a confidential callback</a></div></div><div class="im" role="img" aria-label="Stone columns of a courthouse"></div></div>
+<div class="nums"><div><b>24h</b><span>Callback window</span></div><div><b>4</b><span>Practice areas</span></div><div><b>1</b><span>Lead lawyer per case</span></div><div><b>100%</b><span>Confidential</span></div></div>
 
-<section class="hero">
-  <div class="wrap">
-    <span class="meta">Criminal defense &middot; Consultation by appointment</span>
-    <h1>When the stakes are high, clarity matters.</h1>
-    <p>Discreet criminal defense representation built around careful preparation, clear communication and a considered legal strategy.</p>
-    <div class="hero__act">
-      <a class="btn btn--gold" href="contact.html">Request a confidential callback</a>
-      <a class="btn btn--ghost" href="practice-areas.html">Practice areas</a>
-    </div>
-    <div class="hero__foot"><span>Investigations</span><span>Charges</span><span>Court representation</span><span>Appeals</span></div>
-  </div>
-</section>
+<section id="prac"><div class="k">Practice areas</div><h2 class="rv">Four areas, one standard of preparation.</h2>
+<div class="prac" id="rows"></div></section>
 
-<section class="sec">
-  <div class="wrap two">
-    <div><span class="meta meta--dark">The firm</span><h2 class="lead" style="margin-top:14px">A small firm, deliberately.</h2></div>
-    <div>
-      <p class="sub">Meridian Defense takes a limited number of matters at a time. That is a choice, not a limitation of capacity: the work is preparation, and preparation does not scale.</p>
-      <p class="sub">Clear communication begins with a careful first conversation. We will tell you what we can do, what we cannot, and what the next step is, in that order.</p>
-      <p class="sub" style="font-size:14.5px;color:#5A6164">Meridian Defense is a fictional firm. Nothing on this site is legal advice, and no attorney-client relationship is created by using it.</p>
-    </div>
-  </div>
-</section>
+<section class="two" id="how"><img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1483600516620-7254872369ae?auto=format&fit=crop&w=1000&q=70" alt="Stone columns seen from below"><div class="rv"><div class="k">Our approach</div><h2>What happens after you call.</h2><div class="step"><b>I</b><div><h3>Listen</h3><p>A private first conversation. You tell us everything, we tell you plainly where you stand.</p></div></div><div class="step"><b>II</b><div><h3>Prepare</h3><p>Evidence, witnesses and procedure reviewed before any decision is made.</p></div></div><div class="step"><b>III</b><div><h3>Represent</h3><p>One lawyer in front of you at every hearing, with regular updates in between.</p></div></div></div></section>
 
-<section class="sec sec--white">
-  <div class="wrap">
-    <span class="meta meta--dark">Practice areas</span>
-    <h2 class="lead" style="margin-top:14px">Where we are instructed.</h2>
-    <div class="plist">
-      <a href="practice-areas.html#investigations"><span class="num">01</span><h3>Criminal investigations</h3><span class="go">Read</span><p>Contact from investigators before any charge is filed.</p></a>
-      <a href="practice-areas.html#charges"><span class="num">02</span><h3>Criminal charges</h3><span class="go">Read</span><p>Understanding what has been alleged and what happens next.</p></a>
-      <a href="practice-areas.html#court"><span class="num">03</span><h3>Court representation</h3><span class="go">Read</span><p>Appearances, hearings and trial preparation.</p></a>
-      <a href="practice-areas.html#appeals"><span class="num">04</span><h3>Appeals</h3><span class="go">Read</span><p>Review of a decision that has already been made.</p></a>
-      <a href="practice-areas.html#consultation"><span class="num">05</span><h3>Initial legal consultation</h3><span class="go">Read</span><p>A first, bounded conversation about the position.</p></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--dark">
-  <div class="wrap">
-    <span class="meta">The approach</span>
-    <h2 class="lead" style="margin-top:14px">Preparation is the strategy.</h2>
-    <div class="cols">
-      <article><span class="num">01</span><h3>Read everything</h3><p>Before advice, the file. Statements, notices, dates and procedure, in order, with the gaps written down.</p></article>
-      <article><span class="num">02</span><h3>Say what is known</h3><p>We distinguish what is established from what is alleged, and we do not fill the difference with optimism.</p></article>
-      <article><span class="num">03</span><h3>Then act</h3><p>A dated plan: what happens next, who does it, and what it depends on. Reviewed as the matter moves.</p></article>
-    </div>
-    <div style="margin-top:34px"><a class="btn btn--ghost" href="approach.html">How we work</a></div>
-  </div>
-</section>
-
-<section class="sec sec--black">
-  <div class="wrap">
-    <span class="meta">Confidential case urgency checker</span>
-    <h2 class="lead" style="margin-top:14px;max-width:24ch">Four questions. No case details.</h2>
-    <p class="sub" style="margin-top:16px;max-width:62ch">A short intake flow that identifies the right next contact route. It runs in the browser, collects nothing about the case itself, and gives no legal assessment.</p>
-
-<section class="checker" data-case-checker aria-label="Confidential case urgency checker">
-  <div class="checker__privacy">
-    <strong style="color:#F1EEE8">Read this first.</strong> This checker runs entirely in your browser. Nothing you select is sent, saved or stored, and no information is written to this site, its address or your device. Do not enter names, allegations, documents or any detail about a case. It does not assess your case and it is not legal advice. If immediate danger is involved, contact your local emergency services.
-  </div>
-  <div class="checker__progress" aria-hidden="true"><span data-on="true"></span><span></span><span></span><span></span></div>
-  <section class="checker__step" data-step="1"></section>
-  <section class="checker__step" data-step="2" hidden></section>
-  <section class="checker__step" data-step="3" hidden></section>
-  <section class="checker__step" data-step="4" hidden></section>
-  <section class="checker__review" data-review hidden></section>
-  <div data-done hidden>
-    <span style="font:700 9.5px/1.6 var(--num);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)">Demonstration complete</span>
-    <h3 tabindex="-1">This is where the request would be prepared.</h3>
-    <p class="sub" style="font-size:15.5px">On a live firm's site, these four answers would be handed to an intake coordinator. Here nothing was transmitted, no attorney has received anything, and no appointment exists. Your answers have been cleared from this page.</p>
-    <div class="checker__nav"><button type="button" class="btn btn--ghost" data-restart>Start again</button><a class="btn btn--gold" href="practice-areas.html">Read the practice areas</a></div>
-  </div>
-  <p class="err" role="status" aria-live="polite"></p>
-</section>
-<noscript>
-  <div class="notice" style="margin-top:24px">
-    <p><strong>The checker needs JavaScript.</strong> Without it, use the practice-area pages and the contact page. The same privacy rules apply: do not send case documents or sensitive details.</p>
-    <p style="margin:0">If immediate danger is involved, contact your local emergency services. This site offers no legal services and cannot respond to a request.</p>
-  </div>
-</noscript>
-
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <span class="meta meta--dark">The team</span>
-    <h2 class="lead" style="margin-top:14px">Three people, one file at a time.</h2>
-    <div class="team">
-      <article><div class="port" role="img" aria-label="Portrait placeholder"></div><div class="b"><h3>Nadia Fahmy</h3><span class="role">Fictional attorney &middot; Partner</span><p>Investigations and pre-charge representation. Twenty years of practice in the story of this firm.</p></div></article>
-      <article><div class="port" role="img" aria-label="Portrait placeholder"></div><div class="b"><h3>Omar Selim</h3><span class="role">Fictional attorney &middot; Partner</span><p>Court representation and trial preparation, with a background in evidence-heavy matters.</p></div></article>
-      <article><div class="port" role="img" aria-label="Portrait placeholder"></div><div class="b"><h3>Layla Mansour</h3><span class="role">Fictional attorney &middot; Associate</span><p>Appeals and legal research, and the first point of contact for new enquiries.</p></div></article>
-    </div>
-    <p style="margin-top:22px;font:700 9px/1.8 var(--num);letter-spacing:.14em;text-transform:uppercase;color:#5A6164">All three profiles are fictional. No bar membership, qualification, registration or case result is claimed.</p>
-  </div>
-</section>
-
-<section class="sec sec--white">
-  <div class="wrap">
-    <span class="meta meta--dark">Questions</span>
-    <h2 class="lead" style="margin-top:14px">Before you call.</h2>
-    <div class="faq">
-      <details><summary>What should I say in a first call?</summary><p>The general situation, any date you have been given, and how to reach you. Do not read out documents or detailed accounts on a first call; that comes later, with a proper file.</p></details>
-      <details><summary>Does contacting the firm create a lawyer-client relationship?</summary><p>No. On this site nothing is transmitted at all. In a real firm, a relationship begins only after a conflict check and a written engagement.</p></details>
-      <details><summary>What is a conflict check?</summary><p>A check that the firm has no existing relationship that would prevent it acting for you. It happens before any substantive discussion and it is normal.</p></details>
-      <details><summary>Can you tell me the outcome of my case?</summary><p>No. No one can, honestly, before the file is read. What can be given is an assessment of the position, the procedure and the range of realistic next steps.</p></details>
-      <details><summary>Is this a real law firm?</summary><p>No. Meridian Defense is a fictional firm created for a design portfolio. No legal services are offered and no one will reply.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec"><div class="wrap"><div class="cta">
-  <div><span class="meta">Confidential callback</span><h2 style="margin-top:12px">A first conversation, in confidence.</h2><p>Tell us how to reach you and when. We will not ask for case documents through this website.</p></div>
-  <div><a class="btn btn--gold" href="contact.html">Request a callback</a></div>
-</div></div></section>
-
-</main>
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <div class="fbrand">Meridian Defense</div>
-        <p style="max-width:40ch">Discreet criminal defense representation built around careful preparation, clear communication and a considered legal strategy. Meridian Defense is a fictional firm created for a design portfolio; no legal services are offered.</p>
-      </div>
-      <div><h4>Firm</h4><a href="practice-areas.html">Practice areas</a><a href="approach.html">Our approach</a><a href="team.html">Our team</a><a href="contact.html">Contact</a></div>
-      <div><h4>Legal</h4><a href="privacy.html">Privacy &amp; disclaimer</a><span style="display:block;padding:3px 0">Nothing on this site is legal advice.</span></div>
-    </div>
-    <div class="fnote"><span>&copy; 2026 Meridian Defense &middot; fictional firm, demonstration only</span><span>Design &amp; build: Eyad Said</span></div>
-  </div>
-</footer>
-<script src="main.js?v=2" defer></script>
+<section class="cb" id="cb"><div><div class="k" style="color:#d68c97">Contact</div><h2>Request a confidential callback.</h2><p>Demo form. Nothing is sent or stored.</p></div>
+<form id="f"><input required placeholder="Name"><input required type="tel" placeholder="Phone"><select><option>Investigations</option><option>Charges</option><option>Court representation</option><option>Appeals</option></select><textarea rows="3" placeholder="Anything we should know (optional)"></textarea><button>Request callback</button><div id="ok">Request captured (demo only).</div></form></section>
+<footer><span>Meridian Defense is fictional · Design sample by Eyad Said</span><a href="https://eyadsaid-portfolio.github.io/">Back to portfolio</a></footer>
+<script>
+(function(){
+var P=[['01','Investigations','Early advice when you are contacted, questioned or under review.'],['02','Charges','Assessing the case against you and the strongest line of defense.'],['03','Court representation','Trial preparation and advocacy at every hearing.'],['04','Appeals','Reviewing verdicts and sentences for grounds to challenge.']];
+var r=document.getElementById('rows');
+P.forEach(function(p){var d=document.createElement('div');d.className='row rv';d.innerHTML='<span>'+p[0]+'</span><h3>'+p[1]+'</h3><p>'+p[2]+'</p><i>→</i>';d.onclick=function(){location.hash='cb'};r.appendChild(d)});
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').style.display='block'};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
 </body>
 </html>
