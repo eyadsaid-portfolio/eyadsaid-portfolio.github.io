@@ -69,6 +69,20 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 .rv.on{opacity:1;transform:none}
 @media(max-width:860px){.hero,.about{grid-template-columns:1fr}.layers,.cases{grid-template-columns:1fr}.hero{padding-top:50px}nav div a:nth-child(n+3){display:none}.term pre{font-size:12px;min-height:290px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#rain{display:none}}
+
+.cs{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cs img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.cs .bd{padding:36px}
+.cs ul{list-style:none;margin:18px 0 22px}
+.cs li{padding:9px 0;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.cs li b{color:var(--tx);font-weight:500}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proc div{border-top:2px solid var(--ac);padding-top:16px}
+.proc b{font:600 12px 'JetBrains Mono';color:var(--ac)}
+.proc h3{font-size:20px;margin:6px 0}
+.proc p{color:var(--mut);font-size:15px}
+.contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:860px){.cs,.proc{grid-template-columns:1fr}.cs .bd{padding:24px}}
 </style>
 </head>
 <body>
@@ -123,6 +137,13 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 
 </div></div></section>
 
+<section><div class="wrap"><h2 class="rv">Case study: Haidy Travel</h2>
+<p class="sub rv">A real business site I built and run: how a trip company takes bookings without a booking system.</p>
+<div class="cs rv"><img loading="lazy" src="img/work-haidy.jpg" alt="Haidy Travel website"><div class="bd"><div class="tag">// real project</div><h3 style="font-size:28px">Trips from Cairo, Alexandria and Mansoura</h3>
+<ul><li><b>The problem.</b> Customers asked the same questions by message: prices per city, pickup points, what is included.</li><li><b>What I built.</b> Trip cards, itineraries, a price calculator by departure city, pickup points, and a booking form.</li><li><b>How booking works.</b> The form prepares a WhatsApp message with every detail filled in, so the customer only taps send.</li><li><b>Stack.</b> HTML, CSS and JavaScript, Arabic right-to-left, mobile first, hosted on GitHub Pages.</li></ul>
+<a class="btn p" href="https://haidytravel.github.io" target="_blank" rel="noopener">Open the live site</a></div></div></div></section>
+<section><div class="wrap"><h2 class="rv">How a project runs</h2><p class="sub rv">Four steps, one person, no hand-offs.</p>
+<div class="proc"><div class="rv"><b>01</b><h3>Brief</h3><p>What the business does, who the customers are, what the site must make happen.</p></div><div class="rv"><b>02</b><h3>Design</h3><p>Layout and content agreed with you before any code is written.</p></div><div class="rv"><b>03</b><h3>Build</h3><p>Front end, back end and forms written by hand and tested on a phone.</p></div><div class="rv"><b>04</b><h3>Launch</h3><p>Domain, hosting and go-live, then fixes after the site is in use.</p></div></div></div></section>
 <section id="about"><div class="wrap about">
 <img class="rv" src="img/eyad.jpg" alt="Eyad Said" loading="lazy">
 <div class="rv"><h2>Hi, I'm Eyad.</h2>
@@ -130,7 +151,7 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 <p>I write the code by hand, in Arabic and English, and I stay on the project from the first sketch to the day it goes live.</p></div>
 </div></section>
 
-<section id="contact"><div class="wrap"><div class="cta rv"><h2>Need a website built properly?</h2><p class="sub" style="margin:0 auto 28px">Tell me what the business does and I will tell you what it needs.</p><a class="btn p" href="https://t.me/+201207304628">Message me</a><a class="btn" href="tel:+201207304628">Call +20 120 730 4628</a></div></div></section>
+<section id="contact"><div class="wrap"><div class="cta rv"><h2>Need a website built properly?</h2><p class="sub" style="margin:0 auto 28px">Tell me what the business does and I will tell you what it needs.</p><div class="contact"><a class="btn p" href="https://t.me/+201207304628">Message on Telegram</a><a class="btn" href="tel:+201207304628">Call +20 120 730 4628</a><a class="btn" href="mailto:monerzakareya@gmail.com">monerzakareya@gmail.com</a></div><p class="sub" style="margin:22px auto 0">Based in Alexandria, Egypt. Working in Arabic and English.</p></div></div></section>
 </main>
 <footer>© 2026 Eyad Said · Full-stack web developer · Alexandria, Egypt</footer>
 <script>
