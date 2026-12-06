@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a Viewing — VELA</title>
+<meta name="description" content="Reserve a viewing at the VELA sales gallery or walk either site by appointment. Demonstration form.">
+<meta name="theme-color" content="#263F35">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reserve a Viewing — VELA">
+<meta property="og:description" content="Reserve a viewing at the VELA sales gallery or walk either site by appointment. Demonstration form.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Vela</a>
+    <nav id="navlinks" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="developments.html">Developments</a>
+      <a href="residences.html">Residences</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="contact.html" aria-current="page">Enquire</a>
+    </nav>
+    <a class="btn btn--gold" href="contact.html">Reserve a viewing</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="phero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Enquire</span></nav>
+  <h1>Reserve a viewing.</h1>
+  <p>The sales gallery in New Cairo, or a walk of either site by appointment.</p>
+</div></section>
+
+<section class="sec"><div class="wrap contactgrid">
+  <div>
+    <form class="form" id="viewing" novalidate>
+      <p id="parcelNote" hidden style="font:700 10px/1.6 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#AD9568;margin:0"></p>
+      <div class="row">
+        <div class="field"><label for="vname">Full name</label><input id="vname" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="vphone">Phone</label><input id="vphone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="vemail">Email</label><input id="vemail" type="email" autocomplete="email" required></div>
+      <div class="row">
+        <div class="field"><label for="parcel">Parcel or development</label>
+          <select id="parcel">
+            <option value="A">VELA East &mdash; Parcel A</option>
+            <option value="B">VELA East &mdash; Parcel B</option>
+            <option value="C">VELA East &mdash; Parcel C</option>
+            <option value="D">VELA East &mdash; Parcel D</option>
+            <option value="coast">VELA Coast</option>
+            <option value="any">Not sure yet</option>
+          </select>
+        </div>
+        <div class="field"><label for="vdate">Preferred date</label><input id="vdate" type="date"></div>
+      </div>
+      <div class="field"><label for="vnotes">Notes</label><textarea id="vnotes" rows="4" placeholder="Budget range, timing, whether you are buying to live in or to invest."></textarea></div>
+      <label class="check"><input type="checkbox" id="vconsent" required> I understand this is a demonstration website: nothing is sent and no viewing is booked.</label>
+      <p class="err" id="verr" role="status" aria-live="polite"></p>
+      <div><button class="btn" type="submit">Request a viewing</button></div>
+    </form>
+    <div class="panel" id="vdone" hidden tabindex="-1" style="border-color:#263F35;background:#DDE6DF">
+      <h3 style="font-family:Georgia,serif;font-size:22px;margin-bottom:10px">Request prepared</h3>
+      <p style="font-size:14.5px;color:#3B4642">On a live development site this is where the enquiry would leave. Here nothing is transmitted and no appointment exists.</p>
+      <p style="font-size:14px;margin:0"><strong>Captured:</strong> <span id="vsum"></span></p>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h3 style="font-family:Georgia,serif;font-size:20px;margin-bottom:12px">Sales gallery</h3>
+      <dl>
+        <dt>Location</dt><dd>New Cairo, Egypt (illustrative)</dd>
+        <dt>Hours</dt><dd>Sun&ndash;Thu, 10:00&ndash;19:00</dd>
+        <dt>Telephone</dt><dd>+20 100 000 0000</dd>
+        <dt>Email</dt><dd>sales@veladevelopments.example</dd>
+        <dt>Viewing</dt><dd>About one hour, two show units</dd>
+      </dl>
+    </div>
+    <p style="margin-top:18px;font-size:12.5px;color:#8A9189;border-left:2px solid #AD9568;padding-left:12px">VELA Developments is a fictional developer. This site is a portfolio demonstration and does not sell property.</p>
+  </div>
+</div></section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">Vela</div>
+        <p style="max-width:34ch">Design-led residential development in New Cairo and along the North Coast. This is a demonstration website built as a portfolio project; VELA Developments is a fictional developer and every figure shown is illustrative.</p>
+      </div>
+      <div><h4>Developments</h4><a href="developments.html">VELA East</a><a href="developments.html#coast">VELA Coast</a><a href="residences.html">Residences</a></div>
+      <div><h4>Practice</h4><a href="architecture.html">Architecture</a><a href="contact.html">Enquire</a></div>
+      <div><h4>Sales gallery</h4><span style="display:block;padding:4px 0">New Cairo, Egypt</span><span style="display:block;padding:4px 0">Sun&ndash;Thu, 10:00&ndash;19:00</span></div>
+    </div>
+    <div class="fnote"><span>&copy; 2026 VELA Developments. Fictional business, demonstration only.</span><span>Design &amp; build: Eyad Said</span></div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
