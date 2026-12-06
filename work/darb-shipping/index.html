@@ -276,6 +276,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
+<div style="background:#0d1a24;color:#f4a300;text-align:center;font:600 13px system-ui,sans-serif;padding:8px 12px">عينة تصميم لشركة نقل وهمية. الأسماء والأرقام مش حقيقية.</div>
 <header class="head">
   <div class="container head-in">
     <a class="brand" href="#top" aria-label="الدرب السريع، الصفحة الرئيسية">
@@ -291,7 +292,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     <div class="head-act">
       <a class="head-tel" href="#quote" data-tel="landline">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4-2 1.3a12 12 0 0 0 5.6 5.6l1.3-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>
-        <bdi data-cfg="landline">+20 3 400 0000</bdi>
+        <bdi data-cfg="landline">رقم تجريبي</bdi>
       </a>
       <a class="btn sm" href="#quote">اطلب عرض سعر</a>
       <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
@@ -334,7 +335,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
         <a class="btn" href="#quote">اطلب عرض سعر<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5 7 12l6.5 6.5"/></svg></a>
         <a class="btn ghost" href="#tracking">تتبع شحنة</a>
       </div>
-      <p class="hero-tel">للاستفسار المباشر: <a href="#quote" data-tel="landline"><bdi data-cfg="landline">+20 3 400 0000</bdi></a> <span aria-hidden="true">·</span> <bdi data-cfg="hours">السبت – الخميس، 8 ص – 6 م</bdi></p>
+      <p class="hero-tel">للاستفسار المباشر: <a href="#quote" data-tel="landline"><bdi data-cfg="landline">رقم تجريبي</bdi></a> <span aria-hidden="true">·</span> <bdi data-cfg="hours">السبت – الخميس، 8 ص – 6 م</bdi></p>
     </div>
   </div>
 </section>
@@ -580,9 +581,9 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       </div>
       <div>
         <h4>تواصل</h4>
-        <a class="f-tel" href="#quote" data-tel="landline"><bdi data-cfg="landline">+20 3 400 0000</bdi></a>
+        <a class="f-tel" href="#quote" data-tel="landline"><bdi data-cfg="landline">رقم تجريبي</bdi></a>
         <p><a href="#" data-wa="أهلاً، عايز أستفسر عن نقل شحنة للشركات">واتساب المبيعات</a></p>
-        <p><a data-mail="email" href="#"><bdi data-cfg="email">sales@example.com</bdi></a></p>
+        <p><a data-mail="email" href="#"><bdi data-cfg="email">demo@example.com</bdi></a></p>
       </div>
       <div>
         <h4>مواعيد العمل</h4>
@@ -591,8 +592,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       </div>
     </div>
     <div class="f-legal">
-      <span>سجل تجاري <bdi data-cfg="registration">000000</bdi></span>
-      <span>بطاقة ضريبية <bdi data-cfg="taxId">000-000-000</bdi></span>
+      <span>سجل تجاري <bdi data-cfg="registration">عينة تصميم</bdi></span>
+      <span>بطاقة ضريبية <bdi data-cfg="taxId">عينة تصميم</bdi></span>
       <span>© <bdi class="num" id="year">2026</bdi> <bdi data-cfg="legalName">الدرب السريع للنقل والتخزين</bdi></span>
     </div>
   </div>
@@ -603,33 +604,30 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   <span>واتساب</span>
 </a>
 
-<noscript><div class="container" style="padding:16px 24px;background:#fff4d6;color:#16232e;font-weight:700">جدول المسارات ونموذج الطلب محتاجين JavaScript. للاستفسار: <bdi>+20 3 400 0000</bdi></div></noscript>
+<noscript><div class="container" style="padding:16px 24px;background:#fff4d6;color:#16232e;font-weight:700">جدول المسارات ونموذج الطلب محتاجين JavaScript. للاستفسار: <bdi>رقم تجريبي</bdi></div></noscript>
 <!-- السكريبت في src/pageScript.ts: الهوست بيمنع السكريبت المضمّن. نفس الكود بالظبط. -->
 
 <script>
 (function(){
 
-/* ==========================================================================
-   CONFIG: كل بيانات الشركة هنا. عدّل القيم وامسح علامة TODO، وخلاص.
-   مفيش أي قيمة تانية في الصفحة بتتكرر برة الكائن ده، فمستحيل تلاقي رقمين متضاربين.
-   ========================================================================== */
+
 var CONFIG = {
   name: "الدرب السريع",
   legalName: "الدرب السريع للنقل والتخزين",
-  landline: "+20 3 400 0000",        /* TODO: رقم الأرضي الفعلي */
-  landlineDial: "+2034000000",       /* TODO: نفس الرقم بصيغة الاتصال */
-  whatsapp: "201000000000",          /* TODO: واتساب المبيعات بالصيغة الدولية بدون + */
-  email: "sales@example.com",        /* TODO: إيميل المبيعات */
+  landline: "رقم تجريبي",        
+  landlineDial: "+2034000000",       
+  whatsapp: "",          
+  email: "demo@example.com",        
   hours: "السبت – الخميس، 8 ص – 6 م",
-  registration: "000000",            /* TODO: رقم السجل التجاري */
-  taxId: "000-000-000",              /* TODO: رقم البطاقة الضريبية */
-  fleet: { trucks: 42, warehouseM2: 9600, years: 11 },   /* TODO: أرقام التشغيل الفعلية */
-  branches: [                        /* TODO: عناوين الفروع الفعلية، وmapUrl اختياري */
+  registration: "عينة تصميم",            
+  taxId: "عينة تصميم",              
+  fleet: { trucks: 42, warehouseM2: 9600, years: 11 },   
+  branches: [                        
     { city: "القاهرة", address: "المنطقة الصناعية، مدينة 6 أكتوبر", mapUrl: "" },
     { city: "الإسكندرية", address: "طريق الحرية، العامرية", mapUrl: "" },
     { city: "أسيوط", address: "المنطقة الصناعية، أسيوط الجديدة", mapUrl: "" }
   ],
-  lanes: [                           /* TODO: المسارات ومدد العبور والمعدات الفعلية */
+  lanes: [                           
     { from: "القاهرة",      to: "الإسكندرية", days: 1, equipment: "تريلا 40 قدم" },
     { from: "القاهرة",      to: "بورسعيد",    days: 1, equipment: "نقل ثقيل 18 طن" },
     { from: "القاهرة",      to: "السخنة",     days: 1, equipment: "تريلا 40 قدم" },
@@ -639,9 +637,9 @@ var CONFIG = {
     { from: "القاهرة",      to: "مرسى مطروح", days: 2, equipment: "عربية مبردة" },
     { from: "الإسكندرية",   to: "أسوان",      days: 3, equipment: "تريلا 40 قدم" }
   ],
-  parcels: { local: 45, domestic: 70 },   /* TODO: أسعار الطرود الحالية */
-  quoteEndpoint: "",   /* TODO: رابط استقبال الطلبات (POST JSON). فاضي = الطلب بيتبعت على واتساب */
-  trackApi: ""         /* TODO: رابط التتبع: GET ?code=XXX يرجّع {status, note, history:[{label, at}]} */
+  parcels: { local: 45, domestic: 70 },   
+  quoteEndpoint: "",   
+  trackApi: ""         
 };
 
 /* أسماء ملفات الفيديو والبوستر في مجلد الصفحة نفسه. سيبها فاضية لو مش موجودة. */
@@ -661,7 +659,7 @@ var HERO = {
     });
   }
   function n(x) { return Number(x).toLocaleString("en-US"); }
-  function wa(text) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text); }
+  function wa(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
   /* الملفات بتتخدم من نفس أصل الصفحة. لو الصفحة بتتعرض تحت تصريح مؤقت (lease) بنمرّره مع الملف. */
   function asset(name) {
     if (!name) return "";
@@ -678,7 +676,7 @@ var HERO = {
     var v = CONFIG[el.getAttribute("data-cfg")];
     if (v != null && v !== "") el.textContent = v;
   });
-  $$("[data-tel]").forEach(function (a) { a.setAttribute("href", "tel:" + CONFIG.landlineDial); });
+  $$("[data-tel]").forEach(function (a) { a.setAttribute("href", "#quote"); });
   $$("[data-mail]").forEach(function (a) {
     a.setAttribute("href", "mailto:" + CONFIG.email);
   });
