@@ -12,12 +12,12 @@
 html{scroll-behavior:smooth}
 body{background:var(--k);color:var(--st);font:300 16px/1.7 Archivo,sans-serif}
 a{color:inherit;text-decoration:none}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;mix-blend-mode:difference;color:#fff}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;color:#fff;background:linear-gradient(180deg,rgba(12,12,13,.7),transparent)}
 header b{font:800 22px Archivo;letter-spacing:.5em}
 header nav a{margin-left:32px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:flex-end;background:url(https://images.unsplash.com/photo-1758448511320-05d7d28f4298?auto=format&fit=crop&w=1800&q=70) center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c0c0d 2%,rgba(12,12,13,.15) 60%)}
-.hero div{position:relative;z-index:2;padding:0 4vw 8vh;width:100%}
+.hero>div{position:relative;z-index:2;padding:0 4vw 8vh;width:100%}
 .hero h1{font:500 clamp(54px,11vw,180px)/.9 'Bodoni Moda',serif;color:#fff;letter-spacing:-.03em}
 .hero h1 i{color:var(--g)}
 .hero p{max-width:460px;margin-top:26px;font-size:17px}
