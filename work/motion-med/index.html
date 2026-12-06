@@ -1,204 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motion / Med — Specialist Movement Rehabilitation</title>
-<meta name="description" content="A specialist orthopaedic and physiotherapy clinic: assessment-led rehabilitation for athletes, office workers and post-surgery patients. Demonstration website.">
-<meta name="theme-color" content="#172C31">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Motion / Med — Specialist Movement Rehabilitation">
-<meta property="og:description" content="A specialist orthopaedic and physiotherapy clinic: assessment-led rehabilitation for athletes, office workers and post-surgery patients. Demonstration website.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MedicalClinic","name":"Motion / Med","description":"Specialist movement rehabilitation clinic. Demonstration website.","address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"disclaimer":"Fictional business created for a design portfolio. Not an operating medical service."}
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion / Med | Orthopaedic and Movement Clinic</title>
+<meta name="description" content="Design sample: an orthopaedic and rehabilitation clinic website with assessment booking. Built by Eyad Said.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bl:#0b5fff;--nv:#0a1b3d;--bg:#f4f7fb;--w:#fff;--mut:#5b6a85;--ln:#dde4f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.65 Manrope,sans-serif;color:var(--nv);background:var(--w)}
+a{color:inherit;text-decoration:none}
+.bar{background:var(--nv);color:#b9c6e2;font-size:13px;text-align:center;padding:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--ln);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);z-index:9}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--bl);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+header nav a{margin-left:26px;font-size:14px;font-weight:500;color:var(--mut)}
+.cta{background:var(--bl);color:#fff!important;padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.hero .l{padding:80px 5vw;display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;background:#dfe9ff;color:var(--bl);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+h1{font-size:clamp(38px,5vw,68px);line-height:1.04;font-weight:800;letter-spacing:-.03em}
+h1 span{color:var(--bl)}
+.hero p{color:var(--mut);margin:22px 0 30px;max-width:480px;font-size:18px}
+.hero .r{background:url(https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=1200&q=70) center/cover;position:relative}
+.stat{position:absolute;left:-40px;bottom:50px;background:#fff;border-radius:16px;padding:20px 26px;box-shadow:0 20px 50px rgba(10,27,61,.2);display:flex;gap:26px}
+.stat b{font-size:30px;font-weight:800;color:var(--bl);display:block;line-height:1}
+.stat span{font-size:12px;color:var(--mut)}
+section{padding:90px 5vw}
+.k{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--bl);text-transform:uppercase}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;margin:10px 0 40px;max-width:640px;line-height:1.1}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.area{border:1px solid var(--ln);border-radius:18px;padding:26px;transition:.25s;background:#fff;cursor:pointer}
+.area:hover,.area.on{border-color:var(--bl);box-shadow:0 14px 40px rgba(11,95,255,.14);transform:translateY(-4px)}
+.area .ic{width:46px;height:46px;border-radius:13px;background:#e8efff;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.area h3{font-size:19px;margin-bottom:6px}
+.area p{font-size:14px;color:var(--mut)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;background:var(--bg)}
+.split img{width:100%;border-radius:22px;aspect-ratio:4/3;object-fit:cover}
+.steps li{list-style:none;display:flex;gap:18px;margin-bottom:26px}
+.steps b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--nv);color:#fff;display:grid;place-items:center}
+.steps h3{font-size:18px}.steps p{color:var(--mut);font-size:15px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dr{border-radius:20px;overflow:hidden;border:1px solid var(--ln)}
+.dr img{width:100%;aspect-ratio:1;object-fit:cover}
+.dr div{padding:20px}
+.dr small{color:var(--bl);font-weight:700}
+.book{background:var(--nv);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.book h2{color:#fff}.book p{color:#a9b8d6}
+form{background:#fff;color:var(--nv);padding:30px;border-radius:20px;display:grid;gap:14px}
+form input,form select{width:100%;padding:14px;border:1px solid var(--ln);border-radius:12px;font:inherit}
+form button{background:var(--bl);color:#fff;border:0;padding:15px;border-radius:12px;font:700 16px Manrope;cursor:pointer}
+#ok{display:none;color:#0a8a4a;font-weight:700}
+footer{padding:36px 5vw;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.on{opacity:1;transform:none}
+@media(max-width:860px){.hero,.split,.book{grid-template-columns:1fr}.hero .r{min-height:320px}.stat{left:14px;right:14px;bottom:14px;gap:14px}.areas,.team{grid-template-columns:1fr 1fr}header nav a:not(.cta){display:none}}
+@media(max-width:520px){.areas,.team{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="strip"><div class="wrap"><span>Demonstration clinic website &middot; not an operating medical service</span><span>Appointments: <a href="appointment.html">request an assessment</a></span></div></div>
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="index.html"><span>M</span>Motion <em>/</em> Med</a>
-    <nav class="nav__links" id="navlinks" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="treatments.html">Treatments</a>
-      <a href="approach.html">Our approach</a>
-      <a href="team.html">Team</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <a class="btn" href="appointment.html">Book an assessment</a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  </div>
-</header>
-<main id="main">
+<div class="bar">Design sample website. Motion / Med is a fictional clinic, not an operating medical service.</div>
+<header><a class="logo" href="#"><i>M</i>Motion / Med</a><nav><a href="#areas">Treatments</a><a href="#how">How it works</a><a href="#team">Team</a><a class="cta" href="#book">Book an assessment</a></nav></header>
 
-<section class="hero">
-  <div class="wrap hero__grid">
-    <div>
-      <span class="label">Specialist movement rehabilitation</span>
-      <h1>Move better. <b>Recover</b> with confidence.</h1>
-      <p>A clinic built around assessment first: we look at how you move, agree what you want back, and plan the work from there. No generic programmes and no promises we cannot keep.</p>
-      <div class="hero__cta">
-        <a class="btn" href="appointment.html">Book an assessment</a>
-        <a class="btn btn--ghost" href="#find">Find your treatment</a>
-      </div>
-      <div class="trust">
-        <div><b>45 min</b><span>Initial assessment</span></div>
-        <div><b>1:1</b><span>Every session</span></div>
-        <div><b>5</b><span>Treatment areas</span></div>
-      </div>
-    </div>
-    <figure class="hero__fig">
-<svg viewBox="0 0 260 320" role="img" aria-label="Line illustration of a standing figure with movement markers at neck, shoulder, back, hip, knee and ankle">
-<g fill="none" stroke="#172C31" stroke-width="2" stroke-linecap="round">
-<circle cx="130" cy="42" r="20"/>
-<path d="M130 62v78M130 140l-24 62-16 78M130 140l24 62 16 78M130 78l-38 34-16 44M130 78l38 34 16 44"/>
-<path d="M96 156h68"/>
-</g>
-<g fill="#2E7774">
-<circle cx="130" cy="74" r="5"/><circle cx="94" cy="98" r="5"/><circle cx="130" cy="118" r="5"/>
-<circle cx="130" cy="152" r="5"/><circle cx="106" cy="202" r="5"/><circle cx="90" cy="252" r="5"/>
-</g>
-<g font-family="ui-monospace,monospace" font-size="8" fill="#78898A">
-<text x="142" y="76">NECK</text><text x="52" y="96">SHOULDER</text><text x="142" y="120">BACK</text>
-<text x="142" y="154">HIP</text><text x="118" y="204">KNEE</text><text x="52" y="254">ANKLE</text>
-</g>
-</svg>
-<figcaption>Illustrative diagram. Not an anatomical reference and not a diagnostic tool.</figcaption>
-</figure>
-  </div>
-</section>
+<div class="hero"><div class="l"><span class="pill">ORTHOPAEDICS · REHABILITATION</span><h1>Move better. <span>Recover with confidence.</span></h1><p>Assessment first. We look at how you move, agree what you want back, and plan the work from there.</p><div><a class="cta" href="#book">Book an assessment</a></div></div>
+<div class="r"><div class="stat"><div><b>45</b><span>min first visit</span></div><div><b>1:1</b><span>every session</span></div><div><b>5</b><span>treatment areas</span></div></div></div></div>
 
-<section class="sec">
-  <div class="wrap intro">
-    <div>
-      <span class="label">Who we treat</span>
-      <h2 class="h2">Athletes, desk workers, and people recovering from surgery.</h2>
-    </div>
-    <div>
-      <p>Most people arrive with the same question in different words: can I get back to the thing I stopped doing? A run, a shift without pain, lifting a child, sleeping through the night.</p>
-      <p>The first appointment is an assessment, not a treatment. We measure movement, ask what makes it worse and better, and write down what you want to be able to do again. Everything after that is aimed at that sentence.</p>
-      <p class="muted" style="font-size:14px">Motion / Med is a fictional clinic created for a design portfolio. Nothing on this site is medical advice.</p>
-    </div>
-  </div>
-</section>
+<section id="areas"><div class="k">Treatments</div><h2 class="rv">Five areas, one method.</h2>
+<div class="areas" id="areaList"></div></section>
 
-<section class="sec sec--mint" id="find">
-  <div class="wrap">
-    <div style="max-width:54ch">
-      <span class="label">Find your treatment</span>
-      <h2 class="h2">Start with where it bothers you.</h2>
-      <p class="muted" style="margin-top:12px">Two steps. Choose an area, then the concern that sounds closest.</p>
-    </div>
-    <section class="finder" data-treatment-finder aria-labelledby="finder-title">
-      <div class="finder__head">
-        <h3 id="finder-title">Treatment finder</h3>
-        <div class="finder__prog" aria-label="Progress"><i class="on" data-fprog></i><i data-fprog></i><i data-fprog></i><span data-flabel>Step 1 of 2</span></div>
-      </div>
-      <div class="finder__body">
-        <p class="disclaimer">This tool helps you explore available clinic services. It does not diagnose medical conditions or replace professional medical advice.</p>
-        <section class="fstep" data-step="1">
-          <h4 tabindex="-1">Which area should we look at?</h4>
-          <p class="hint">Pick one. You can change it at any time.</p>
-          <div class="areas" role="group" aria-label="Body area">
-            <button type="button" class="area" data-area="neck" aria-pressed="false">Neck<small>3 concerns</small></button>
-            <button type="button" class="area" data-area="shoulder" aria-pressed="false">Shoulder<small>3 concerns</small></button>
-            <button type="button" class="area" data-area="back" aria-pressed="false">Back<small>3 concerns</small></button>
-            <button type="button" class="area" data-area="hip" aria-pressed="false">Hip<small>3 concerns</small></button>
-            <button type="button" class="area" data-area="knee" aria-pressed="false">Knee<small>3 concerns</small></button>
-            <button type="button" class="area" data-area="ankle" aria-pressed="false">Ankle &amp; foot<small>3 concerns</small></button>
-            <button type="button" class="area" data-area="multiple" aria-pressed="false">Several areas<small>3 concerns</small></button>
-          </div>
-        </section>
-        <section class="fstep" data-step="2" hidden>
-          <h4 tabindex="-1">Which sounds closest?</h4>
-          <p class="hint">Choose the one that describes your situation best.</p>
-          <div class="choices" data-concerns></div>
-        </section>
-        <section class="result" data-result aria-live="polite" hidden></section>
-        <p class="err" data-ferr role="status" aria-live="polite"></p>
-      </div>
-    </section>
-  </div>
-</section>
+<section class="split" id="how"><img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1540205895360-4ad4cffb3aa8?auto=format&fit=crop&w=1000&q=70" alt="Physiotherapist treating a patient"><div class="rv"><div class="k">Our approach</div><h2>Three visits to a clear plan.</h2><ol class="steps"><li><b>1</b><div><h3>Assess</h3><p>Movement testing, history and your goals, in 45 minutes.</p></div></li><li><b>2</b><div><h3>Plan</h3><p>A written plan with milestones, so you know what comes next.</p></div></li><li><b>3</b><div><h3>Rebuild</h3><p>Hands-on sessions with a home programme that fits your week.</p></div></li></ol></div></section>
 
-<section class="sec">
-  <div class="wrap">
-    <div style="max-width:50ch"><span class="label">Treatments</span><h2 class="h2">Five areas of rehabilitation.</h2></div>
-    <div class="tgrid">
-      <article class="tcard"><span class="n">01</span><h3>Sports rehabilitation</h3><p>For training and match-related concerns, built around the sport you actually play.</p><a href="treatments.html#sports">Read more</a></article>
-      <article class="tcard"><span class="n">02</span><h3>Back &amp; spine</h3><p>Movement-led assessment for persistent back concerns and desk-related stiffness.</p><a href="treatments.html#back">Read more</a></article>
-      <article class="tcard"><span class="n">03</span><h3>Neck &amp; shoulder</h3><p>Range, control and load, for overhead work and long hours at a screen.</p><a href="treatments.html#neck">Read more</a></article>
-      <article class="tcard"><span class="n">04</span><h3>Post-operative</h3><p>Staged rehabilitation after surgery, in step with your surgeon's protocol.</p><a href="treatments.html#post-op">Read more</a></article>
-      <article class="tcard"><span class="n">05</span><h3>Joint mobility</h3><p>For hips, knees and ankles that have lost range or confidence.</p><a href="treatments.html#mobility">Read more</a></article>
-      <article class="tcard" style="background:#DCECE7"><span class="n">Not sure?</span><h3>Start with the finder</h3><p>Two questions and we will point you at the closest service.</p><a href="#find">Open the finder</a></article>
-    </div>
-  </div>
-</section>
+<section id="team"><div class="k">Team</div><h2 class="rv">The people you will see.</h2>
+<div class="team">
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1768507423533-b87b62769758?auto=format&fit=crop&w=700&q=70" alt="Clinician at work"><div><small>SPINE</small><h3>Lead physiotherapist</h3><p style="color:var(--mut);font-size:14px">Sample profile</p></div></div>
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=70" alt="Manual therapy"><div><small>SPORTS</small><h3>Sports rehabilitation</h3><p style="color:var(--mut);font-size:14px">Sample profile</p></div></div>
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=700&q=70" alt="Strength training"><div><small>STRENGTH</small><h3>Return to training</h3><p style="color:var(--mut);font-size:14px">Sample profile</p></div></div>
+</div></section>
 
-<section class="sec sec--dark">
-  <div class="wrap">
-    <div style="max-width:52ch"><span class="label">Patient journey</span><h2 class="h2">What the first six weeks look like.</h2></div>
-    <div class="steps" style="border-color:rgba(255,255,255,.16)">
-      <article style="border-color:rgba(255,255,255,.16)"><div><h3 style="color:#fff">Week 0 &middot; Assessment</h3><p style="color:#B9CDCB">Forty-five minutes. History, movement screen, and a written summary of what we think is going on and what we will do about it.</p></div></article>
-      <article style="border-color:rgba(255,255,255,.16)"><div><h3 style="color:#fff">Weeks 1&ndash;2 &middot; Foundation</h3><p style="color:#B9CDCB">Two sessions a week. Load management, basic strength, and the movements you need for daily life.</p></div></article>
-      <article style="border-color:rgba(255,255,255,.16)"><div><h3 style="color:#fff">Weeks 3&ndash;4 &middot; Rebuild</h3><p style="color:#B9CDCB">Progression towards the thing you named in week 0: running, lifting, sleeping through the night.</p></div></article>
-      <article style="border-color:rgba(255,255,255,.16);border-bottom:0"><div><h3 style="color:#fff">Week 6 &middot; Review</h3><p style="color:#B9CDCB">Re-test the same measures. Decide together whether to continue, space sessions out, or stop.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div style="max-width:50ch"><span class="label">Clinicians</span><h2 class="h2">Who you would see.</h2>
-      <p class="muted" style="margin-top:10px;font-size:14px">Sample profiles. These are illustrative descriptions, not real qualifications or registrations.</p></div>
-    <div class="team">
-      <article class="person"><div class="ph" role="img" aria-label="Portrait placeholder"></div><div class="b"><h3>Dr. Salma A.</h3><span class="role">Musculoskeletal assessment</span><p>Illustrative profile: assessment and rehabilitation planning for spine and shoulder concerns.</p></div></article>
-      <article class="person"><div class="ph" role="img" aria-label="Portrait placeholder"></div><div class="b"><h3>Omar H.</h3><span class="role">Sports rehabilitation</span><p>Illustrative profile: return-to-sport programmes for football, running and racket sports.</p></div></article>
-      <article class="person"><div class="ph" role="img" aria-label="Portrait placeholder"></div><div class="b"><h3>Nour K.</h3><span class="role">Post-operative rehabilitation</span><p>Illustrative profile: staged rehabilitation after knee, hip and shoulder surgery.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--mint">
-  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)">
-    <div>
-      <span class="label">Questions</span>
-      <h2 class="h2">Before you book.</h2>
-    </div>
-    <div class="faq" style="margin-top:0">
-      <details><summary>Do I need a referral?</summary><p>For this demonstration site, no. In a real clinic the answer depends on your insurer and your surgeon, and it is the first thing we would confirm with you.</p></details>
-      <details><summary>How long is an appointment?</summary><p>The initial assessment is 45 minutes. Follow-up sessions are 30 minutes, one to one, with the same clinician.</p></details>
-      <details><summary>What should I bring?</summary><p>Comfortable clothing you can move in, any scan reports you have, and a note of what you want to get back to doing.</p></details>
-      <details><summary>Is the finder a diagnosis?</summary><p>No. It points you at the closest clinic service. Assessment with a clinician is what actually decides anything.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);padding:clamp(24px,4vw,40px);background:#fff">
-    <div><h2 class="h2" style="max-width:24ch">Ready to be assessed?</h2><p class="muted" style="margin:8px 0 0">Request an appointment and we will confirm a time.</p></div>
-    <a class="btn" href="appointment.html">Request an assessment</a>
-  </div>
-</section>
-
-</main>
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <div class="fbrand">Motion / Med</div>
-        <p style="max-width:34ch;color:#9FB8B6">A specialist movement rehabilitation clinic in Alexandria. This is a demonstration website built as a portfolio project, not an operating medical service.</p>
-      </div>
-      <div><h4>Clinic</h4><a href="treatments.html">Treatments</a><a href="approach.html">Our approach</a><a href="team.html">Team</a></div>
-      <div><h4>Patients</h4><a href="appointment.html">Request an assessment</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
-      <div><h4>Hours</h4><span style="display:block;padding:4px 0">Sun&ndash;Thu, 9:00&ndash;19:00</span><span style="display:block;padding:4px 0">Fri, 9:00&ndash;13:00</span><span style="display:block;padding:4px 0;color:#8AA3A1">Illustrative only</span></div>
-    </div>
-    <div class="fnote"><span>&copy; 2026 Motion / Med. Fictional business, demonstration only.</span><span>Design &amp; build: Eyad Said</span></div>
-  </div>
-</footer>
-<script src="main.js" defer></script>
+<section class="book" id="book"><div><div class="k" style="color:#7ea8ff">Book</div><h2>Request your assessment.</h2><p>Pick a treatment area and a day. The clinic confirms by phone. This form is a demo and sends nothing.</p></div>
+<form id="f"><input required placeholder="Full name"><input required type="tel" placeholder="Phone"><select id="sel"></select><input type="date"><button>Request assessment</button><div id="ok">Request captured (demo only).</div></form></section>
+<footer><span>Motion / Med · Design sample by Eyad Said</span><a href="https://eyadsaid-portfolio.github.io/">Back to portfolio</a></footer>
+<script>
+(function(){
+var A=[['🦴','Spine and back','Disc, posture and long-term back pain.'],['🏃','Sports injuries','Return to play with a staged plan.'],['🦵','Knee and hip','Before and after surgery.'],['💪','Shoulder and arm','Rotator cuff, tendon and overuse.'],['🧘','Chronic pain','Movement based, drug free first.']];
+var l=document.getElementById('areaList'),s=document.getElementById('sel');
+A.forEach(function(a,i){var d=document.createElement('div');d.className='area rv';d.innerHTML='<div class="ic">'+a[0]+'</div><h3>'+a[1]+'</h3><p>'+a[2]+'</p>';d.onclick=function(){[].forEach.call(l.children,function(c){c.classList.remove('on')});d.classList.add('on');s.selectedIndex=i};l.appendChild(d);s.add(new Option(a[1]))});
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').style.display='block'};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
 </body>
 </html>
