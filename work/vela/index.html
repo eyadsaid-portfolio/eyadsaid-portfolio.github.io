@@ -1,176 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VELA Developments — Residential Development in New Cairo & the North Coast</title>
-<meta name="description" content="Design-led residential development: VELA East in New Cairo and VELA Coast on the North Coast, with an interactive masterplan. Demonstration website.">
-<meta name="theme-color" content="#263F35">
-<meta property="og:type" content="website">
-<meta property="og:title" content="VELA Developments — Residential Development in New Cairo & the North Coast">
-<meta property="og:description" content="Design-led residential development: VELA East in New Cairo and VELA Coast on the North Coast, with an interactive masterplan. Demonstration website.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELA Developments | New Cairo and North Coast</title>
+<meta name="description" content="Design sample: a real estate developer website with filterable residences and a viewing request. Built by Eyad Said.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;800&family=Bodoni+Moda:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0c0c0d;--st:#d8d3ca;--g:#c8a35a;--mut:#8d8a84}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--st);font:300 16px/1.7 Archivo,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;mix-blend-mode:difference;color:#fff}
+header b{font:800 22px Archivo;letter-spacing:.5em}
+header nav a{margin-left:32px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:flex-end;background:url(https://images.unsplash.com/photo-1758448511320-05d7d28f4298?auto=format&fit=crop&w=1800&q=70) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c0c0d 2%,rgba(12,12,13,.15) 60%)}
+.hero div{position:relative;z-index:2;padding:0 4vw 8vh;width:100%}
+.hero h1{font:500 clamp(54px,11vw,180px)/.9 'Bodoni Moda',serif;color:#fff;letter-spacing:-.03em}
+.hero h1 i{color:var(--g)}
+.hero p{max-width:460px;margin-top:26px;font-size:17px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2a2a2c;border-bottom:1px solid #2a2a2c}
+.meta div{padding:34px 4vw;border-right:1px solid #2a2a2c}
+.meta b{display:block;font:500 54px 'Bodoni Moda',serif;color:#fff;line-height:1}
+.meta span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+section{padding:110px 4vw}
+.k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--g)}
+h2{font:500 clamp(36px,5vw,72px)/1 'Bodoni Moda',serif;color:#fff;margin:16px 0 44px;max-width:780px}
+.tabs{display:flex;gap:6px;margin-bottom:34px}
+.tabs button{background:none;border:1px solid #333;color:var(--st);padding:11px 24px;font:500 12px Archivo;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.tabs button.on{background:var(--g);color:#000;border-color:var(--g)}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.u{background:#151516;padding:0 0 26px;transition:.3s}
+.u:hover{background:#1c1c1e}
+.u img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.3);transition:.6s}
+.u:hover img{filter:none}
+.u h3{font:500 28px 'Bodoni Moda',serif;color:#fff;margin:20px 26px 6px}
+.u p{margin:0 26px;color:var(--mut);font-size:14px}
+.u em{display:block;margin:14px 26px 0;font:500 12px Archivo;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-style:normal}
+.arch{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:center}
+.arch img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.arch p{margin-bottom:18px;color:#aaa6a0}
+.enq{background:var(--st);color:var(--k);display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.enq h2{color:var(--k)}
+form{display:grid;gap:18px}
+input,select{background:none;border:0;border-bottom:1px solid #8d8a84;padding:14px 0;font:300 17px Archivo;color:var(--k);width:100%}
+form button{background:var(--k);color:#fff;border:0;padding:18px;font:500 12px Archivo;letter-spacing:.25em;text-transform:uppercase;cursor:pointer}
+#ok{display:none;font-weight:500}
+footer{padding:40px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(34px);transition:1s}.rv.on{opacity:1;transform:none}
+@media(max-width:860px){.units,.meta,.arch,.enq{grid-template-columns:1fr}.meta div{border-right:0;border-bottom:1px solid #2a2a2c}header nav a:nth-child(n+2){display:none}section{padding:70px 6vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="index.html">Vela</a>
-    <nav id="navlinks" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="developments.html">Developments</a>
-      <a href="residences.html">Residences</a>
-      <a href="architecture.html">Architecture</a>
-      <a href="contact.html">Enquire</a>
-    </nav>
-    <a class="btn btn--gold" href="contact.html">Reserve a viewing</a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  </div>
-</header>
-<main id="main">
+<header><b>VELA</b><nav><a href="#res">Residences</a><a href="#arch">Architecture</a><a href="#enq">Enquire</a></nav></header>
+<div class="hero"><div><h1>Space to live<br><i>beyond ordinary.</i></h1><p>Residential destinations in New Cairo and on Egypt's North Coast, planned around architecture, landscape and daily life. Design sample.</p></div></div>
+<div class="meta"><div><b>2</b><span>Developments</span></div><div><b>6</b><span>Residential parcels</span></div><div><b>2029</b><span>Final delivery</span></div></div>
 
-<section class="hero">
-  <div class="hero__art arch arch--towers grain" aria-hidden="true"></div>
-  <div class="wrap hero__in">
-    <span class="meta" style="color:#AD9568">New Cairo &middot; North Coast</span>
-    <h1>Space to live beyond ordinary.</h1>
-    <p>Thoughtfully planned residential destinations in New Cairo and along Egypt's North Coast, built around architecture, landscape and the way a place is actually used.</p>
-    <div class="hero__foot"><span>Two developments</span><span>Six residential parcels</span><span>Delivery 2027&ndash;2029</span></div>
-  </div>
-</section>
+<section id="res"><div class="k">Residences</div><h2 class="rv">Choose a place, then a plan.</h2>
+<div class="tabs" id="tabs"><button class="on" data-f="all">All</button><button data-f="New Cairo">New Cairo</button><button data-f="North Coast">North Coast</button></div>
+<div class="units" id="units"></div></section>
 
-<section class="sec">
-  <div class="wrap split">
-    <div><span class="meta">The developer</span><h2 class="lead">We plan the ground before we draw the buildings.</h2></div>
-    <div class="body">
-      <p>VELA develops two kinds of place: a dense, walkable residential quarter in New Cairo, and a slower coastal settlement on the North Coast. Both start with the same question, which is what happens between the buildings.</p>
-      <p>That is why the landscape comes first on every site we draw: where the shade falls at four in the afternoon, where children can be seen from a kitchen window, and how you walk from a front door to a pool without crossing a road.</p>
-      <p><strong>Every figure on this site is illustrative.</strong> VELA Developments is a fictional developer created for a design portfolio.</p>
-    </div>
-  </div>
-</section>
+<section class="arch" id="arch"><img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1527576539890-dfa815648363?auto=format&fit=crop&w=1200&q=70" alt="Curved facade of a residential tower"><div class="rv"><div class="k">Architecture</div><h2>We plan the ground before we draw the buildings.</h2><p>Light, wind and walking distance are fixed first. Facades come after. Every parcel keeps open land at its centre.</p><p>Sample copy for a design demonstration.</p></div></section>
 
-<section class="sec sec--stone">
-  <div class="wrap">
-    <div style="max-width:52ch"><span class="meta">Featured developments</span><h2 class="lead">Two places, two different ideas of home.</h2></div>
-    <div class="dev">
-      <article>
-        <div class="arch arch--plan grain" role="img" aria-label="Illustration of the VELA East site plan"></div>
-        <div class="dev__b">
-          <span class="meta meta--muted">New Cairo</span>
-          <h3>VELA East</h3>
-          <p>A 14-hectare residential quarter of apartments and garden villas arranged around a linear park, with the clubhouse at its centre.</p>
-          <div class="dev__row"><div>Product<b>Apartments &amp; villas</b></div><div>Units<b>418</b></div><div>Delivery<b>2028</b></div></div>
-          <a class="link" href="developments.html">Explore VELA East</a>
-        </div>
-      </article>
-      <article id="coast">
-        <div class="arch arch--coast grain" role="img" aria-label="Illustration of the VELA Coast shoreline"></div>
-        <div class="dev__b">
-          <span class="meta meta--muted">North Coast</span>
-          <h3>VELA Coast</h3>
-          <p>A low, horizontal settlement set back from the shoreline: 96 villas and 140 apartments, no building taller than three floors.</p>
-          <div class="dev__row"><div>Product<b>Villas &amp; apartments</b></div><div>Units<b>236</b></div><div>Delivery<b>2029</b></div></div>
-          <a class="link" href="developments.html#coast">Explore VELA Coast</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div style="max-width:54ch"><span class="meta">Masterplan</span><h2 class="lead">Read the site before you choose a unit.</h2>
-      <p class="body" style="margin-top:16px">Six parcels. Select any one to see what is planned there, how many units it holds and what it currently costs.</p></div>
-
-    <div class="mp" data-masterplan>
-      <div class="mp__map">
-        <svg viewBox="0 0 800 520" role="img" aria-label="Illustrative masterplan of VELA East">
-  <rect x="0" y="0" width="800" height="520" fill="#F3F0E9"/>
-  <g class="parcel" role="button" tabindex="0" data-parcel="A" aria-pressed="false" aria-label="Parcel A, the Terraces, apartments">
-    <rect x="40" y="60" width="180" height="150" fill="#D8D2C5" stroke="#263F35" stroke-width="1.5"/>
-    <text x="130" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#17201D">A</text>
-  </g>
-  <g class="parcel" role="button" tabindex="0" data-parcel="B" aria-pressed="false" aria-label="Parcel B, the Court, apartments">
-    <rect x="40" y="300" width="180" height="150" fill="#D8D2C5" stroke="#263F35" stroke-width="1.5"/>
-    <text x="130" y="385" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#17201D">B</text>
-  </g>
-  <g class="parcel" role="button" tabindex="0" data-parcel="E" aria-pressed="false" aria-label="Parcel E, linear park">
-    <rect x="250" y="60" width="120" height="390" fill="#CFDACD" stroke="#263F35" stroke-width="1.5"/>
-    <text x="310" y="265" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#263F35">E</text>
-  </g>
-  <g class="parcel" role="button" tabindex="0" data-parcel="C" aria-pressed="false" aria-label="Parcel C, garden villas">
-    <rect x="410" y="60" width="160" height="180" fill="#D8D2C5" stroke="#263F35" stroke-width="1.5"/>
-    <text x="490" y="165" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#17201D">C</text>
-  </g>
-  <g class="parcel" role="button" tabindex="0" data-parcel="D" aria-pressed="false" aria-label="Parcel D, the Grove, villas">
-    <rect x="410" y="270" width="160" height="180" fill="#D8D2C5" stroke="#263F35" stroke-width="1.5"/>
-    <text x="490" y="375" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#17201D">D</text>
-  </g>
-  <g class="parcel" role="button" tabindex="0" data-parcel="F" aria-pressed="false" aria-label="Parcel F, the Pavilion clubhouse">
-    <rect x="610" y="140" width="150" height="230" fill="#C9BFA8" stroke="#263F35" stroke-width="1.5"/>
-    <text x="685" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#17201D">F</text>
-  </g>
-  <g font-family="ui-monospace,monospace" font-size="9" fill="#8A9189">
-    <text x="40" y="42">NORTH ENTRANCE</text>
-    <text x="610" y="405">SALES GALLERY</text>
-    <text x="250" y="472">LINEAR PARK 320 M</text>
-  </g>
-</svg>
-        <div class="mp__legend"><span><i style="background:#D8D2C5;border:1px solid #263F35"></i>Residential</span><span><i style="background:#CFDACD;border:1px solid #263F35"></i>Landscape</span><span><i style="background:#C9BFA8;border:1px solid #263F35"></i>Amenity</span></div>
-      </div>
-      <div class="mp__panel" data-mp-panel aria-live="polite"></div>
-    </div>
-
-  </div>
-</section>
-
-<section class="sec sec--green">
-  <div class="wrap">
-    <div style="max-width:52ch"><span class="meta" style="color:rgba(243,240,233,.55)">VELA East at a glance</span><h2 class="lead" style="color:#F3F0E9">The numbers behind the plan.</h2></div>
-    <div class="stats">
-      <div><b>14 ha</b><span>Site area</span></div>
-      <div><b>38%</b><span>Built footprint</span></div>
-      <div><b>1.8 ha</b><span>Public landscape</span></div>
-      <div><b>418</b><span>Residential units</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div style="max-width:52ch"><span class="meta">Architecture</span><h2 class="lead">Three decisions we make before anything else.</h2></div>
-    <div class="phil">
-      <article><h3>Orientation first</h3><p>Living spaces face north or east. Service spaces take the afternoon sun so the rooms you use do not have to.</p></article>
-      <article><h3>Material restraint</h3><p>Three materials only: stone, painted render and dark metal. Anything that needs replacing every ten years is left out.</p></article>
-      <article><h3>Shade as structure</h3><p>Deep balconies, arcades and tree cover are drawn as part of the building, not added as a landscape afterthought.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--tight">
-  <div class="wrap"><div class="cta">
-    <div><span class="meta" style="color:rgba(243,240,233,.55)">Viewings</span><h2>Visit the sales gallery, or walk the site with us.</h2><p>Appointments run Sunday to Thursday. A viewing takes about an hour and includes the masterplan and two show units.</p></div>
-    <div><a class="btn btn--gold" href="contact.html">Reserve a viewing</a><p style="font-size:11.5px;margin-top:14px;color:rgba(243,240,233,.55)">Demonstration website. No viewing is actually booked.</p></div>
-  </div></div>
-</section>
-
-</main>
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <div class="fbrand">Vela</div>
-        <p style="max-width:34ch">Design-led residential development in New Cairo and along the North Coast. This is a demonstration website built as a portfolio project; VELA Developments is a fictional developer and every figure shown is illustrative.</p>
-      </div>
-      <div><h4>Developments</h4><a href="developments.html">VELA East</a><a href="developments.html#coast">VELA Coast</a><a href="residences.html">Residences</a></div>
-      <div><h4>Practice</h4><a href="architecture.html">Architecture</a><a href="contact.html">Enquire</a></div>
-      <div><h4>Sales gallery</h4><span style="display:block;padding:4px 0">New Cairo, Egypt</span><span style="display:block;padding:4px 0">Sun&ndash;Thu, 10:00&ndash;19:00</span></div>
-    </div>
-    <div class="fnote"><span>&copy; 2026 VELA Developments. Fictional business, demonstration only.</span><span>Design &amp; build: Eyad Said</span></div>
-  </div>
-</footer>
-<script src="main.js" defer></script>
+<section class="enq" id="enq"><div><div class="k" style="color:#7a5d22">Enquire</div><h2>Reserve a viewing.</h2><p>Demo form. Nothing is sent.</p></div>
+<form id="f"><input required placeholder="Full name"><input required type="tel" placeholder="Phone"><select id="sel"></select><button>Request a viewing</button><div id="ok">Viewing request captured (demo only).</div></form></section>
+<footer><span>VELA Developments is fictional · Design sample by Eyad Said</span><a href="https://eyadsaid-portfolio.github.io/">Back to portfolio</a></footer>
+<script>
+(function(){
+var U=[['Courtyard Residences','New Cairo','2 to 3 bedrooms · from 140 m²','https://images.unsplash.com/photo-1780427670049-43aa7921e3f0?auto=format&fit=crop&w=800&q=70','Delivery 2027'],['Garden Terraces','New Cairo','Ground floor with garden · 180 m²','https://images.unsplash.com/photo-1774311237295-a65a4c1ff38a?auto=format&fit=crop&w=800&q=70','Delivery 2028'],['Sea Lofts','North Coast','Open plan · sea view · 110 m²','https://images.unsplash.com/photo-1665249934445-1de680641f50?auto=format&fit=crop&w=800&q=70','Delivery 2028'],['Dune Villas','North Coast','Four bedrooms · private pool · 320 m²','https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=70','Delivery 2029'],['Park Penthouses','New Cairo','Duplex · roof terrace · 260 m²','https://images.unsplash.com/photo-1766445318570-1dc4bf3f5d79?auto=format&fit=crop&w=800&q=70','Delivery 2029'],['Marina Suites','North Coast','1 to 2 bedrooms · from 85 m²','https://images.unsplash.com/photo-1531591022136-eb8b0da1e6d0?auto=format&fit=crop&w=800&q=70','Delivery 2027']];
+var c=document.getElementById('units'),s=document.getElementById('sel');
+function draw(f){c.innerHTML='';U.filter(function(u){return f==='all'||u[1]===f}).forEach(function(u){var d=document.createElement('div');d.className='u';d.innerHTML='<img loading="lazy" src="'+u[3]+'" alt="'+u[0]+'"><h3>'+u[0]+'</h3><p>'+u[1]+' · '+u[2]+'</p><em>'+u[4]+'</em>';c.appendChild(d)})}
+draw('all');U.forEach(function(u){s.add(new Option(u[0]+' ('+u[1]+')'))});
+document.getElementById('tabs').onclick=function(e){if(e.target.dataset.f){[].forEach.call(this.children,function(b){b.classList.remove('on')});e.target.classList.add('on');draw(e.target.dataset.f)}};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').style.display='block'};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
 </body>
 </html>
