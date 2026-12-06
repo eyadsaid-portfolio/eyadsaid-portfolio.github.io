@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservations — Oliva House</title>
+<meta name="description" content="Book a table for one to twelve, Tuesday to Sunday. Demonstration form with validation.">
+<meta name="theme-color" content="#435344">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reservations — Oliva House">
+<meta property="og:description" content="Book a table for one to twelve, Tuesday to Sunday. Demonstration form with validation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Oliva<small>House</small></a>
+    <nav id="navlinks" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="story.html">Our Story</a>
+      <a href="private-dining.html">Private Dining</a>
+      <a href="catering.html">Catering</a>
+      <a href="reservations.html" aria-current="page">Reservations</a>
+    </nav>
+    <a class="btn btn--terra" href="reservations.html">Book a table</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="sec" style="padding-top:clamp(40px,6vw,72px)"><div class="wrap two">
+  <div>
+    <span class="meta">Reservations</span>
+    <h1 class="lead" style="margin-top:12px">Book a table.</h1>
+    <p class="sub" style="margin-top:18px">Tables for one to twelve, Tuesday to Sunday. For parties over twelve, use private dining. Walk-ins are kept at the bar every night.</p>
+    <p class="sub" style="color:var(--olive);font-size:14.5px">This is a demonstration website: the form validates and shows you what would be sent, but nothing leaves the page and <strong>no table is reserved</strong>.</p>
+  </div>
+  <div class="plate plate--tall plate--4" role="img" aria-label="Illustration of a laid table"></div>
+</div></section>
+
+<section class="sec sec--cream"><div class="wrap">
+  <div style="max-width:52ch"><span class="meta">Your table</span><h2 class="lead" style="margin-top:12px">The details.</h2></div>
+
+    <form class="form" data-demo-form id="reserve" novalidate>
+      <div class="row">
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="row">
+        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" required></div>
+        <div class="field"><label for="f-time">Time</label>
+          <select id="f-time" name="time">
+            <option>13:00</option><option>18:00</option><option>18:30</option><option>19:00</option>
+            <option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="f-guests">Guests (1&ndash;12)</label><input id="f-guests" name="guests" type="number" min="1" max="12" value="2" required></div>
+        <div class="field"><label for="f-occasion">Occasion</label>
+          <select id="f-occasion" name="occasion">
+            <option>No occasion</option><option>Birthday</option><option>Anniversary</option>
+            <option>Family gathering</option><option>Business dinner</option><option>Celebration</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="field"><label for="f-notes">Additional requests</label><textarea id="f-notes" name="notes" rows="4" placeholder="Allergies, accessibility, seating preference, a cake to bring out."></textarea></div>
+      <label class="check"><input type="checkbox" name="consent" required> I understand this is a demonstration website: nothing is sent, no table is held and no booking is made.</label>
+      <p class="err" role="status" aria-live="polite"></p>
+      <div><button class="btn" type="submit">Request a table</button></div>
+    </form>
+    <div class="panel" id="fdone" hidden tabindex="-1" style="margin-top:20px;border-color:var(--green);background:#E6E9DD">
+      <h3>Request prepared</h3>
+      <p style="font-size:15px;color:#3D463B">On a live restaurant site this is where the request would leave. Here nothing is transmitted and <strong>no table is reserved</strong>.</p>
+      <p style="font-size:14.5px;margin:0"><strong>Captured:</strong> <span id="fsum"></span></p>
+    </div>
+    <p style="margin-top:18px;font:700 9.5px/1.8 var(--num);letter-spacing:.12em;text-transform:uppercase;color:var(--olive)">Demonstration form. No booking exists and no payment is taken.</p>
+
+</div></section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">Oliva House</div>
+        <p style="max-width:34ch">A chef-led Mediterranean table built on Levantine flavours, seasonal ingredients and the pleasure of sharing. This is a demonstration website: Oliva House is a fictional restaurant.</p>
+      </div>
+      <div><h4>Visit</h4><a href="reservations.html">Reservations</a><a href="menu.html">Menu</a><a href="contact.html">Find us</a></div>
+      <div><h4>Gather</h4><a href="private-dining.html">Private dining</a><a href="catering.html">Catering</a><a href="story.html">Our story</a></div>
+      <div><h4>Hours</h4><span style="display:block;padding:3px 0">Tue&ndash;Thu 18:00&ndash;23:30</span><span style="display:block;padding:3px 0">Fri&ndash;Sat 13:00&ndash;00:30</span><span style="display:block;padding:3px 0">Sun 13:00&ndash;22:00</span></div>
+    </div>
+    <div class="fnote"><span>&copy; 2026 Oliva House. Fictional restaurant, demonstration only.</span><span>Design &amp; build: Eyad Said</span></div>
+  </div>
+</footer>
+<div class="resbar" id="resbar">
+  <span>Ready for the table?</span>
+  <a class="btn" href="reservations.html">Reserve</a>
+</div>
+<script src="main.js" defer></script>
+</body>
+</html>
