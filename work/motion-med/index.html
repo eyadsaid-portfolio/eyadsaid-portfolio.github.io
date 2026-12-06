@@ -7,7 +7,7 @@
 <meta name="description" content="Design sample: an orthopaedic and rehabilitation clinic website with assessment booking. Built by Eyad Said.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bl:#0b5fff;--nv:#0a1b3d;--bg:#f4f7fb;--w:#fff;--mut:#5b6a85;--ln:#dde4f0}
+:root{--bl:#0b5fff;--nv:#0a1b3d;--bg:#f4f7fb;--w:#fff;--mut:#46556f;--ln:#dde4f0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:400 16px/1.65 Manrope,sans-serif;color:var(--nv);background:var(--w)}
@@ -31,10 +31,10 @@ h1 span{color:var(--bl)}
 section{padding:90px 5vw}
 .k{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--bl);text-transform:uppercase}
 h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;margin:10px 0 40px;max-width:640px;line-height:1.1}
-.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .area{border:1px solid var(--ln);border-radius:18px;padding:26px;transition:.25s;background:#fff;cursor:pointer}
 .area:hover,.area.on{border-color:var(--bl);box-shadow:0 14px 40px rgba(11,95,255,.14);transform:translateY(-4px)}
-.area .ic{width:46px;height:46px;border-radius:13px;background:#e8efff;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.area .ic{width:46px;height:46px;border-radius:13px;background:#e8efff;color:var(--bl);display:grid;place-items:center;font:800 15px Manrope;margin-bottom:16px}
 .area h3{font-size:19px;margin-bottom:6px}
 .area p{font-size:14px;color:var(--mut)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;background:var(--bg)}
@@ -44,7 +44,7 @@ h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;margin
 .steps h3{font-size:18px}.steps p{color:var(--mut);font-size:15px}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .dr{border-radius:20px;overflow:hidden;border:1px solid var(--ln)}
-.dr img{width:100%;aspect-ratio:1;object-fit:cover}
+.dr img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
 .dr div{padding:20px}
 .dr small{color:var(--bl);font-weight:700}
 .book{background:var(--nv);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
@@ -55,7 +55,8 @@ form button{background:var(--bl);color:#fff;border:0;padding:15px;border-radius:
 #ok{display:none;color:#0a8a4a;font-weight:700}
 footer{padding:36px 5vw;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.on{opacity:1;transform:none}
-@media(max-width:860px){.cta{white-space:nowrap;padding:10px 16px;font-size:13px}.logo{font-size:17px;white-space:nowrap}.hero,.split,.book{grid-template-columns:1fr}.hero .r{min-height:320px}.stat{left:14px;right:14px;bottom:14px;gap:14px}.areas,.team{grid-template-columns:1fr 1fr}header nav a:not(.cta){display:none}}
+@media(max-width:1100px){.areas{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.cta{white-space:nowrap;padding:10px 16px;font-size:13px}.logo{font-size:17px;white-space:nowrap}.hero,.split,.book{grid-template-columns:1fr}.hero .r{min-height:320px}.stat{left:14px;right:14px;bottom:14px;gap:14px}.areas{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr 1fr}header nav a:not(.cta){display:none}}
 @media(max-width:520px){.areas,.team{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -74,9 +75,9 @@ footer{padding:36px 5vw;font-size:13px;color:var(--mut);display:flex;justify-con
 
 <section id="team"><div class="k">Team</div><h2 class="rv">The people you will see.</h2>
 <div class="team">
-<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1768507423533-b87b62769758?auto=format&fit=crop&w=700&q=70" alt="Clinician at work"><div><small>SPINE</small><h3>Lead physiotherapist</h3><p style="color:var(--mut);font-size:14px">Sample profile</p></div></div>
-<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=70" alt="Manual therapy"><div><small>SPORTS</small><h3>Sports rehabilitation</h3><p style="color:var(--mut);font-size:14px">Sample profile</p></div></div>
-<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=700&q=70" alt="Strength training"><div><small>STRENGTH</small><h3>Return to training</h3><p style="color:var(--mut);font-size:14px">Sample profile</p></div></div>
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1768507423533-b87b62769758?auto=format&fit=crop&w=700&q=70" alt="Clinician at work"><div><small>SPINE</small><h3>Lead physiotherapist</h3><p style="color:#44536e;font-size:14px">Sample profile</p></div></div>
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=70" alt="Manual therapy"><div><small>SPORTS</small><h3>Sports rehabilitation</h3><p style="color:#44536e;font-size:14px">Sample profile</p></div></div>
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=700&q=70" alt="Strength training"><div><small>STRENGTH</small><h3>Return to training</h3><p style="color:#44536e;font-size:14px">Sample profile</p></div></div>
 </div></section>
 
 <section class="book" id="book"><div><div class="k" style="color:#7ea8ff">Book</div><h2>Request your assessment.</h2><p>Pick a treatment area and a day. The clinic confirms by phone. This form is a demo and sends nothing.</p></div>
@@ -84,7 +85,7 @@ footer{padding:36px 5vw;font-size:13px;color:var(--mut);display:flex;justify-con
 <footer><span>Motion / Med · Design sample by Eyad Said</span><a href="https://eyadsaid-portfolio.github.io/">Back to portfolio</a></footer>
 <script>
 (function(){
-var A=[['🦴','Spine and back','Disc, posture and long-term back pain.'],['🏃','Sports injuries','Return to play with a staged plan.'],['🦵','Knee and hip','Before and after surgery.'],['💪','Shoulder and arm','Rotator cuff, tendon and overuse.'],['🧘','Chronic pain','Movement based, drug free first.']];
+var A=[['01','Spine and back','Disc, posture and long-term back pain.'],['02','Sports injuries','Return to play with a staged plan.'],['03','Knee and hip','Before and after surgery.'],['04','Shoulder and arm','Rotator cuff, tendon and overuse.'],['05','Chronic pain','Movement based, drug free first.']];
 var l=document.getElementById('areaList'),s=document.getElementById('sel');
 A.forEach(function(a,i){var d=document.createElement('div');d.className='area rv';d.innerHTML='<div class="ic">'+a[0]+'</div><h3>'+a[1]+'</h3><p>'+a[2]+'</p>';d.onclick=function(){[].forEach.call(l.children,function(c){c.classList.remove('on')});d.classList.add('on');s.selectedIndex=i};l.appendChild(d);s.add(new Option(a[1]))});
 document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').style.display='block'};
