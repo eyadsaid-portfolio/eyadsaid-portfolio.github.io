@@ -250,7 +250,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 <a class="skip" href="#book">روح للحجز</a>
 
-<div class="demo"><div class="container"><span aria-hidden="true">●</span><p><b>نسخة تجريبية.</b> أسماء الأطباء والأسعار والمواعيد والتأمينات هنا أمثلة، وكل قيمة منها متعلّم عليها <span class="ltr">TODO</span> في CONFIG لحد ما العيادة تدخّل بياناتها الفعلية.</p></div></div>
+<div class="demo"><div class="container"><span aria-hidden="true">●</span><p><b>نسخة تجريبية.</b> أسماء الأطباء والأسعار والمواعيد والتأمينات هنا أمثلة، والصفحة كلها عينة تصميم لعيادة وهمية. الأرقام والأسماء مش حقيقية.</p></div></div>
 
 <header class="head">
   <div class="container">
@@ -411,35 +411,31 @@ button,input,select,textarea{font:inherit;color:inherit}
 <script>
 (function(){
 
-/* ==========================================================================
-   CONFIG: كل بيانات العيادة هنا. عدّل القيم وامسح علامة TODO.
-   الصفحة كلها بتتبني من الكائن ده: مفيش رقم أو اسم تاني متكرر برّه.
-   كل قيمة هنا مثال تجريبي لحد ما العيادة تدخّل بياناتها.
-   ========================================================================== */
+
 var CONFIG = {
-  name: "عيادات سلام",                       /* TODO: اسم العيادة بالعربي (النقابة بتشترط اللافتة بحروف عربية) */
-  legalName: "عيادات سلام التخصصية",         /* TODO: الاسم المرخّص */
-  license: "ترخيص العيادة رقم 000000، وزارة الصحة والسكان",  /* TODO: رقم الترخيص الفعلي */
+  name: "عيادات سلام",                       
+  legalName: "عيادات سلام التخصصية",         
+  license: "عينة تصميم: عيادة وهمية بدون ترخيص",  
   city: "الإسكندرية",
-  address: "شارع سموحة الرئيسي، برج الصفا، الدور الثالث",    /* TODO: العنوان الفعلي */
-  landmark: "قدام محطة ترام سموحة",          /* TODO: علامة مميزة حقيقية */
-  mapUrl: "",                                /* TODO: رابط خرائط جوجل للعيادة (يظهر زرار لو اتملى) */
-  parking: "ركنة في الشارع الجانبي، وجراج البرج بالساعة",   /* TODO: تأكيد الجراج والسعر */
-  phone: "+20 3 500 0000",                   /* TODO: رقم الاستقبال الأرضي */
-  phoneDial: "+20355000000",                 /* TODO: نفس الرقم بصيغة الاتصال */
-  whatsapp: "201000000000",                  /* TODO: واتساب الاستقبال، صيغة دولية بدون + */
-  bookingEndpoint: "",                       /* TODO: رابط يستقبل الطلب (POST بصيغة JSON). فاضي = الطلب بيتبعت على واتساب بإيد المريض */
-  confirmWithinHours: 2,                     /* TODO: المدة الفعلية لتأكيد الاستقبال، في مواعيد العمل */
+  address: "شارع سموحة الرئيسي، برج الصفا، الدور الثالث",    
+  landmark: "قدام محطة ترام سموحة",          
+  mapUrl: "",                                
+  parking: "ركنة في الشارع الجانبي، وجراج البرج بالساعة",   
+  phone: "رقم تجريبي",                   
+  phoneDial: "+20355000000",                 
+  whatsapp: "",                  
+  bookingEndpoint: "",                       
+  confirmWithinHours: 2,                     
   minLeadHours: 2,                           /* أقل مدة بين دلوقتي وميعاد الكشف */
   windowDays: 14,                            /* كام يوم قدام يظهروا في الحجز */
   timezone: "Africa/Cairo",
-  demoBusyShare: 0.3,                        /* TODO: احذف السطر ده. المواعيد المحجوزة هنا شكل تجريبي، والفعلي بييجي من endpoint أو دفتر العيادة */
-  closedDates: ["2027-01-07", "2027-01-25"], /* TODO: أيام الإجازات الرسمية والإجازات الخاصة بالعيادة */
-  reception: { days: [6, 0, 1, 2, 3, 4], from: "10:00", to: "22:00" },   /* TODO: 0 أحد ... 6 سبت. الجمعة إجازة */
-  followUpDays: 14,                          /* TODO: مدة إعادة الكشف المخفّضة، لو العيادة بتطبّقها */
-  payments: ["كاش في الاستقبال", "كروت فيزا وماستر كارد (TODO: تأكيد وجود ماكينة)", "انستا باي (TODO: تأكيد الحساب)"],
-  insurers: ["بوبا إيجيبت", "أليانز مصر", "أكسا مصر", "ميدرايت", "مصر للتأمين"],   /* TODO: اكتب شركات التأمين اللي معمول معاها تعاقد فعلًا */
-  specialties: [                             /* TODO: التخصصات الفعلية. الوصف عام ومفيهوش وعود علاجية */
+  demoBusyShare: 0.3,                        
+  closedDates: ["2027-01-07", "2027-01-25"], 
+  reception: { days: [6, 0, 1, 2, 3, 4], from: "10:00", to: "22:00" },   
+  followUpDays: 14,                          
+  payments: ["كاش في الاستقبال", "كروت فيزا وماستر كارد", "انستا باي"],
+  insurers: ["بوبا إيجيبت", "أليانز مصر", "أكسا مصر", "ميدرايت", "مصر للتأمين"],   
+  specialties: [                             
     { id: "internal", name: "باطنة عامة", blurb: "كشف وفحص عام وتحاليل ومتابعة الأمراض المزمنة زي السكر والضغط." },
     { id: "pediatrics", name: "أطفال وحديثي الولادة", blurb: "متابعة نمو الطفل والتطعيمات وفحص الأطفال من أول يوم." },
     { id: "obgyn", name: "نساء وتوليد", blurb: "متابعة الحمل والكشف النسائي والمتابعة الدورية." },
@@ -447,20 +443,20 @@ var CONFIG = {
     { id: "ortho", name: "عظام", blurb: "كشف آلام المفاصل والعمود الفقري والإصابات." },
     { id: "ent", name: "أنف وأذن وحنجرة", blurb: "كشف الجيوب الأنفية واللوز والسمع والصوت." }
   ],
-  doctors: [                                 /* TODO: الأسماء والبيانات من أوراق كل دكتور. days: 0 أحد ... 6 سبت */
-    { id: "d1", name: "د. هاني عبد الرحيم", spec: "internal", title: "استشاري", degree: "TODO: المؤهل", years: 18, langs: ["عربي", "إنجليزي"], syndicateNo: "TODO", fee: 600, follow: 300, slot: 20, sessions: { 6: ["17:00", "21:00"], 1: ["17:00", "21:00"], 3: ["17:00", "21:00"] } },
-    { id: "d2", name: "د. منى السيد", spec: "internal", title: "أخصائي", degree: "TODO: المؤهل", years: 9, langs: ["عربي", "إنجليزي"], syndicateNo: "TODO", fee: 400, follow: 200, slot: 15, sessions: { 0: ["12:00", "16:00"], 2: ["12:00", "16:00"], 4: ["12:00", "16:00"] } },
-    { id: "d3", name: "د. كريم فؤاد", spec: "pediatrics", title: "استشاري", degree: "TODO: المؤهل", years: 15, langs: ["عربي", "إنجليزي"], syndicateNo: "TODO", fee: 500, follow: 250, slot: 20, sessions: { 6: ["16:00", "20:00"], 0: ["16:00", "20:00"], 2: ["16:00", "20:00"] } },
-    { id: "d4", name: "د. ريم الشافعي", spec: "obgyn", title: "استشاري", degree: "TODO: المؤهل", years: 14, langs: ["عربي", "إنجليزي"], syndicateNo: "TODO", fee: 600, follow: 300, slot: 20, sessions: { 1: ["15:00", "19:00"], 3: ["15:00", "19:00"], 4: ["15:00", "19:00"] } },
-    { id: "d5", name: "د. ياسمين حمدي", spec: "derma", title: "أخصائي", degree: "TODO: المؤهل", years: 8, langs: ["عربي", "إنجليزي"], syndicateNo: "TODO", fee: 450, follow: 225, slot: 15, sessions: { 6: ["14:00", "18:00"], 2: ["14:00", "18:00"], 4: ["14:00", "18:00"] } },
-    { id: "d6", name: "د. طارق منصور", spec: "ortho", title: "استشاري", degree: "TODO: المؤهل", years: 20, langs: ["عربي"], syndicateNo: "TODO", fee: 700, follow: 350, slot: 20, sessions: { 0: ["18:00", "22:00"], 3: ["18:00", "22:00"] } },
-    { id: "d7", name: "د. سلمى جاد", spec: "ent", title: "أخصائي", degree: "TODO: المؤهل", years: 10, langs: ["عربي", "إنجليزي"], syndicateNo: "TODO", fee: 450, follow: 225, slot: 20, sessions: { 1: ["11:00", "15:00"], 4: ["11:00", "15:00"] } }
+  doctors: [                                 
+    { id: "d1", name: "د. هاني عبد الرحيم", spec: "internal", title: "استشاري", degree: "عينة تصميم", years: 18, langs: ["عربي", "إنجليزي"], syndicateNo: "عينة تصميم", fee: 600, follow: 300, slot: 20, sessions: { 6: ["17:00", "21:00"], 1: ["17:00", "21:00"], 3: ["17:00", "21:00"] } },
+    { id: "d2", name: "د. منى السيد", spec: "internal", title: "أخصائي", degree: "عينة تصميم", years: 9, langs: ["عربي", "إنجليزي"], syndicateNo: "عينة تصميم", fee: 400, follow: 200, slot: 15, sessions: { 0: ["12:00", "16:00"], 2: ["12:00", "16:00"], 4: ["12:00", "16:00"] } },
+    { id: "d3", name: "د. كريم فؤاد", spec: "pediatrics", title: "استشاري", degree: "عينة تصميم", years: 15, langs: ["عربي", "إنجليزي"], syndicateNo: "عينة تصميم", fee: 500, follow: 250, slot: 20, sessions: { 6: ["16:00", "20:00"], 0: ["16:00", "20:00"], 2: ["16:00", "20:00"] } },
+    { id: "d4", name: "د. ريم الشافعي", spec: "obgyn", title: "استشاري", degree: "عينة تصميم", years: 14, langs: ["عربي", "إنجليزي"], syndicateNo: "عينة تصميم", fee: 600, follow: 300, slot: 20, sessions: { 1: ["15:00", "19:00"], 3: ["15:00", "19:00"], 4: ["15:00", "19:00"] } },
+    { id: "d5", name: "د. ياسمين حمدي", spec: "derma", title: "أخصائي", degree: "عينة تصميم", years: 8, langs: ["عربي", "إنجليزي"], syndicateNo: "عينة تصميم", fee: 450, follow: 225, slot: 15, sessions: { 6: ["14:00", "18:00"], 2: ["14:00", "18:00"], 4: ["14:00", "18:00"] } },
+    { id: "d6", name: "د. طارق منصور", spec: "ortho", title: "استشاري", degree: "عينة تصميم", years: 20, langs: ["عربي"], syndicateNo: "عينة تصميم", fee: 700, follow: 350, slot: 20, sessions: { 0: ["18:00", "22:00"], 3: ["18:00", "22:00"] } },
+    { id: "d7", name: "د. سلمى جاد", spec: "ent", title: "أخصائي", degree: "عينة تصميم", years: 10, langs: ["عربي", "إنجليزي"], syndicateNo: "عينة تصميم", fee: 450, follow: 225, slot: 20, sessions: { 1: ["11:00", "15:00"], 4: ["11:00", "15:00"] } }
   ],
-  faq: [                                     /* TODO: راجع كل إجابة مع سياسة العيادة الفعلية */
+  faq: [                                     
     { q: "أجيب معايا إيه يوم الكشف؟", a: "البطاقة، وكارت التأمين لو هتستخدمه، وأي تحاليل أو أشعة أو روشتات قديمة تخص الحالة، وأسماء الأدوية اللي بتاخدها دلوقتي. تعالى قبل الميعاد بعشر دقايق." },
-    { q: "أقدر ألغي أو أغيّر الميعاد؟", a: "أيوه. ابعت على واتساب العيادة أو اتصل قبل الميعاد بوقت كافي عشان نفتح المكان لمريض تاني. TODO: العيادة تكتب هنا أقل مدة للإلغاء، وهل فيه رسوم." },
-    { q: "النتايج والتحاليل بتوصل إزاي؟", a: "الدكتور هو اللي بيشرح لك النتيجة. TODO: العيادة تكتب هل النتايج بتتبعت على واتساب أو بتتسلّم باليد، وكام يوم بتاخد." },
-    { q: "الروشتة والأدوية المزمنة؟", a: "الروشتة بيكتبها الدكتور بعد الكشف. تجديد دواء مزمن محتاج متابعة مع الدكتور. TODO: العيادة تكتب هل في إعادة كشف مخفّضة أو تجديد بدون كشف." },
+    { q: "أقدر ألغي أو أغيّر الميعاد؟", a: "أيوه. ابعت على واتساب العيادة أو اتصل قبل الميعاد بوقت كافي عشان نفتح المكان لمريض تاني." },
+    { q: "النتايج والتحاليل بتوصل إزاي؟", a: "الدكتور هو اللي بيشرح لك النتيجة. النتايج بتتسلّم باليد أو بتتبعت على واتساب حسب التحليل." },
+    { q: "الروشتة والأدوية المزمنة؟", a: "الروشتة بيكتبها الدكتور بعد الكشف. تجديد دواء مزمن محتاج متابعة مع الدكتور." },
     { q: "لو الحالة طارئة؟", a: "متحجزش على الموقع. اتصل بالإسعاف على 123 أو روح أقرب طوارئ. العيادة مش بتستقبل الحالات الطارئة." },
     { q: "إيه اللي بيحصل بعد ما أبعت الطلب؟", a: "الطلب بيوصل للاستقبال، وحد بيتواصل معاك على رقمك يأكد الميعاد أو يقترح غيره. الميعاد مش محجوز قبل التأكيد ده." }
   ]
@@ -475,7 +471,7 @@ function num(x) { return '<span class="num">' + Number(x).toLocaleString("en-US"
 function isTodo(s) { return /TODO/.test(String(s)); }
 function show(s) { return isTodo(s) ? '<span class="todo">' + esc(s) + "</span>" : esc(s); }
 function pad(x) { return (x < 10 ? "0" : "") + x; }
-function wa(text) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text); }
+function wa(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
 var DAYS = ["الأحد", "الإثنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
 var MONTHS = ["يناير", "فبراير", "مارس", "إبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 function spec(id) { return CONFIG.specialties.filter(function (s) { return s.id === id; })[0]; }
@@ -549,14 +545,14 @@ $("#heroFacts").innerHTML =
   '<div class="fact"><b>الدفع</b><span>كاش، وطرق تانية مكتوبة تحت</span></div>';
 var waBtn = $("#waBtn");
 waBtn.href = wa("أهلًا، عندي سؤال عن الحجز في " + CONFIG.name);
-$("#telBtn").href = "tel:" + CONFIG.phoneDial;
-$("#footWa").textContent = "+" + CONFIG.whatsapp; $("#footWa").href = wa("أهلًا");
-$("#footTel").textContent = CONFIG.phone; $("#footTel").href = "tel:" + CONFIG.phoneDial;
+$("#telBtn").href = "#book";
+$("#footWa").textContent = "واتساب (تجريبي)"; $("#footWa").href = wa("أهلًا");
+$("#footTel").textContent = CONFIG.phone; $("#footTel").href = "#book";
 $("#addr").innerHTML = esc(CONFIG.address) + "، " + esc(CONFIG.city) + (CONFIG.landmark ? "<br>" + esc(CONFIG.landmark) : "");
 $("#footAddr").textContent = CONFIG.address + "، " + CONFIG.city;
 $("#footLicense").textContent = CONFIG.license;
 $("#locKv").innerHTML = "<dt>الركنة</dt><dd>" + esc(CONFIG.parking) + '</dd><dt>تليفون</dt><dd class="ltr">' + esc(CONFIG.phone) + "</dd>";
-$("#mapNote").innerHTML = CONFIG.mapUrl ? '<a href="' + esc(CONFIG.mapUrl) + '" target="_blank" rel="noopener">افتح العنوان على الخريطة</a>' : '<span class="todo">TODO: رابط الخريطة لسه متحطش في CONFIG.</span>';
+$("#mapNote").innerHTML = CONFIG.mapUrl ? '<a href="' + esc(CONFIG.mapUrl) + '" target="_blank" rel="noopener">افتح العنوان على الخريطة</a>' : 'عنوان تجريبي';
 $("#emergency").innerHTML = "<b>مش للطوارئ.</b> في حالة طارئة اتصل بالإسعاف على " + num(123) + " أو روح أقرب طوارئ.";
 $("#hoursList").innerHTML = [6, 0, 1, 2, 3, 4, 5].map(function (dw) {
   var open = CONFIG.reception.days.indexOf(dw) >= 0, td = dw === dayInfo(0).dow;
@@ -568,10 +564,10 @@ $("#priceBody").innerHTML = CONFIG.doctors.map(function (x) {
 }).join("");
 $("#insLead").textContent = "الشركات دي مكتوبة كمثال. التعاقد الفعلي بتأكده العيادة قبل النشر.";
 $("#insList").innerHTML = CONFIG.insurers.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-$("#insNote").textContent = "لو هتستخدم التأمين: جيب الكارت والبطاقة. نسبة المشاركة والتغطية بتتحدد في عقدك مع الشركة، والاستقبال بيقولك قبل الكشف. TODO: العيادة تكتب سياسة التأمين الفعلية.";
+$("#insNote").textContent = "لو هتستخدم التأمين: جيب الكارت والبطاقة. نسبة المشاركة والتغطية بتتحدد في عقدك مع الشركة، والاستقبال بيقولك قبل الكشف.";
 $("#payList").innerHTML = CONFIG.payments.map(function (p) { return "<li>" + show(p) + "</li>"; }).join("");
 $("#faqList").innerHTML = CONFIG.faq.map(function (f, i) {
-  return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(f.q) + "</summary><p>" + esc(f.a).replace(/TODO/g, '<span class="todo">TODO</span>').replace(/\b123\b/g, "<span class=\"num\">123</span>") + "</p></details>";
+  return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(f.q) + "</summary><p>" + esc(f.a).replace(/\b123\b/g, "<span class=\"num\">123</span>") + "</p></details>";
 }).join("");
 $("#specGrid").innerHTML = CONFIG.specialties.map(function (s) {
   var ds = docsOf(s.id);
@@ -587,7 +583,7 @@ function hoursText(dr) {
 $("#docGrid").innerHTML = CONFIG.doctors.map(function (x) {
   var ini = x.name.replace("د. ", "").split(" ")[0].charAt(0);
   return '<article class="card doc"><div class="doc-top"><span class="avatar" aria-hidden="true">' + esc(ini) + "</span><div><h3>" + esc(x.name) + '</h3><div class="title">' + esc(x.title) + " " + esc(spec(x.spec).name) + "</div></div></div>" +
-    '<dl class="kv"><dt>المؤهل</dt><dd>' + show(x.degree) + "</dd><dt>الخبرة</dt><dd>" + num(x.years) + ' سنة <span class="todo">TODO</span></dd><dt>اللغات</dt><dd>' + esc(x.langs.join("، ")) + "</dd><dt>أيام الكشف</dt><dd>" + esc(daysText(x)) + "</dd><dt>الساعات</dt><dd>" + hoursText(x) + "</dd><dt>رقم النقابة</dt><dd>" + show(x.syndicateNo) + "</dd></dl>" +
+    '<dl class="kv"><dt>المؤهل</dt><dd>' + show(x.degree) + "</dd><dt>الخبرة</dt><dd>" + num(x.years) + ' سنة</dd><dt>اللغات</dt><dd>' + esc(x.langs.join("، ")) + "</dd><dt>أيام الكشف</dt><dd>" + esc(daysText(x)) + "</dd><dt>الساعات</dt><dd>" + hoursText(x) + "</dd><dt>رقم النقابة</dt><dd>" + show(x.syndicateNo) + "</dd></dl>" +
     '<button class="btn sm" type="button" data-book-doc="' + x.id + '">احجز عند ' + esc(x.name) + "</button></article>";
 }).join("");
 $("#insurer").innerHTML = '<option value="">من غير تأمين (كاش)</option>' + CONFIG.insurers.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
