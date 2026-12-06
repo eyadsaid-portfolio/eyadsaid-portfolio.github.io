@@ -123,8 +123,12 @@
       '</dl></div>' +
       '<p class="sub" style="font-size:14.5px">' + u.message + '</p>' +
       '<div class="checker__nav"><button type="button" class="btn btn--ghost" data-back>Back</button><span class="spacer"></span><button type="button" class="btn btn--gold" data-submit>Request a Callback</button></div>';
+    Array.prototype.forEach.call(steps, function (s) { s.hidden = true; });
+    review.hidden = false;
+    done.hidden = true;
+    Array.prototype.forEach.call(prog.children, function (s) { s.dataset.on = 'true'; });
     review.querySelector('h3').focus({ preventScroll: true });
-    review.querySelector('[data-back]').addEventListener('click', function () { show(4); });
+    review.querySelector('[data-back]').addEventListener('click', function () { review.hidden = true; show(4); });
     review.querySelector('[data-submit]').addEventListener('click', complete);
   }
 
