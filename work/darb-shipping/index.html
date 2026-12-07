@@ -290,10 +290,6 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       <a href="#tracking">تتبع شحنة</a>
     </nav>
     <div class="head-act">
-      <a class="head-tel" href="#quote" data-tel="landline">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4-2 1.3a12 12 0 0 0 5.6 5.6l1.3-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>
-        <bdi data-cfg="landline">رقم تجريبي</bdi>
-      </a>
       <a class="btn sm" href="#quote">اطلب عرض سعر</a>
       <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
         <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -335,7 +331,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
         <a class="btn" href="#quote">اطلب عرض سعر<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5 7 12l6.5 6.5"/></svg></a>
         <a class="btn ghost" href="#tracking">تتبع شحنة</a>
       </div>
-      <p class="hero-tel">للاستفسار المباشر: <a href="#quote" data-tel="landline"><bdi data-cfg="landline">رقم تجريبي</bdi></a> <span aria-hidden="true">·</span> <bdi data-cfg="hours">السبت – الخميس، 8 ص – 6 م</bdi></p>
+      <p class="hero-tel">المسارات والأسعار تحت، والطلب من الفورم أو واتساب <span aria-hidden="true">·</span> <bdi data-cfg="hours">السبت – الخميس، 8 ص – 6 م</bdi></p>
     </div>
   </div>
 </section>
@@ -581,9 +577,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       </div>
       <div>
         <h4>تواصل</h4>
-        <a class="f-tel" href="#quote" data-tel="landline"><bdi data-cfg="landline">رقم تجريبي</bdi></a>
-        <p><a href="#" data-wa="أهلاً، عايز أستفسر عن نقل شحنة للشركات">واتساب المبيعات</a></p>
-        <p><a data-mail="email" href="#"><bdi data-cfg="email">demo@example.com</bdi></a></p>
+        <a class="f-tel" href="#" data-wa="أهلاً، شفت نموذج موقع الدرب السريع وعايز أعرف تفاصيل أكتر">واتساب المبيعات</a>
+        <p style="margin-top:8px;font-size:14px;opacity:.75">ده نموذج تصميم. بيانات الشركة والتواصل بتتحدد لما الموقع يتشغّل لعميل حقيقي.</p>
       </div>
       <div>
         <h4>مواعيد العمل</h4>
@@ -592,8 +587,6 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       </div>
     </div>
     <div class="f-legal">
-      <span>سجل تجاري <bdi data-cfg="registration">عينة تصميم</bdi></span>
-      <span>بطاقة ضريبية <bdi data-cfg="taxId">عينة تصميم</bdi></span>
       <span>© <bdi class="num" id="year">2026</bdi> <bdi data-cfg="legalName">الدرب السريع للنقل والتخزين</bdi></span>
     </div>
   </div>
@@ -604,7 +597,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   <span>واتساب</span>
 </a>
 
-<noscript><div class="container" style="padding:16px 24px;background:#fff4d6;color:#16232e;font-weight:700">جدول المسارات ونموذج الطلب محتاجين JavaScript. للاستفسار: <bdi>رقم تجريبي</bdi></div></noscript>
+<noscript><div class="container" style="padding:16px 24px;background:#fff4d6;color:#16232e;font-weight:700">جدول المسارات ونموذج الطلب محتاجين JavaScript. ده نموذج تصميم مش موقع شركة شغّال.</div></noscript>
 <!-- السكريبت في src/pageScript.ts: الهوست بيمنع السكريبت المضمّن. نفس الكود بالظبط. -->
 
 <script>
@@ -614,13 +607,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 var CONFIG = {
   name: "الدرب السريع",
   legalName: "الدرب السريع للنقل والتخزين",
-  landline: "رقم تجريبي",        
-  landlineDial: "+2034000000",       
-  whatsapp: "",          
-  email: "demo@example.com",        
+  whatsapp: "201207304628",
   hours: "السبت – الخميس، 8 ص – 6 م",
-  registration: "عينة تصميم",            
-  taxId: "عينة تصميم",              
   fleet: { trucks: 42, warehouseM2: 9600, years: 11 },   
   branches: [                        
     { city: "القاهرة", address: "المنطقة الصناعية، مدينة 6 أكتوبر", mapUrl: "" },
@@ -659,7 +647,7 @@ var HERO = {
     });
   }
   function n(x) { return Number(x).toLocaleString("en-US"); }
-  function wa(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
+  function wa(text) { return "https://wa.me/" + (CONFIG.whatsapp || "") + "?text=" + encodeURIComponent(text); }
   /* الملفات بتتخدم من نفس أصل الصفحة. لو الصفحة بتتعرض تحت تصريح مؤقت (lease) بنمرّره مع الملف. */
   function asset(name) {
     if (!name) return "";
@@ -675,10 +663,6 @@ var HERO = {
   $$("[data-cfg]").forEach(function (el) {
     var v = CONFIG[el.getAttribute("data-cfg")];
     if (v != null && v !== "") el.textContent = v;
-  });
-  $$("[data-tel]").forEach(function (a) { a.setAttribute("href", "#quote"); });
-  $$("[data-mail]").forEach(function (a) {
-    a.setAttribute("href", "mailto:" + CONFIG.email);
   });
   $$("[data-wa]").forEach(function (a) {
     a.setAttribute("href", wa(a.getAttribute("data-wa")));
@@ -949,7 +933,7 @@ var HERO = {
     ld.type = "application/ld+json";
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "MovingCompany",
-      name: CONFIG.legalName, telephone: CONFIG.landlineDial, email: CONFIG.email,
+      name: CONFIG.legalName + " (نموذج تصميم)",
       areaServed: { "@type": "Country", name: "EG" },
       address: CONFIG.branches.map(function (b) {
         return { "@type": "PostalAddress", addressLocality: b.city, streetAddress: b.address, addressCountry: "EG" };
