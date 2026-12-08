@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELA Developments | New Cairo and North Coast</title>
+<meta name="description" content="Design sample: a real estate developer website with filterable residences and a viewing request. Built by Eyad Said.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;800&family=Bodoni+Moda:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0c0c0d;--st:#d8d3ca;--g:#c8a35a;--mut:#8d8a84}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--st);font:300 16px/1.7 Archivo,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;color:#fff;background:linear-gradient(180deg,rgba(12,12,13,.85),rgba(12,12,13,.55));backdrop-filter:blur(8px)}
+header b{font:800 22px Archivo;letter-spacing:.5em}
+header nav a{margin-left:32px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:flex-end;background:url(https://images.unsplash.com/photo-1758448511320-05d7d28f4298?auto=format&fit=crop&w=1800&q=70) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c0c0d 2%,rgba(12,12,13,.15) 60%)}
+.hero>div{position:relative;z-index:2;padding:0 4vw 8vh;width:100%}
+.hero h1{font:500 clamp(54px,11vw,180px)/.9 'Bodoni Moda',serif;color:#fff;letter-spacing:-.03em}
+.hero h1 i{color:var(--g)}
+.hero p{max-width:460px;margin-top:26px;font-size:17px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2a2a2c;border-bottom:1px solid #2a2a2c}
+.meta div{padding:34px 4vw;border-right:1px solid #2a2a2c}
+.meta b{display:block;font:500 54px 'Bodoni Moda',serif;color:#fff;line-height:1}
+.meta span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+section{padding:110px 4vw}
+.k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--g)}
+h2{font:500 clamp(36px,5vw,72px)/1 'Bodoni Moda',serif;color:#fff;margin:16px 0 44px;max-width:780px}
+.tabs{display:flex;gap:6px;margin-bottom:34px}
+.tabs button{background:none;border:1px solid #333;color:var(--st);padding:11px 24px;font:500 12px Archivo;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.tabs button.on{background:var(--g);color:#000;border-color:var(--g)}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.u{background:#151516;padding:0 0 26px;transition:.3s}
+.u:hover{background:#1c1c1e}
+.u img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.3);transition:.6s}
+.u:hover img{filter:none}
+.u h3{font:500 28px 'Bodoni Moda',serif;color:#fff;margin:20px 26px 6px}
+.u p{margin:0 26px;color:var(--mut);font-size:14px}
+.u em{display:block;margin:14px 26px 0;font:500 12px Archivo;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-style:normal}
+.arch{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:center}
+.arch img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.arch p{margin-bottom:18px;color:#aaa6a0}
+.enq{background:var(--st);color:var(--k);display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.enq h2{color:var(--k)}
+form{display:grid;gap:18px}
+input,select{background:none;border:0;border-bottom:1px solid #8d8a84;padding:14px 0;font:300 17px Archivo;color:var(--k);width:100%}
+form button{background:var(--k);color:#fff;border:0;padding:18px;font:500 12px Archivo;letter-spacing:.25em;text-transform:uppercase;cursor:pointer}
+#ok{display:none;font-weight:500}
+footer{padding:40px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(34px);transition:1s}.rv.on{opacity:1;transform:none}
+@media(max-width:860px){.units,.meta,.arch,.enq{grid-template-columns:1fr}.meta div{border-right:0;border-bottom:1px solid #2a2a2c}header nav a:nth-child(n+2){display:none}section{padding:70px 6vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+
+.eyad-wa{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25d366;color:#062b16;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none}
+.eyad-wa:hover{filter:brightness(1.06)}
+.eyad-wa svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media(max-width:600px){.eyad-wa{right:10px;bottom:10px;font-size:12px;padding:10px 13px}}
+</style>
+</head>
+<body>
+<header><b>VELA</b><nav><a href="#res">Residences</a><a href="#arch">Architecture</a><a href="#enq">Enquire</a></nav></header>
+<div class="hero"><div><h1>Space to live<br><i>beyond ordinary.</i></h1><p>Residential destinations in New Cairo and on Egypt's North Coast, planned around architecture, landscape and daily life. Design sample.</p></div></div>
+<div class="meta"><div><b>2</b><span>Developments</span></div><div><b>6</b><span>Residential parcels</span></div><div><b>2029</b><span>Final delivery</span></div></div>
+
+<section id="res"><div class="k">Residences</div><h2 class="rv">Choose a place, then a plan.</h2>
+<div class="tabs" id="tabs"><button class="on" data-f="all">All</button><button data-f="New Cairo">New Cairo</button><button data-f="North Coast">North Coast</button></div>
+<div class="units" id="units"></div></section>
+
+<section class="arch" id="arch"><img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1527576539890-dfa815648363?auto=format&fit=crop&w=1200&q=70" alt="Curved facade of a residential tower"><div class="rv"><div class="k">Architecture</div><h2>We plan the ground before we draw the buildings.</h2><p>Light, wind and walking distance are fixed first. Facades come after. Every parcel keeps open land at its centre.</p><p>Sample copy for a design demonstration.</p></div></section>
+
+<section class="enq" id="enq"><div><div class="k" style="color:#7a5d22">Enquire</div><h2>Reserve a viewing.</h2><p>Sample form: it writes your details into a WhatsApp message to Eyad, the developer. Nothing is stored on a server.</p></div>
+<form id="f"><input required placeholder="Full name"><input required type="tel" placeholder="Phone"><select id="sel"></select><button>Request a viewing</button><div id="ok">Opening WhatsApp...</div></form></section>
+<footer><span>VELA Developments is fictional · Design sample by Eyad Said</span><a href="https://eyadsaid-portfolio.github.io/preview/">Back to portfolio</a></footer>
+<script>
+(function(){
+var U=[['Courtyard Residences','New Cairo','2 to 3 bedrooms · from 140 m²','https://images.unsplash.com/photo-1780427670049-43aa7921e3f0?auto=format&fit=crop&w=800&q=70','Delivery 2027'],['Garden Terraces','New Cairo','Ground floor with garden · 180 m²','https://images.unsplash.com/photo-1774311237295-a65a4c1ff38a?auto=format&fit=crop&w=800&q=70','Delivery 2028'],['Sea Lofts','North Coast','Open plan · sea view · 110 m²','https://images.unsplash.com/photo-1665249934445-1de680641f50?auto=format&fit=crop&w=800&q=70','Delivery 2028'],['Dune Villas','North Coast','Four bedrooms · private pool · 320 m²','https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=70','Delivery 2029'],['Park Penthouses','New Cairo','Duplex · roof terrace · 260 m²','https://images.unsplash.com/photo-1766445318570-1dc4bf3f5d79?auto=format&fit=crop&w=800&q=70','Delivery 2029'],['Marina Suites','North Coast','1 to 2 bedrooms · from 85 m²','https://images.unsplash.com/photo-1531591022136-eb8b0da1e6d0?auto=format&fit=crop&w=800&q=70','Delivery 2027']];
+var c=document.getElementById('units'),s=document.getElementById('sel');
+function draw(f){c.innerHTML='';U.filter(function(u){return f==='all'||u[1]===f}).forEach(function(u){var d=document.createElement('div');d.className='u';d.innerHTML='<img loading="lazy" src="'+u[3]+'" alt="'+u[0]+'"><h3>'+u[0]+'</h3><p>'+u[1]+' · '+u[2]+'</p><em>'+u[4]+'</em>';c.appendChild(d)})}
+draw('all');U.forEach(function(u){s.add(new Option(u[0]+' ('+u[1]+')'))});
+document.getElementById('tabs').onclick=function(e){if(e.target.dataset.f){[].forEach.call(this.children,function(b){b.classList.remove('on')});e.target.classList.add('on');draw(e.target.dataset.f)}};
+document.getElementById('f').onsubmit=function(e){
+e.preventDefault();
+var f=this,L=[];
+[].forEach.call(f.querySelectorAll('input,select,textarea'),function(el){
+ if(!el.value)return;
+ var lab=el.getAttribute('placeholder')||(el.tagName==='SELECT'?'Selection':'Field');
+ L.push(lab+': '+el.value);
+});
+var msg='Enquiry from the VELA Developments sample page\n\n'+L.join('\n')+'\n\n(Sent from the VELA Developments design sample by Eyad Said)';
+var ok=document.getElementById('ok');
+if(!ok){ok=document.createElement('div');ok.id='ok';f.appendChild(ok);}
+ok.textContent='Opening WhatsApp with your details written in. Tap send and it reaches Eyad, the developer.';
+ok.style.display='block';
+window.open('https://wa.me/201207304628?text='+encodeURIComponent(msg),'_blank');
+};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
+<a class="eyad-wa" href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20this%20sample%20site%20and%20I%20want%20to%20know%20what%20a%20site%20like%20it%20would%20cost." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A9.9 9.9 0 1 0 12 2zm0 2a7.9 7.9 0 1 1-4 14.7l-.4-.2-2.8.8.8-2.7-.2-.4A7.9 7.9 0 0 1 12 4z"/></svg><span>Want a site like this? WhatsApp me</span></a>
+</body>
+</html>
