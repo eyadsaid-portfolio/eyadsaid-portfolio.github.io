@@ -51,6 +51,11 @@ footer{padding:36px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
 .rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.on{opacity:1;transform:none}
 @media(max-width:860px){.hero,.menu,.priv{grid-template-columns:1fr}.hero .im{min-height:320px;border-radius:0}.photos{grid-template-columns:1fr 1fr}.photos img:first-child{grid-column:span 2;grid-row:auto;min-height:260px}header nav a:not(.res-btn){display:none}.book form{grid-template-columns:1fr}.book button{grid-column:auto}section{padding:64px 6vw}}
 @media(prefers-reduced-motion:reduce){.mq span{animation:none;padding-left:0}*{transition:none!important}.rv{opacity:1;transform:none}}
+
+.eyad-wa{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25d366;color:#062b16;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none}
+.eyad-wa:hover{filter:brightness(1.06)}
+.eyad-wa svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media(max-width:600px){.eyad-wa{right:10px;bottom:10px;font-size:12px;padding:10px 13px}}
 </style>
 </head>
 <body>
@@ -67,17 +72,32 @@ footer{padding:36px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
 
 <section class="book" id="book"><div class="k" style="color:#d4c88a">Reservations</div><h2>Book a table.</h2>
 <form id="f"><input required placeholder="Name"><input required type="tel" placeholder="Phone"><input type="date" required><select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 to 8 guests</option></select><select style="grid-column:span 2"><option>18:30</option><option>20:00</option><option>21:30</option></select><button>Request this table</button></form><div id="ok">Reservation request captured (demo only, nothing sent).</div></section>
-<footer><span>Oliva House is fictional · Design sample by Eyad Said</span><a href="https://eyadsaid-portfolio.github.io/">Back to portfolio</a></footer>
+<footer><span>Oliva House is fictional · Design sample by Eyad Said</span><a href="/">Back to portfolio</a></footer>
 <script>
 (function(){
 var M={'Small plates':[['Hummus, brown butter','Chickpea, pine nuts, warm bread','95'],['Grilled halloumi','Fig, thyme honey','120'],['Charred aubergine','Tahini, pomegranate','110']],'From the grill':[['Lamb kofta','Sumac onions, flatbread','260'],['Whole sea bream','Lemon, oregano, olive oil','340'],['Chicken shish','Garlic toum, pickles','230']],'Sweet':[['Knafeh, warm','Orange blossom, pistachio','120'],['Olive oil cake','Citrus, labneh','105']]};
 var cat=document.getElementById('cat'),d=document.getElementById('dishes');
 function show(k){[].forEach.call(cat.children,function(b){b.classList.toggle('on',b.textContent===k)});d.innerHTML=M[k].map(function(x){return '<div class="dish"><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div><b>EGP '+x[2]+'</b></div>'}).join('')}
 Object.keys(M).forEach(function(k,i){var b=document.createElement('button');b.textContent=k;b.onclick=function(){show(k)};cat.appendChild(b);if(!i)show(k)});
-document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').style.display='block'};
+document.getElementById('f').onsubmit=function(e){
+e.preventDefault();
+var f=this,L=[];
+[].forEach.call(f.querySelectorAll('input,select,textarea'),function(el){
+ if(!el.value)return;
+ var lab=el.getAttribute('placeholder')||(el.tagName==='SELECT'?'Selection':'Field');
+ L.push(lab+': '+el.value);
+});
+var msg='Enquiry from the Oliva House sample page\n\n'+L.join('\n')+'\n\n(Sent from the Oliva House design sample by Eyad Said)';
+var ok=document.getElementById('ok');
+if(!ok){ok=document.createElement('div');ok.id='ok';f.appendChild(ok);}
+ok.textContent='Opening WhatsApp with your details written in. Tap send and it reaches Eyad, the developer.';
+ok.style.display='block';
+window.open('https://wa.me/201207304628?text='+encodeURIComponent(msg),'_blank');
+};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
 })();
 </script>
+<a class="eyad-wa" href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20this%20sample%20site%20and%20I%20want%20to%20know%20what%20a%20site%20like%20it%20would%20cost." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A9.9 9.9 0 1 0 12 2zm0 2a7.9 7.9 0 1 1-4 14.7l-.4-.2-2.8.8.8-2.7-.2-.4A7.9 7.9 0 0 1 12 4z"/></svg><span>Want a site like this? WhatsApp me</span></a>
 </body>
 </html>

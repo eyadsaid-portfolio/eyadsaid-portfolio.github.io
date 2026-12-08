@@ -58,6 +58,11 @@ footer b{font:italic 32px 'Cormorant Garamond',serif;color:#fff}
 .rv{opacity:0;transform:translateY(30px);transition:1s}.rv.on{opacity:1;transform:none}
 @media(max-width:820px){.dest,.band{grid-template-columns:1fr}.dest a:nth-child(2){margin-top:0}.top nav a:nth-child(n+3){display:none}section{padding:70px 6vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+
+.eyad-wa{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25d366;color:#062b16;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none}
+.eyad-wa:hover{filter:brightness(1.06)}
+.eyad-wa svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media(max-width:600px){.eyad-wa{right:10px;bottom:10px;font-size:12px;padding:10px 13px}}
 </style>
 </head>
 <body>
@@ -88,7 +93,7 @@ footer b{font:italic 32px 'Cormorant Garamond',serif;color:#fff}
 
 <section><p class="q rv">"We saw less than on any trip we have taken, and remember more of it."</p><p style="text-align:center;margin-top:18px;color:var(--mut);font-size:13px;letter-spacing:.2em;text-transform:uppercase">Sample testimonial</p></section>
 
-<footer><div><b>Sand &amp; Current</b><p>Private journeys through Egypt.</p></div><div><p>hello@sandandcurrent.example</p><p>Design sample by Eyad Said</p><p><a href="https://eyadsaid-portfolio.github.io/">Back to portfolio</a></p></div></footer>
+<footer><div><b>Sand &amp; Current</b><p>Private journeys through Egypt.</p></div><div><p><a href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20the%20Sand%20%26%20Current%20sample%20and%20I%20want%20to%20know%20what%20a%20site%20like%20it%20would%20cost." target="_blank" rel="noopener">WhatsApp Eyad</a></p><p>Design sample by Eyad Said</p><p><a href="/">Back to portfolio</a></p></div></footer>
 
 <script>
 (function(){
@@ -110,10 +115,16 @@ var days=plan[r].slice(0,Math.min(5,d)).map(function(x,i){return '<li><b>Day '+(
 out.innerHTML='<h3>'+r+', '+Q[1].o[A.days]+'</h3><p style="color:var(--mut)">'+Q[2].o[A.party]+' · '+Q[3].o[A.pace]+' pace</p><ul style="margin-top:14px">'+days+'</ul><p style="margin-top:16px;font-size:14px;color:var(--mut)">Illustrative estimate from USD '+est.toLocaleString()+'. Sample only, not a real price.</p>';
 }
 render();
-document.getElementById('send').onclick=function(e){e.preventDefault();out.insertAdjacentHTML('beforeend','<p style="margin-top:14px;color:var(--clay)">Enquiry captured (demo: nothing is sent).</p>')};
+document.getElementById('send').onclick=function(e){e.preventDefault();
+var msg='Journey enquiry from the Sand & Current sample\n\nRegion: '+Q[0].o[A.region]+'\nLength: '+Q[1].o[A.days]+'\nParty: '+Q[2].o[A.party]+'\nPace: '+Q[3].o[A.pace]+'\n\n(Sent from the Sand & Current design sample by Eyad Said)';
+var n=document.getElementById('sendNote');
+if(!n){n=document.createElement('p');n.id='sendNote';n.style.cssText='margin-top:14px;color:var(--clay)';out.appendChild(n);}
+n.textContent='Opening WhatsApp with this journey written in. Tap send and it reaches Eyad, the developer.';
+window.open('https://wa.me/201207304628?text='+encodeURIComponent(msg),'_blank');};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
 })();
 </script>
+<a class="eyad-wa" href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20this%20sample%20site%20and%20I%20want%20to%20know%20what%20a%20site%20like%20it%20would%20cost." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A9.9 9.9 0 1 0 12 2zm0 2a7.9 7.9 0 1 1-4 14.7l-.4-.2-2.8.8.8-2.7-.2-.4A7.9 7.9 0 0 1 12 4z"/></svg><span>Want a site like this? WhatsApp me</span></a>
 </body>
 </html>
