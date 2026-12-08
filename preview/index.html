@@ -23,21 +23,14 @@ nav b{font:600 14px 'JetBrains Mono';color:var(--ac)}
 nav div a{margin-left:22px;color:var(--mut);font-size:14px}
 nav div a:hover{color:var(--tx)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 5vw}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:90px 0 70px}
+.hero{padding:96px 0 74px;max-width:1080px}
 .tag{font:400 13px 'JetBrains Mono';color:var(--ac);margin-bottom:18px}
-h1{font-size:clamp(40px,6vw,74px);letter-spacing:-.02em}
+h1{font-size:clamp(40px,6.2vw,86px);letter-spacing:-.025em}
 h1 em{font-style:normal;color:var(--ac)}
-.hero p{color:var(--mut);margin:22px 0 30px;max-width:520px;font-size:18px}
+.hero p{color:var(--mut);margin:22px 0 30px;max-width:660px;font-size:18px}
 .btn{display:inline-block;padding:13px 24px;border-radius:8px;font-weight:500;margin-right:10px;border:1px solid var(--line)}
 .btn.p{background:var(--ac);color:#04130d;border-color:var(--ac)}
-.term{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(78,240,180,.25)}
-.term .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
-.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a3442}
-.term .bar span{margin-left:10px;font:400 12px 'JetBrains Mono';color:var(--mut)}
-.term pre{padding:20px;font:400 13px/1.7 'JetBrains Mono';min-height:330px;white-space:pre-wrap;color:#c9d4e2}
 .k{color:#ff7ab2}.s{color:#9be88a}.f{color:var(--ac2)}.c{color:#5d6b7d}
-.caret{display:inline-block;width:8px;height:15px;background:var(--ac);vertical-align:-2px;animation:b 1s steps(2) infinite}
-@keyframes b{50%{opacity:0}}
 .stack{display:flex;flex-wrap:wrap;gap:10px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stack span{font:400 13px 'JetBrains Mono';padding:7px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
 section{padding:90px 0}
@@ -68,11 +61,11 @@ h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
 footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.on{opacity:1;transform:none}
-@media(max-width:860px){.hero,.about{grid-template-columns:1fr}.layers,.cases{grid-template-columns:1fr}.hero{padding-top:50px}nav div a:nth-child(n+3){display:none}.term pre{font-size:12px;min-height:290px}}
+@media(max-width:860px){.hero,.about{grid-template-columns:1fr}.layers,.cases{grid-template-columns:1fr}.hero{padding-top:50px}nav div a:nth-child(n+3){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#rain{display:none}}
 
 .cs{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.cs img{width:100%;height:100%;min-height:300px;object-fit:contain;background:#0a0e14;display:block}
+.cs img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:center;background:#0a0e14;display:block}
 .cs .bd{padding:36px}
 .cs ul{list-style:none;margin:18px 0 22px}
 .cs li{padding:9px 0;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
@@ -83,15 +76,10 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 .proc h3{font-size:20px;margin:6px 0}
 .proc p{color:var(--mut);font-size:15px}
 .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-@media(max-width:860px){.cs,.proc{grid-template-columns:1fr}.cs .bd{padding:24px}}
+@media(max-width:860px){.cs,.proc{grid-template-columns:1fr}.cs .bd{padding:24px}.cs img{height:430px;min-height:0;object-position:center}}
 
 .btn.wa{border-color:rgba(37,211,102,.55);color:#3ddc84}
 .btn.wa:hover{background:rgba(37,211,102,.12);color:#3ddc84}
-
-.eyad-wa{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25d366;color:#062b16;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none}
-.eyad-wa:hover{filter:brightness(1.06)}
-.eyad-wa svg{width:16px;height:16px;fill:currentColor;flex:none}
-@media(max-width:600px){.eyad-wa{right:10px;bottom:10px;font-size:12px;padding:10px 13px}}
 
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px;align-items:start}
 .pack{border:1px solid var(--line);border-radius:16px;padding:26px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
@@ -115,8 +103,16 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 .packcta .btn.p{background:#25d366;border-color:#25d366;color:#062b16}
 .packcta .btn.p:hover{filter:brightness(1.06)}
 .packcta .btn.s{color:#3ddc84;border-color:rgba(37,211,102,.45)}
+.packcta .alt{display:block;text-align:center;font-size:12.5px;color:var(--mut);margin-top:2px;text-decoration:underline;text-underline-offset:3px}
+.packcta .alt:hover{color:var(--tx)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 2px}
+.facts span{font:400 12px 'JetBrains Mono';padding:6px 11px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+.refs{color:var(--mut);font-size:13.5px;line-height:1.5;margin:16px 0 0;max-width:520px}
 .packcta .btn.s:hover{background:rgba(37,211,102,.10);color:#3ddc84}
 @media(max-width:860px){.packs{grid-template-columns:1fr}}
+.next{color:var(--mut);font-size:15px;line-height:1.6;margin:12px 0 0;max-width:680px}
+.next b{color:var(--tx);font-weight:600}
+.nopay{color:var(--mut);font-size:12.5px;line-height:1.5;margin:10px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -130,10 +126,6 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 <h1>I build <em>full-stack websites</em> for small businesses.</h1>
 <p>Fast pages, booking and quote forms that reach you on WhatsApp or land in a database, Arabic and English, and the site launched and live. One developer, front end and back end, from the first sketch to the day it goes online.</p>
 <a class="btn p" href="#work">See the work</a><a class="btn wa" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B4%D8%BA%D9%84%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D8%A8%D9%8A%D8%B2%D9%86%D8%B3%20%D8%B5%D8%BA%D9%8A%D8%B1" target="_blank" rel="noopener">WhatsApp me</a>
-</div>
-<div class="term" aria-label="Animated code sample">
-<div class="bar"><i></i><i></i><i></i><span>form.js</span></div>
-<pre id="code"></pre>
 </div>
 </header>
 <div class="stack" id="stack"><span>HTML / CSS / JavaScript</span><span>Booking and quote forms</span><span>WhatsApp hand-off</span><span>Arabic RTL and English</span><span>Responsive layouts</span><span>Hosting and launch</span><span>Speed on a phone</span><span>Backend endpoints that store requests</span></div>
@@ -154,7 +146,7 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 <p class="sub rv">One project is real and running: a travel business site. The rest are design samples I built to show range. Each is labelled.</p>
 <div class="cases">
 
-<a class="case rv" href="https://haidytravel.github.io" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1760650454610-0a4c9a5d0bb6?auto=format&fit=crop&w=900&q=70" alt="Camels and riders approaching the pyramids"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Haidy Travel</h3><p>Trip booking site for day and overnight trips from Cairo, Alexandria and Mansoura. Trip cards, itineraries, price calculator, and a booking form that prepares the WhatsApp message.</p><div class="t">HTML · CSS · JS · RTL · WhatsApp booking</div></div></a>
+<a class="case rv" href="https://haidytravel.github.io" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="https://eyadsaid-portfolio.github.io/preview/img/work-haidy-phone.svg" alt="The Haidy Travel site on a phone: the Port Said trip with its price, and a countdown to the next departure"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Haidy Travel</h3><p>Trip booking site for day and overnight trips from Cairo, Alexandria and Mansoura. Trip cards, itineraries, price calculator, and a booking form that prepares the WhatsApp message.</p><div class="t">HTML · CSS · JS · RTL · WhatsApp booking</div></div></a>
 
 <a class="case rv" href="https://eyadsaid-portfolio.github.io/preview/work/darb-shipping/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&fit=crop&w=900&q=70" alt="Container ship loaded by cranes at a port"><span class="sample">Sample</span></div><div class="bd"><h3>Al Darb Al Sarie (shipping)</h3><p>Arabic one-page sample for a freight and storage company: route table, services and a quote request form. Fictional company, built to show the Arabic layout.</p><div class="t">HTML · CSS · JS · Arabic RTL · Quote form</div></div></a>
 
@@ -174,11 +166,14 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 
 <section><div class="wrap"><h2 class="rv">Case study: Haidy Travel</h2>
 <p class="sub rv">A real business site I built and run: how a trip company takes bookings without a booking system.</p>
-<div class="cs rv"><img loading="lazy" src="https://eyadsaid-portfolio.github.io/img/work-haidy.jpg" alt="Haidy Travel website"><div class="bd"><div class="tag">// real project</div><h3 style="font-size:28px">Trips from Cairo, Alexandria and Mansoura</h3>
+<div class="cs rv"><img loading="lazy" src="https://eyadsaid-portfolio.github.io/preview/img/work-haidy-phone.svg" alt="The Haidy Travel site on a phone, showing the Port Said trip and the countdown to the next departure"><div class="bd"><div class="tag">// real project</div><h3 style="font-size:28px">Trips from Cairo, Alexandria and Mansoura</h3>
 <ul><li><b>The problem.</b> Customers asked the same questions by message: prices per city, pickup points, what is included.</li><li><b>What I built.</b> Trip cards, itineraries, a price calculator by departure city, pickup points, and a booking form.</li><li><b>How booking works.</b> The form prepares a WhatsApp message with every detail filled in, so the customer only taps send.</li><li><b>Stack.</b> HTML, CSS and JavaScript, Arabic right-to-left, mobile first, hosted on GitHub Pages.</li></ul>
-<a class="btn p" href="https://haidytravel.github.io" target="_blank" rel="noopener">Open the live site</a></div></div></div></section>
+<div class="facts"><span>Live now</span><span>3 departure cities</span><span>About 20 seats a trip</span><span>Half deposit by Vodafone Cash</span></div>
+<a class="btn p" href="https://haidytravel.github.io" target="_blank" rel="noopener">Open the live site</a>
+<p class="refs">References on request. If you are serious about a project I can introduce you to the client before you decide.</p></div></div></div></section>
 <section><div class="wrap"><h2 class="rv">How a project runs</h2><p class="sub rv">Four steps, one person, no hand-offs.</p>
-<div class="proc"><div class="rv"><b>01</b><h3>Brief</h3><p>What the business does, who the customers are, what the site must make happen.</p></div><div class="rv"><b>02</b><h3>Design</h3><p>Layout and content agreed with you before any code is written.</p></div><div class="rv"><b>03</b><h3>Build</h3><p>Pages, forms and the backend written by hand, tested on a real phone, in Arabic and English.</p></div><div class="rv"><b>04</b><h3>Launch</h3><p>Domain, hosting and go-live, then fixes after the site is in use.</p></div></div></div></section>
+<div class="proc"><div class="rv"><b>01</b><h3>Brief</h3><p>What the business does, who the customers are, what the site must make happen.</p></div><div class="rv"><b>02</b><h3>Design</h3><p>Layout and content agreed with you before any code is written.</p></div><div class="rv"><b>03</b><h3>Build</h3><p>Pages, forms and the backend written by hand, tested on a real phone, in Arabic and English.</p></div><div class="rv"><b>04</b><h3>Launch</h3><p>Domain, hosting and go-live, then fixes after the site is in use.</p></div></div>
+<p class="sub rv" style="margin-top:30px">First step: one WhatsApp message telling me what the business does. I reply with what the site needs and what it will cost.</p></div></section>
 <section id="about"><div class="wrap about">
 <img class="rv" src="https://eyadsaid-portfolio.github.io/img/eyad.jpg" alt="Eyad Said" loading="lazy">
 <div class="rv"><h2>Hi, I'm Eyad.</h2>
@@ -189,26 +184,27 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 <section id="packages"><div class="wrap">
 <h2 class="rv">Packages</h2>
 <p class="sub rv">Fixed scope, one price agreed before I start. Domain and hosting are paid yearly, separately, in your own name.</p>
+<p class="next rv"><b>What happens next:</b> you send a message, I confirm the scope and give you a fixed quote, and the deposit starts the work.</p>
 <div class="packs">
 <div class="pack rv"><div class="mono">01 / LANDING PAGE</div><h3>One page, one offer</h3><div class="price">from EGP 3,000</div>
 <p class="lead">One page that makes a single offer impossible to miss.</p>
 <ul><li>One page, written and laid out around your offer</li><li>Your photos and text, cut down to what a customer needs to read</li><li>A contact form that opens WhatsApp with the details already written</li><li>Fast on a phone, and set up so Google can index it: technical setup only, not a ranking promise</li><li>If your photos or text cannot be used as they are, we either swap in stock at an extra cost, or you send new ones and the clock restarts</li><li>Ready in 3 to 5 days</li></ul>
 <p class="not">Not in this price: extra pages, a logo or brand design, online payment, or market research.</p>
-<p class="terms"><b>Terms:</b> two rounds of revisions included · the clock starts when your photos and text arrive · domain and hosting are paid yearly in your own name, not included.</p><div class="packcta"><a class="btn p" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20Landing%20Page%D8%8C%20%D9%85%D9%86%203%2C000%20%D8%AC%D9%86%D9%8A%D9%87." target="_blank" rel="noopener">Order this package</a><a class="btn s" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9." target="_blank" rel="noopener">Talk to me first</a></div></div>
+<p class="terms"><b>Terms:</b> two rounds of revisions included · the clock starts when your photos and text arrive · domain and hosting are paid yearly in your own name, not included.</p><div class="packcta"><a class="btn p" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B4%D8%BA%D9%84%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20Landing%20Page%D8%8C%20%D9%85%D9%86%203%2C000%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%3A%20%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B5%D9%88%D8%B1%20%D9%88%D9%86%D8%B5%D9%88%D8%B5%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%3A%20%28%D9%86%D8%B9%D9%85%20/%20%D9%84%D8%A3%29" target="_blank" rel="noopener">Start this package</a><p class="nopay">No payment now. The first message is only to confirm the scope and the start date.</p></div></div>
 
 <div class="pack rv"><div class="mono">02 / BUSINESS SITE</div><h3>The whole business</h3><div class="price">from EGP 8,000</div>
 <p class="lead">Everything a customer asks before they call, answered on one site.</p>
 <ul><li>Up to six sections: services, gallery, about, contact, and whatever else the business needs</li><li>Arabic right to left, English, or both</li><li>A booking or quote form, with a price calculator if the total depends on the choices</li><li>A section is one block of content on the site; extra pages are quoted separately</li><li>The price calculator covers up to five inputs; anything more complex is quoted separately</li><li>Set up for Google: page titles, descriptions, map and opening hours</li><li>You supply the English text; translation is not included</li><li>You own and verify the Google Business Profile; the verification itself is outside my control</li><li>Ready in about two weeks</li></ul>
 <p class="addon"><b>Add-on.</b> A payment gateway is available the same way, priced separately, and only after we confirm you can get a merchant account.</p>
 <p class="not">Not in this price: online payment, customer accounts, or a shop with stock and orders.</p>
-<p class="terms"><b>Terms:</b> two rounds of revisions included · the clock starts when your photos and text arrive · domain and hosting are paid yearly in your own name, not included.</p><div class="packcta"><a class="btn p" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20Business%20Site%D8%8C%20%D9%85%D9%86%208%2C000%20%D8%AC%D9%86%D9%8A%D9%87." target="_blank" rel="noopener">Order this package</a><a class="btn s" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9." target="_blank" rel="noopener">Talk to me first</a></div></div>
+<p class="terms"><b>Terms:</b> two rounds of revisions included · the clock starts when your photos and text arrive · domain and hosting are paid yearly in your own name, not included.</p><div class="packcta"><a class="btn p" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%AE%D8%AA%D8%A7%D8%B1.%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%3A%20%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20" target="_blank" rel="noopener">Talk to me first</a></div></div>
 
 <div class="pack rv"><div class="mono">03 / BOOKING OR ORDERING</div><h3>When people have to book</h3><div class="pricerow"><b>from EGP 15,000</b><span>if it is a ready system we adapt to you</span></div><div class="pricerow"><b>from EGP 20,000</b><span>if it is built from scratch, for you alone</span></div>
 <p class="lead">A booking flow that asks the right questions and does not lose the customer halfway.</p>
 <ul><li>A step-by-step booking or ordering flow, built around how you actually take bookings</li><li>The details you need to ask: dates, times, party size, rooms, add-ons</li><li>Every booking saved where you can see it, and sent to WhatsApp or email</li><li>Bookings reach you as a prefilled WhatsApp message or an email; fully automatic WhatsApp sending needs the WhatsApp Business API, quoted separately</li><li>At handover you own the code, the database and the hosting account</li><li>Tested on a real phone, including no slots left, a double tap and a bad connection</li><li>One fixed booking flow, for one trip or product type</li><li>Hosting, email sending and database costs are yours and billed separately</li><li>Ready in three to four weeks</li></ul>
 <p class="addon"><b>Add-on.</b> Payment gateway: available as an add-on, priced separately. It needs a merchant account in your name (commercial register and a bank account) and approval from a provider such as Paymob, Kashier or Fawry, so we check that first and quote it before anything is added.</p>
 <p class="not">Not in this price: taking card payments online, or connecting to a booking system you already pay for.</p>
-<p class="terms"><b>Terms:</b> two rounds of revisions included · the clock starts when your photos and text arrive · domain and hosting are paid yearly in your own name, not included.</p><div class="packcta"><a class="btn p" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20Booking%20%2F%20Ordering%D8%8C%20%D9%85%D9%86%2015%2C000%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%AC%D8%A7%D9%87%D8%B2%20%D8%A3%D9%88%2020%2C000%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%88%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B5%D9%81%D8%B1." target="_blank" rel="noopener">Order this package</a><a class="btn s" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%AE%D8%AA%D8%A7%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9." target="_blank" rel="noopener">Talk to me first</a></div></div>
+<p class="terms"><b>Terms:</b> two rounds of revisions included · the clock starts when your photos and text arrive · domain and hosting are paid yearly in your own name, not included.</p><div class="packcta"><a class="btn p" href="https://wa.me/201207304628?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D9%8A%D8%A7%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B4%D8%BA%D9%84%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%2015%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2.%0A%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%3A%20%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20" target="_blank" rel="noopener">Book a free 15-minute call</a></div></div>
 </div>
 <p class="sub rv" style="margin-top:26px">The final price comes after a short brief, because it depends on what the site has to do, not on how many pages it has. Anything outside the agreed scope is a separate quote.</p>
 </div></section>
@@ -219,38 +215,6 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 <script>
 (function(){
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var lines=[
-'<span class="c">// save the request, then hand off to WhatsApp</span>',
-'<span class="k">async function</span> <span class="f">sendBooking</span>(data) {',
-'  <span class="k">await</span> <span class="f">fetch</span>(API, {method: <span class="s">"POST"</span>,',
-'    body: <span class="f">JSON.stringify</span>(data)});',
-'  <span class="k">const</span> msg = <span class="s">`${data.trip}, ${data.people}`</span>;',
-'  window.<span class="f">open</span>(<span class="s">"https://wa.me/"</span> + PHONE +',
-'    <span class="s">"?text="</span> + <span class="f">encodeURIComponent</span>(msg));',
-'}',
-'',
-'<span class="c">// the row is stored before the message is sent</span>',
-'form.<span class="f">addEventListener</span>(<span class="s">"submit"</span>, <span class="f">sendBooking</span>);'
-];
-var el=document.getElementById('code');
-if(rm){el.innerHTML=lines.join('\n');}
-else{
- var li=0,out=[];
- (function step(){
-  if(li>=lines.length){el.innerHTML=out.join('\n')+'<span class="caret"></span>';setTimeout(function(){li=0;out=[];step()},4000);return}
-  var plain=lines[li].replace(/<[^>]+>/g,'').length,n=0,cur=lines[li];
-  (function type(){
-   n+=3;
-   if(n>=plain){out.push(cur);li++;el.innerHTML=out.join('\n')+'<span class="caret"></span>';setTimeout(step,120);return}
-   // reveal progressively by whole-line fade for markup safety: show partial of plain-length ratio
-   var shown=cur,tmp=document.createElement('div');tmp.innerHTML=cur;
-   var txt=tmp.textContent,cut=txt.slice(0,n),i=0;
-   (function walk(node){node.childNodes.forEach(function(c){if(c.nodeType==3){var t=c.textContent;c.textContent=t.slice(0,Math.max(0,cut.length-i));i+=t.length}else walk(c)})})(tmp);
-   el.innerHTML=out.join('\n')+(out.length?'\n':'')+tmp.innerHTML+'<span class="caret"></span>';
-   setTimeout(type,22);
-  })();
- })();
-}
 // code rain
 var cv=document.getElementById('rain');
 if(!rm&&cv){
@@ -274,6 +238,6 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
 })();
 </script>
-<a class="eyad-wa" href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20this%20sample%20site%20and%20I%20want%20to%20know%20what%20a%20site%20like%20it%20would%20cost." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A9.9 9.9 0 1 0 12 2zm0 2a7.9 7.9 0 1 1-4 14.7l-.4-.2-2.8.8.8-2.7-.2-.4A7.9 7.9 0 0 1 12 4z"/></svg><span>Want a site like this? WhatsApp me</span></a>
+
 </body>
 </html>
