@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eyad Said | Full-Stack Web Developer in Alexandria, Egypt</title>
@@ -59,10 +59,10 @@ h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
 .about p{color:var(--mut);margin-bottom:16px}
 .cta{text-align:center;background:linear-gradient(135deg,#0e1a17,#0e1219);border:1px solid var(--line);border-radius:20px;padding:70px 20px}
 footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.rv.on{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.on{opacity:1;transform:none}
 @media(max-width:860px){.hero,.about{grid-template-columns:1fr}.layers,.cases{grid-template-columns:1fr}.hero{padding-top:50px}nav div a:nth-child(n+3){display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#rain{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.rv{opacity:1!important;transform:none!important}#rain{display:none}}
 
 .cs{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .cs img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:center;background:#0a0e14;display:block}
@@ -234,8 +234,10 @@ if(!rm&&cv){
  requestAnimationFrame(draw);
 }
 // reveal
+if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(n){n.classList.add('on')})}else{
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+}
 })();
 </script>
 
