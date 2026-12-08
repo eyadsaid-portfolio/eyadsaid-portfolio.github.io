@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion / Med | Orthopaedic and Movement Clinic</title>
+<meta name="description" content="Design sample: an orthopaedic and rehabilitation clinic website with assessment booking. Built by Eyad Said.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bl:#0b5fff;--nv:#0a1b3d;--bg:#f4f7fb;--w:#fff;--mut:#46556f;--ln:#dde4f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.65 Manrope,sans-serif;color:var(--nv);background:var(--w)}
+a{color:inherit;text-decoration:none}
+.bar{background:var(--nv);color:#b9c6e2;font-size:13px;text-align:center;padding:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--ln);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);z-index:9}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--bl);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+header nav a{margin-left:26px;font-size:14px;font-weight:500;color:var(--mut)}
+.cta{background:var(--bl);color:#fff!important;padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.hero .l{padding:80px 5vw;display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;background:#dfe9ff;color:var(--bl);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+h1{font-size:clamp(38px,5vw,68px);line-height:1.04;font-weight:800;letter-spacing:-.03em}
+h1 span{color:var(--bl)}
+.hero p{color:var(--mut);margin:22px 0 30px;max-width:480px;font-size:18px}
+.hero .r{background:url(https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=1200&q=70) center/cover;position:relative}
+.stat{position:absolute;left:-40px;bottom:50px;background:#fff;border-radius:16px;padding:20px 26px;box-shadow:0 20px 50px rgba(10,27,61,.2);display:flex;gap:26px}
+.stat b{font-size:30px;font-weight:800;color:var(--bl);display:block;line-height:1}
+.stat span{font-size:12px;color:var(--mut)}
+section{padding:90px 5vw}
+.k{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--bl);text-transform:uppercase}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;margin:10px 0 40px;max-width:640px;line-height:1.1}
+.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.area{border:1px solid var(--ln);border-radius:18px;padding:26px;transition:.25s;background:#fff;cursor:pointer}
+.area:hover,.area.on{border-color:var(--bl);box-shadow:0 14px 40px rgba(11,95,255,.14);transform:translateY(-4px)}
+.area .ic{width:46px;height:46px;border-radius:13px;background:#e8efff;color:var(--bl);display:grid;place-items:center;font:800 15px Manrope;margin-bottom:16px}
+.area h3{font-size:19px;margin-bottom:6px}
+.area p{font-size:14px;color:var(--mut)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;background:var(--bg)}
+.split img{width:100%;border-radius:22px;aspect-ratio:4/3;object-fit:cover}
+.steps li{list-style:none;display:flex;gap:18px;margin-bottom:26px}
+.steps b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--nv);color:#fff;display:grid;place-items:center}
+.steps h3{font-size:18px}.steps p{color:var(--mut);font-size:15px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dr{border-radius:20px;overflow:hidden;border:1px solid var(--ln)}
+.dr img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.dr div{padding:20px}
+.dr small{color:var(--bl);font-weight:700}
+.book{background:var(--nv);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.book h2{color:#fff}.book p{color:#a9b8d6}
+form{background:#fff;color:var(--nv);padding:30px;border-radius:20px;display:grid;gap:14px}
+form input,form select{width:100%;padding:14px;border:1px solid var(--ln);border-radius:12px;font:inherit}
+form button{background:var(--bl);color:#fff;border:0;padding:15px;border-radius:12px;font:700 16px Manrope;cursor:pointer}
+#ok{display:none;color:#0a8a4a;font-weight:700}
+footer{padding:36px 5vw;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.on{opacity:1;transform:none}
+@media(max-width:1100px){.areas{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.cta{white-space:nowrap;padding:10px 16px;font-size:13px}.logo{font-size:17px;white-space:nowrap}.hero,.split,.book{grid-template-columns:1fr}.hero .r{min-height:320px}.stat{left:14px;right:14px;bottom:14px;gap:14px}.areas{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr 1fr}header nav a:not(.cta){display:none}}
+@media(max-width:520px){.areas,.team{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+
+.eyad-wa{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25d366;color:#062b16;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none}
+.eyad-wa:hover{filter:brightness(1.06)}
+.eyad-wa svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media(max-width:600px){.eyad-wa{right:10px;bottom:10px;font-size:12px;padding:10px 13px}}
+</style>
+</head>
+<body>
+<div class="bar">Design sample website. Motion / Med is a fictional clinic, not an operating medical service.</div>
+<header><a class="logo" href="#"><i>M</i>Motion / Med</a><nav><a href="#areas">Treatments</a><a href="#how">How it works</a><a href="#team">Team</a><a class="cta" href="#book">Book an assessment</a></nav></header>
+
+<div class="hero"><div class="l"><span class="pill">ORTHOPAEDICS · REHABILITATION</span><h1>Move better. <span>Recover with confidence.</span></h1><p>Assessment first. We look at how you move, agree what you want back, and plan the work from there.</p><div><a class="cta" href="#book">Book an assessment</a></div></div>
+<div class="r"><div class="stat"><div><b>45</b><span>min first visit</span></div><div><b>1:1</b><span>every session</span></div><div><b>5</b><span>treatment areas</span></div></div></div></div>
+
+<section id="areas"><div class="k">Treatments</div><h2 class="rv">Five areas, one method.</h2>
+<div class="areas" id="areaList"></div></section>
+
+<section class="split" id="how"><img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1540205895360-4ad4cffb3aa8?auto=format&fit=crop&w=1000&q=70" alt="Physiotherapist treating a patient"><div class="rv"><div class="k">Our approach</div><h2>Three visits to a clear plan.</h2><ol class="steps"><li><b>1</b><div><h3>Assess</h3><p>Movement testing, history and your goals, in 45 minutes.</p></div></li><li><b>2</b><div><h3>Plan</h3><p>A written plan with milestones, so you know what comes next.</p></div></li><li><b>3</b><div><h3>Rebuild</h3><p>Hands-on sessions with a home programme that fits your week.</p></div></li></ol></div></section>
+
+<section id="team"><div class="k">Team</div><h2 class="rv">The people you will see.</h2>
+<div class="team">
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1768507423533-b87b62769758?auto=format&fit=crop&w=700&q=70" alt="Clinician at work"><div><small>SPINE</small><h3>Lead physiotherapist</h3><p style="color:#44536e;font-size:14px">Sample profile</p></div></div>
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=70" alt="Manual therapy"><div><small>SPORTS</small><h3>Sports rehabilitation</h3><p style="color:#44536e;font-size:14px">Sample profile</p></div></div>
+<div class="dr rv"><img loading="lazy" src="https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=700&q=70" alt="Strength training"><div><small>STRENGTH</small><h3>Return to training</h3><p style="color:#44536e;font-size:14px">Sample profile</p></div></div>
+</div></section>
+
+<section class="book" id="book"><div><div class="k" style="color:#7ea8ff">Book</div><h2>Request your assessment.</h2><p>Pick a treatment area and a day. The clinic confirms by phone. This form writes your request into a WhatsApp message to Eyad, the developer. Nothing is stored on a server.</p></div>
+<form id="f"><input required placeholder="Full name"><input required type="tel" placeholder="Phone"><select id="sel"></select><input type="date"><button>Request assessment</button><div id="ok">Opening WhatsApp...</div></form></section>
+<footer><span>Motion / Med · Design sample by Eyad Said</span><a href="https://eyadsaid-portfolio.github.io/preview/">Back to portfolio</a></footer>
+<script>
+(function(){
+var A=[['01','Spine and back','Disc, posture and long-term back pain.'],['02','Sports injuries','Return to play with a staged plan.'],['03','Knee and hip','Before and after surgery.'],['04','Shoulder and arm','Rotator cuff, tendon and overuse.'],['05','Chronic pain','Movement based, drug free first.']];
+var l=document.getElementById('areaList'),s=document.getElementById('sel');
+A.forEach(function(a,i){var d=document.createElement('div');d.className='area rv';d.innerHTML='<div class="ic">'+a[0]+'</div><h3>'+a[1]+'</h3><p>'+a[2]+'</p>';d.onclick=function(){[].forEach.call(l.children,function(c){c.classList.remove('on')});d.classList.add('on');s.selectedIndex=i};l.appendChild(d);s.add(new Option(a[1]))});
+document.getElementById('f').onsubmit=function(e){
+e.preventDefault();
+var f=this,L=[];
+[].forEach.call(f.querySelectorAll('input,select,textarea'),function(el){
+ if(!el.value)return;
+ var lab=el.getAttribute('placeholder')||(el.tagName==='SELECT'?'Selection':'Field');
+ L.push(lab+': '+el.value);
+});
+var msg='Enquiry from the Motion / Med sample page\n\n'+L.join('\n')+'\n\n(Sent from the Motion / Med design sample by Eyad Said)';
+var ok=document.getElementById('ok');
+if(!ok){ok=document.createElement('div');ok.id='ok';f.appendChild(ok);}
+ok.textContent='Opening WhatsApp with your details written in. Tap send and it reaches Eyad, the developer.';
+ok.style.display='block';
+window.open('https://wa.me/201207304628?text='+encodeURIComponent(msg),'_blank');
+};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
+<a class="eyad-wa" href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20this%20sample%20site%20and%20I%20want%20to%20know%20what%20a%20site%20like%20it%20would%20cost." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A9.9 9.9 0 1 0 12 2zm0 2a7.9 7.9 0 1 1-4 14.7l-.4-.2-2.8.8.8-2.7-.2-.4A7.9 7.9 0 0 1 12 4z"/></svg><span>Want a site like this? WhatsApp me</span></a>
+</body>
+</html>
