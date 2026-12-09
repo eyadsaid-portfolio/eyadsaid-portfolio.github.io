@@ -60,6 +60,11 @@ h3{font-size:20px}
 .app .muted{color:#5d7285}
 .app .blank{color:#b45309;font-weight:600}
 .app .note{margin:12px 20px 0;color:#5d7285;font-size:11.5px;line-height:1.7}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+@media(max-width:860px){.rules{grid-template-columns:1fr 1fr}}
+.rules div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.rules b{display:block;font:600 11px 'JetBrains Mono';color:var(--ac);margin-bottom:6px}
+.rules span{color:var(--mut);font-size:13.5px;line-height:1.6}
 .demo-link{display:inline-block;margin-top:18px;font:400 13px 'JetBrains Mono';color:var(--ac2)}
 .demo-link:hover{text-decoration:underline}
 /* cards and grids */
@@ -175,7 +180,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
           <tbody id="books"></tbody>
         </table>
         <div class="note">رقم العميل مقصوص لأول أربع وآخر أربع أرقام. «مش متسجل» في المدفوع معناها محدش كتب المبلغ، مش إن العميل دفع صفر.</div>
+        <div class="note" id="money"></div>
       </div>
+    </div>
+
+    <div class="rules">
+      <div><b>قاعدة ١</b><span>الفاضي «—» مش صفر. الحملة اللي صرفها مش مسجّل مش بتطلع أرخص حملة.</span></div>
+      <div><b>قاعدة ٢</b><span>كلفة الحجز = إنفاق الحملات ÷ حجوزات الحملات، مش ÷ كل حجوزات الشركة.</span></div>
+      <div><b>قاعدة ٣</b><span>الحجز الملغي بيفضل في القايمة، ومش داخل في الإيراد ولا المقاعد.</span></div>
+      <div><b>قاعدة ٤</b><span>المحصّل من اللي اتدفع فعلاً، والعربون مش إيراد.</span></div>
     </div>
 
     <a class="demo-link" href="https://masar-demo.monerzakareya.workers.dev" target="_blank" rel="noopener">Open the full live demo, built from a real Neon database →</a>
@@ -377,6 +390,7 @@ const CAMPS=[
  {name:"حملة دهب - ديسمبر",spend:null,conv:12,book:1}
 ];
 const BOOKS=[
+ {trip:"شرم الشيخ - ٣ أيام",pax:2,value:5600,paid:0,phone:"2010****6634",src:"حملة شرم الشيخ - ديسمبر",status:"cancelled"},
  {trip:"الغردقة - ٤ أيام",pax:2,value:6400,paid:600,phone:"2010****3032",src:"حملة الغردقة - نوفمبر"},
  {trip:"دهب - ٣ أيام",pax:3,value:5700,paid:900,phone:"2010****4149",src:"حملة دهب - ديسمبر"},
  {trip:"شرم الشيخ - ٣ أيام",pax:1,value:2800,paid:null,phone:"2010****3213",src:"حملة شرم الشيخ - ديسمبر"},
@@ -415,9 +429,21 @@ document.getElementById("trips").innerHTML=TRIPS.map(t=>
   '<tr><td>'+t.name+'</td><td>'+(t.price===null?'<span class="blank">مش معروف</span>':n(t.price))+'</td><td>'+n(t.dep)+'</td><td>'+t.days+'</td><td>'+(t.price===null?'<span class="blank">—</span>':n(Math.round(t.price/t.days)))+'</td></tr>'
 ).join("");
 
-document.getElementById("books").innerHTML=BOOKS.map(b=>
-  '<tr><td>'+b.trip+'</td><td>'+b.pax+'</td><td>'+(b.value===null?'<span class="blank">مش معروف</span>':n(b.value))+'</td><td>'+(b.paid===null?'<span class="muted">مش متسجل</span>':n(b.paid))+'</td><td class="muted">'+b.phone+'</td><td>'+b.src+'</td></tr>'
-).join("");
+document.getElementById("books").innerHTML=BOOKS.map(b=>{
+  const cx=b.status==="cancelled";
+  return '<tr'+(cx?' style="opacity:.55"':'')+'><td>'+b.trip+(cx?' <span class="blank">ملغي</span>':'')+'</td><td>'+b.pax+'</td><td>'+(b.value===null?'<span class="blank">مش معروف</span>':n(b.value))+'</td><td>'+(b.paid===null?'<span class="muted">مش متسجل</span>':n(b.paid))+'</td><td class="muted">'+b.phone+'</td><td>'+b.src+'</td></tr>';
+}).join("");
+
+// نفس قواعد الحساب بتاعة النسخة الحقيقية: الملغي مش إيراد ولا مقاعد،
+// والمحصّل من اللي اتدفع فعلاً، والمبلغ الناقص بيفضل ناقص
+const live=BOOKS.filter(b=>b.status!=="cancelled");
+const liveSeats=live.reduce((s,b)=>s+b.pax,0);
+const liveValue=live.reduce((s,b)=>s+(b.value||0),0);
+const livePaid=live.reduce((s,b)=>s+(b.paid||0),0);
+document.getElementById("money").innerHTML=
+  "من الحجوزات اللي فوق، بعد استبعاد الملغي: "+liveSeats+" مقعد، إيراد مؤكد "+egp(liveValue)+
+  "، محصّل "+egp(livePaid)+"، والباقي "+egp(liveValue-livePaid)+
+  ". الحجز الملغي بيفضل في القايمة عشان تشوف إنه حصل، بس مش داخل في أي رقم منهم.";
 </script>
 </body>
 </html>
