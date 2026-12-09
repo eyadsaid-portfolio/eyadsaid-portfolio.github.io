@@ -382,7 +382,7 @@ function run(){
   const hh=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
   const tr=document.createElement("tr");
   tr.className="flash";
-  tr.innerHTML=`<td class="n">${hh}</td><td style="max-width:260px;direction:rtl;text-align:right">${raw.replace(/</g,"&lt;")}</td>
+  tr.innerHTML=`<td class="n">${hh}</td><td style="max-width:260px" dir="auto">${raw.replace(/</g,"&lt;")}</td>
     <td>${trip?trip.en:"—"}</td><td class="n">${pax?pax:"—"}</td>
     <td class="n">${(trip&&pax)?fmt(trip.price*pax)+" EGP":"—"}</td>
     <td class="n">demo</td>
@@ -419,7 +419,7 @@ const ROWS=[
  ["07:58","احجزلي مكانين على رحلة اسكندرية","Alexandria",2,"700 EGP","WhatsApp status","ok"]
 ];
 document.getElementById("bookings").innerHTML=ROWS.map(r=>
- `<tr><td class="n">${r[0]}</td><td style="max-width:260px;direction:rtl;text-align:right">${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td><td>${r[6]==="ok"?'<span class="pill ok">BOOKING</span>':'<span class="pill no">STORED</span>'}</td></tr>`).join("");
+ `<tr><td class="n">${r[0]}</td><td style="max-width:260px" dir="auto">${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td><td>${r[6]==="ok"?'<span class="pill ok">BOOKING</span>':'<span class="pill no">STORED</span>'}</td></tr>`).join("");
 </script>
 </body>
 </html>
