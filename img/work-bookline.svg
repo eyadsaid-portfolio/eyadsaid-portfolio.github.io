@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Bookline dashboard: four summary figures, a bar chart of price per person, a campaign conversion table and a list of recent booking messages">
+<rect width="900" height="560" fill="#07090d"/>
+<rect x="0" y="0" width="900" height="52" fill="#111823"/>
+<text x="26" y="33" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#4ef0b4">BOOKLINE · HAIDY TRAVEL</text>
+<text x="874" y="33" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="11" fill="#8b97a7">sample data · Africa/Cairo</text>
+<line x1="0" y1="52" x2="900" y2="52" stroke="#1c2430"/>
+
+<g font-family="'JetBrains Mono',monospace">
+  <rect x="24" y="76" width="204" height="86" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="42" y="100" font-size="10" fill="#8b97a7" letter-spacing="1">BOOKINGS</text>
+  <text x="42" y="134" font-family="'Space Grotesk',sans-serif" font-size="28" font-weight="700" fill="#e8edf3">148</text>
+  <text x="42" y="150" font-size="10" fill="#8b97a7">from 431 messages</text>
+
+  <rect x="240" y="76" width="204" height="86" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="258" y="100" font-size="10" fill="#8b97a7" letter-spacing="1">SEATS SOLD</text>
+  <text x="258" y="134" font-family="'Space Grotesk',sans-serif" font-size="28" font-weight="700" fill="#e8edf3">319</text>
+  <text x="258" y="150" font-size="10" fill="#8b97a7">avg 2.2 per booking</text>
+
+  <rect x="456" y="76" width="204" height="86" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="474" y="100" font-size="10" fill="#8b97a7" letter-spacing="1">REVENUE</text>
+  <text x="474" y="134" font-family="'Space Grotesk',sans-serif" font-size="28" font-weight="700" fill="#e8edf3">182,400</text>
+  <text x="474" y="150" font-size="10" fill="#8b97a7">EGP · sample</text>
+
+  <rect x="672" y="76" width="204" height="86" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="690" y="100" font-size="10" fill="#8b97a7" letter-spacing="1">BEST CAMPAIGN</text>
+  <text x="690" y="130" font-family="'Space Grotesk',sans-serif" font-size="18" font-weight="700" fill="#e8edf3">Weekend trips</text>
+  <text x="690" y="150" font-size="10" fill="#8b97a7">31% of chats convert</text>
+</g>
+
+<rect x="24" y="180" width="416" height="168" rx="10" fill="#0e1219" stroke="#1c2430"/>
+<text x="44" y="206" font-family="'JetBrains Mono',monospace" font-size="10" fill="#4ef0b4" letter-spacing="1">WHAT DOES ONE SEAT EARN ME?</text>
+<g font-family="'Inter',sans-serif" font-size="11" fill="#8b97a7">
+  <text x="44" y="234">Hurghada</text><rect x="140" y="226" width="180" height="8" rx="4" fill="#4ef0b4"/><text x="410" y="234" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#e8edf3">1,450</text>
+  <text x="44" y="258">Marsa Matruh</text><rect x="140" y="250" width="212" height="8" rx="4" fill="#3de0a5"/><text x="410" y="258" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#e8edf3">2,200</text>
+  <text x="44" y="282">Fayoum</text><rect x="140" y="274" width="74" height="8" rx="4" fill="#33cf99"/><text x="410" y="282" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#e8edf3">550</text>
+  <text x="44" y="306">Port Said</text><rect x="140" y="298" width="44" height="8" rx="4" fill="#2bbd8c"/><text x="410" y="306" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#e8edf3">299</text>
+  <text x="44" y="330">Qasr El Gharbeya</text><rect x="140" y="322" width="28" height="8" rx="4" fill="#24a97e"/><text x="410" y="330" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#e8edf3">170</text>
+</g>
+
+<rect x="456" y="180" width="420" height="168" rx="10" fill="#0e1219" stroke="#1c2430"/>
+<text x="476" y="206" font-family="'JetBrains Mono',monospace" font-size="10" fill="#4ef0b4" letter-spacing="1">WHICH CAMPAIGN BRINGS BOOKINGS?</text>
+<g font-family="'Inter',sans-serif" font-size="11" fill="#8b97a7">
+  <text x="476" y="232">Facebook · Weekend trips</text><text x="856" y="232" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#4ef0b4">31%</text>
+  <line x1="476" y1="240" x2="856" y2="240" stroke="#1c2430"/>
+  <text x="476" y="262">Facebook · Port Said launch</text><text x="856" y="262" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#4ef0b4">24%</text>
+  <line x1="476" y1="270" x2="856" y2="270" stroke="#1c2430"/>
+  <text x="476" y="292">Instagram · Fayoum reels</text><text x="856" y="292" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#4ef0b4">20%</text>
+  <line x1="476" y1="300" x2="856" y2="300" stroke="#1c2430"/>
+  <text x="476" y="322">TikTok · organic</text><text x="856" y="322" text-anchor="end" font-family="'JetBrains Mono',monospace" fill="#ffb454">8%</text>
+</g>
+
+<rect x="24" y="364" width="852" height="172" rx="10" fill="#0e1219" stroke="#1c2430"/>
+<text x="44" y="390" font-family="'JetBrains Mono',monospace" font-size="10" fill="#4ef0b4" letter-spacing="1">RECENT MESSAGES · WHAT BECAME A BOOKING AND WHAT DID NOT</text>
+<g font-family="'Inter',sans-serif" font-size="11.5" fill="#8b97a7">
+  <text x="44" y="414">09:41</text><text x="120" y="414" fill="#e8edf3" direction="rtl">عايز أحجز رحلة الغردقة فردين</text><text x="470" y="414">Hurghada · 2</text><text x="600" y="414">2,900 EGP</text>
+  <rect x="760" y="403" width="76" height="18" rx="9" fill="rgba(78,240,180,.12)"/><text x="798" y="416" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#4ef0b4">BOOKING</text>
+  <line x1="44" y1="428" x2="856" y2="428" stroke="#1c2430"/>
+  <text x="44" y="448">09:38</text><text x="120" y="448" fill="#e8edf3" direction="rtl">الفيوم الجمعة ٤ افراد</text><text x="470" y="448">Fayoum · 4</text><text x="600" y="448">2,200 EGP</text>
+  <rect x="760" y="437" width="76" height="18" rx="9" fill="rgba(78,240,180,.12)"/><text x="798" y="450" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#4ef0b4">BOOKING</text>
+  <line x1="44" y1="462" x2="856" y2="462" stroke="#1c2430"/>
+  <text x="44" y="482">09:22</text><text x="120" y="482" fill="#e8edf3">how much for the pyramids??</text><text x="470" y="482">—</text><text x="600" y="482">—</text>
+  <rect x="760" y="471" width="76" height="18" rx="9" fill="rgba(255,180,84,.12)"/><text x="798" y="484" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#ffb454">STORED</text>
+  <line x1="44" y1="496" x2="856" y2="496" stroke="#1c2430"/>
+  <text x="44" y="516">09:04</text><text x="120" y="516" fill="#e8edf3" direction="rtl">بورسعيد لوحدي يوم السبت</text><text x="470" y="516">Port Said · 1</text><text x="600" y="516">299 EGP</text>
+  <rect x="760" y="505" width="76" height="18" rx="9" fill="rgba(78,240,180,.12)"/><text x="798" y="518" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#4ef0b4">BOOKING</text>
+</g>
+</svg>
