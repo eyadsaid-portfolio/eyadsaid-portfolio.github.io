@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Trip Ledger dashboard: four figures for bookings, seats, money collected and money still owed, above a list of bookings with their trip, seats, amount and payment status">
+<rect width="900" height="560" fill="#07090d"/>
+<rect x="0" y="0" width="900" height="52" fill="#111823"/>
+<text x="874" y="33" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="600" fill="#4ef0b4">حجوزات</text>
+<text x="26" y="33" font-family="'JetBrains Mono',monospace" font-size="11" fill="#8b97a7">TRIP LEDGER · demo data</text>
+<line x1="0" y1="52" x2="900" y2="52" stroke="#1c2430"/>
+
+<g font-family="'JetBrains Mono',monospace">
+  <rect x="24" y="76" width="204" height="88" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="208" y="100" text-anchor="end" font-size="10" fill="#8b97a7">حجوزات</text>
+  <text x="208" y="138" text-anchor="end" font-family="'Space Grotesk',sans-serif" font-size="30" font-weight="700" fill="#e8edf3">148</text>
+
+  <rect x="240" y="76" width="204" height="88" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="424" y="100" text-anchor="end" font-size="10" fill="#8b97a7">أفراد</text>
+  <text x="424" y="138" text-anchor="end" font-family="'Space Grotesk',sans-serif" font-size="30" font-weight="700" fill="#e8edf3">319</text>
+
+  <rect x="456" y="76" width="204" height="88" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="640" y="100" text-anchor="end" font-size="10" fill="#8b97a7">محصّل</text>
+  <text x="640" y="138" text-anchor="end" font-family="'Space Grotesk',sans-serif" font-size="28" font-weight="700" fill="#4ef0b4">142,650</text>
+
+  <rect x="672" y="76" width="204" height="88" rx="10" fill="#0e1219" stroke="#1c2430"/>
+  <text x="856" y="100" text-anchor="end" font-size="10" fill="#8b97a7">متبقي</text>
+  <text x="856" y="138" text-anchor="end" font-family="'Space Grotesk',sans-serif" font-size="28" font-weight="700" fill="#ffb454">39,750</text>
+</g>
+
+<rect x="24" y="180" width="852" height="356" rx="10" fill="#0e1219" stroke="#1c2430"/>
+<g font-family="'Inter',sans-serif" font-size="11" fill="#8b97a7">
+  <text x="856" y="208" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#4ef0b4">قائمة الحجوزات</text>
+  <text x="856" y="236" text-anchor="end" font-size="10">الاسم</text>
+  <text x="700" y="236" text-anchor="end" font-size="10">الرحلة</text>
+  <text x="520" y="236" text-anchor="end" font-size="10">ميعاد الرحلة</text>
+  <text x="420" y="236" text-anchor="end" font-size="10">أفراد</text>
+  <text x="300" y="236" text-anchor="end" font-size="10">المبلغ</text>
+  <text x="120" y="236" text-anchor="end" font-size="10">الحالة</text>
+  <line x1="48" y1="248" x2="852" y2="248" stroke="#1c2430"/>
+
+  <text x="856" y="276" text-anchor="end" font-size="12.5" fill="#e8edf3">أحمد م.</text>
+  <text x="700" y="276" text-anchor="end" font-size="12.5">الغردقة</text>
+  <text x="520" y="276" text-anchor="end" font-size="12.5">الجمعة ١٢ ديسمبر</text>
+  <text x="420" y="276" text-anchor="end" font-family="'JetBrains Mono',monospace">2</text>
+  <text x="300" y="276" text-anchor="end" font-family="'JetBrains Mono',monospace">2,900</text>
+  <rect x="48" y="264" width="72" height="18" rx="9" fill="rgba(78,240,180,.12)"/><text x="84" y="277" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#4ef0b4">مدفوع</text>
+  <line x1="48" y1="290" x2="852" y2="290" stroke="#1c2430"/>
+
+  <text x="856" y="318" text-anchor="end" font-size="12.5" fill="#e8edf3">سارة ع.</text>
+  <text x="700" y="318" text-anchor="end" font-size="12.5">الفيوم ووادي الريان</text>
+  <text x="520" y="318" text-anchor="end" font-size="12.5">كل جمعة</text>
+  <text x="420" y="318" text-anchor="end" font-family="'JetBrains Mono',monospace">4</text>
+  <text x="300" y="318" text-anchor="end" font-family="'JetBrains Mono',monospace">2,200</text>
+  <rect x="48" y="306" width="72" height="18" rx="9" fill="rgba(78,240,180,.12)"/><text x="84" y="319" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#4ef0b4">مدفوع</text>
+  <line x1="48" y1="332" x2="852" y2="332" stroke="#1c2430"/>
+
+  <text x="856" y="360" text-anchor="end" font-size="12.5" fill="#e8edf3">محمود ح.</text>
+  <text x="700" y="360" text-anchor="end" font-size="12.5">بورسعيد</text>
+  <text x="520" y="360" text-anchor="end" font-size="12.5">الجمعة ١١ ديسمبر</text>
+  <text x="420" y="360" text-anchor="end" font-family="'JetBrains Mono',monospace">1</text>
+  <text x="300" y="360" text-anchor="end" font-family="'JetBrains Mono',monospace">299</text>
+  <rect x="48" y="348" width="86" height="18" rx="9" fill="rgba(255,180,84,.12)"/><text x="91" y="361" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#ffb454">غير مدفوع</text>
+  <line x1="48" y1="374" x2="852" y2="374" stroke="#1c2430"/>
+
+  <text x="856" y="402" text-anchor="end" font-size="12.5" fill="#e8edf3">نورهان س.</text>
+  <text x="700" y="402" text-anchor="end" font-size="12.5">الغردقة</text>
+  <text x="520" y="402" text-anchor="end" font-size="12.5">الجمعة ١٢ ديسمبر</text>
+  <text x="420" y="402" text-anchor="end" font-family="'JetBrains Mono',monospace">3</text>
+  <text x="300" y="402" text-anchor="end" font-family="'JetBrains Mono',monospace">4,350</text>
+  <rect x="48" y="390" width="86" height="18" rx="9" fill="rgba(255,180,84,.12)"/><text x="91" y="403" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#ffb454">غير مدفوع</text>
+  <line x1="48" y1="416" x2="852" y2="416" stroke="#1c2430"/>
+
+  <text x="856" y="444" text-anchor="end" font-size="12.5" fill="#e8edf3">كريم ط.</text>
+  <text x="700" y="444" text-anchor="end" font-size="12.5">اسكندرية</text>
+  <text x="520" y="444" text-anchor="end" font-size="12.5">الأحد ١٤ ديسمبر</text>
+  <text x="420" y="444" text-anchor="end" font-family="'JetBrains Mono',monospace">2</text>
+  <text x="300" y="444" text-anchor="end" font-family="'JetBrains Mono',monospace">700</text>
+  <rect x="48" y="432" width="72" height="18" rx="9" fill="rgba(78,240,180,.12)"/><text x="84" y="445" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#4ef0b4">مدفوع</text>
+</g>
+<rect x="24" y="494" width="852" height="30" rx="8" fill="#111823" stroke="#1c2430"/>
+<text x="856" y="514" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#4ef0b4">تصدير CSV</text>
+<text x="44" y="514" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#8b97a7">8 bookings · 19 seats · sample data</text>
+</svg>
