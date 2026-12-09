@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bousla (بوصلة) — the bookings and ads dashboard for tour companies | Eyad Said</title>
+<meta name="description" content="Bousla is one dashboard for a tour company: every trip with its price, deposit and price per day, every ad campaign with spend, conversations, bookings, cost per conversation and cost per booking, and the headline numbers, live from the database. Arabic RTL, built on Cloudflare Workers and Neon Postgres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090d;--panel:#0e1219;--panel2:#111823;--line:#1c2430;--tx:#e8edf3;--mut:#8b97a7;--ac:#4ef0b4;--ac2:#6aa8ff;--warn:#ffb454;--bad:#ff7a7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.12;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);background:rgba(7,9,13,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+nav b{font:600 13px 'JetBrains Mono';color:var(--ac)}
+nav .back{color:var(--mut);font-size:14px}
+nav .back:hover{color:var(--tx)}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.tag{font:400 12.5px 'JetBrains Mono';color:var(--ac);letter-spacing:.06em;margin-bottom:18px}
+h1{font-size:clamp(40px,6.4vw,76px)}
+h1 span{color:var(--ac);font-size:.62em;font-family:'Space Grotesk',sans-serif}
+h1 i{font-style:normal;color:var(--ac)}
+.hero p.lead{color:var(--tx);font-size:clamp(18px,2.3vw,23px);max-width:780px;margin-top:20px;line-height:1.5}
+.hero p.sub{color:var(--mut);max-width:720px;margin-top:16px;font-size:15.5px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.meta span{font:400 12.5px 'JetBrains Mono';color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:9px;font-weight:500;border:1px solid var(--line);font-size:15px}
+.btn.p{background:var(--ac);color:#04130d;border-color:var(--ac)}
+.btn.s{color:var(--tx)}
+.btn.s:hover{border-color:var(--ac);color:var(--ac)}
+section{padding:58px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:12px}
+h3{font-size:20px}
+.sec-sub{color:var(--mut);max-width:720px;margin-bottom:30px;font-size:15.5px}
+.demo-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
+.sample-note{font:400 11.5px 'JetBrains Mono';color:var(--warn);border:1px solid rgba(255,180,84,.35);background:rgba(255,180,84,.07);border-radius:6px;padding:5px 10px}
+/* the dashboard demo */
+.app{background:#f6f9fb;border:1px solid #d8e2ea;border-radius:14px;overflow:hidden;direction:rtl;color:#12212b;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:2px solid #12212b;background:#fff}
+.app-top b{font:700 17px 'Space Grotesk',sans-serif;color:#12212b}
+.app-top span{font-size:12px;color:#5d7285}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e2e9ef}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:#fff;padding:13px 15px}
+.kpi b{display:block;font:600 11.5px 'Segoe UI',sans-serif;color:#5d7285;margin-bottom:4px}
+.kpi strong{font:700 22px 'Space Grotesk',sans-serif;color:#12212b}
+.kpi small{display:block;font-size:11px;color:#5d7285;margin-top:3px;line-height:1.5}
+.app-inner{padding:0 0 18px}
+.app h4{font:600 15px 'Segoe UI',sans-serif;color:#12212b;margin:22px 20px 10px}
+.app table{width:100%;border-collapse:collapse;font-size:13px}
+.app th{background:#eef4f6;text-align:right;font-weight:600;font-size:12px;color:#274354;padding:8px 12px;border-bottom:1px solid #e2e9ef;white-space:nowrap}
+.app td{padding:8px 12px;text-align:right;border-bottom:1px solid #eef1f4;font-variant-numeric:tabular-nums}
+.app tr:last-child td{border-bottom:none}
+.app .muted{color:#5d7285}
+.app .blank{color:#b45309;font-weight:600}
+.app .note{margin:12px 20px 0;color:#5d7285;font-size:11.5px;line-height:1.7}
+.demo-link{display:inline-block;margin-top:18px;font:400 13px 'JetBrains Mono';color:var(--ac2)}
+.demo-link:hover{text-decoration:underline}
+/* cards and grids */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){.grid3,.grid2,.grid4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card .num{font:600 12px 'JetBrains Mono';color:var(--ac);display:block;margin-bottom:10px}
+.card p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.before{border-left:2px solid var(--bad);padding-left:18px}
+.after{border-left:2px solid var(--ac);padding-left:18px}
+.before h4,.after h4{font-size:14px;font-family:'JetBrains Mono';letter-spacing:.05em;margin-bottom:10px}
+.before h4{color:var(--bad)}.after h4{color:var(--ac)}
+.before ul,.after ul{list-style:none}
+.before li,.after li{color:var(--mut);font-size:14.5px;padding:7px 0;border-top:1px solid var(--line)}
+.prose p{color:var(--mut);font-size:15.5px;margin-bottom:14px}
+.prose strong{color:var(--tx);font-weight:500}
+.zero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+@media(max-width:700px){.zero{grid-template-columns:1fr}}
+.zero .box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+.zero .box .lbl{font:600 11px 'JetBrains Mono';letter-spacing:.05em;margin-bottom:12px}
+.zero .bad .lbl{color:var(--bad)}
+.zero .good .lbl{color:var(--ac)}
+.zero .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);padding:6px 0;border-top:1px solid var(--line)}
+.zero .row b{font-family:'JetBrains Mono';font-size:13px}
+.zero .bad b.z{color:var(--bad)}
+.zero .good b.d{color:var(--ac)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.step b{font:600 12px 'JetBrains Mono';color:var(--ac)}
+.step h4{font-size:17px;margin:8px 0 6px}
+.step p{color:var(--mut);font-size:14px}
+.price{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.price th{text-align:left;font:600 11.5px 'JetBrains Mono';color:var(--mut);letter-spacing:.05em;padding:10px 14px;border-bottom:1px solid var(--line)}
+.price td{padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mut)}
+.price td:first-child{color:var(--tx);font-weight:500;width:24%}
+.price td:last-child{font-family:'JetBrains Mono';font-size:14px;color:var(--ac);white-space:nowrap;width:22%}
+.price td small{display:block;font-size:12px;color:var(--mut);font-family:Inter,sans-serif;margin-top:4px}
+.notes{margin-top:18px}
+.notes li{color:var(--mut);font-size:14.5px;margin:6px 0 6px 18px}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.ar h2,.ar h3{font-family:"Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:0}
+.ar h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}
+.ar h3{font-size:18px;margin:22px 0 6px;color:var(--tx)}
+.ar p,.ar li{color:var(--mut);font-size:15.5px;line-height:1.9}
+.ar ul{margin:6px 20px 0 0}
+.ar li{padding:3px 0}
+.ar .lead-ar{color:var(--tx);font-size:17px;margin-bottom:18px}
+.cta{text-align:center;background:linear-gradient(135deg,#0e1a17,#0e1219);border:1px solid var(--line);border-radius:20px;padding:56px 22px;margin:52px 0}
+.cta h2{margin-bottom:10px}
+.cta p{color:var(--mut);max-width:620px;margin:0 auto 26px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="back" href="/">← Eyad Said</a>
+  <b>BOUSLA · بوصلة</b>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="tag">PRODUCT · BOOKINGS AND ADS</div>
+    <h1>Bousla <span>بوصلة</span><i>.</i></h1>
+    <p class="lead">One dashboard for a tour company: every trip with its price and deposit, every ad campaign with its spend and the bookings it brought, and the numbers that say whether your ads are buying customers or only conversations.</p>
+    <p class="sub">Arabic right-to-left, calculated from the database each time the page opens. Built on Cloudflare Workers and Neon Postgres, running today on real trips and real bookings.</p>
+    <div class="meta">
+      <span>Cloudflare Workers</span>
+      <span>Neon Postgres</span>
+      <span>Arabic RTL</span>
+      <span>Live from the database</span>
+    </div>
+    <div class="acts">
+      <a class="btn p" href="#demo">See the dashboard</a>
+      <a class="btn s" href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20Bousla%20on%20your%20site.%20I%20run%20a%20travel%20company%20and%20want%20a%20dashboard%20like%20it." target="_blank" rel="noopener">Ask about one for my company</a>
+    </div>
+  </header>
+
+  <section id="demo">
+    <div class="demo-head">
+      <h2 style="margin:0">The dashboard</h2>
+      <span class="sample-note">DEMO DATA · FICTIONAL COMPANY · NOT REAL NUMBERS</span>
+    </div>
+    <p class="sec-sub">Same layout as the working product, with a made-up company called نور للسفر and generated numbers: one campaign that works, one that does not, and one whose spend nobody wrote down. Every figure below is calculated from the rows underneath it, so the arithmetic is the real arithmetic. The interface is Arabic because that is how the owner reads it.</p>
+
+    <div class="app">
+      <div class="app-top">
+        <b>نور للسفر · لوحة الحجوزات</b>
+        <span>نسخة تجريبية · بيانات وهمية</span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="app-inner">
+        <h4>الحملات الإعلانية</h4>
+        <table>
+          <thead><tr><th>الحملة</th><th>الإنفاق</th><th>محادثات</th><th>حجوزات</th><th>كلفة المحادثة</th><th>كلفة الحجز</th><th>نسبة التحويل</th></tr></thead>
+          <tbody id="camps"></tbody>
+        </table>
+        <div class="note">«—» معناها الرقم مش موجود، مش صفر. الحملة اللي صرفها مش مسجّل بتفضل «—» لحد ما حد يدخله، عشان ما تطلعش أرخص حملة وهي أصلاً مش معروفة.</div>
+
+        <h4>الرحلات</h4>
+        <table>
+          <thead><tr><th>الرحلة</th><th>سعر الفرد</th><th>العربون</th><th>أيام</th><th>سعر اليوم</th></tr></thead>
+          <tbody id="trips"></tbody>
+        </table>
+        <div class="note">العربون مش سعر ومش إيراد. أي حساب للربح بيستخدم السعر الكامل، والرحلة اللي سعرها لسه مش معروف بتفضل «مش معروف».</div>
+
+        <h4>آخر الحجوزات</h4>
+        <table>
+          <thead><tr><th>الرحلة</th><th>أفراد</th><th>قيمة الحجز</th><th>المدفوع</th><th>العميل</th><th>جه منين</th></tr></thead>
+          <tbody id="books"></tbody>
+        </table>
+        <div class="note">رقم العميل مقصوص لأول أربع وآخر أربع أرقام. «مش متسجل» في المدفوع معناها محدش كتب المبلغ، مش إن العميل دفع صفر.</div>
+      </div>
+    </div>
+
+    <a class="demo-link" href="https://masar-demo.monerzakareya.workers.dev" target="_blank" rel="noopener">Open the full live demo, built from a real Neon database →</a>
+  </section>
+
+  <section id="questions">
+    <h2>Three questions it answers</h2>
+    <p class="sec-sub">The owner does not want a report. He wants three answers, on his phone, before he spends more money.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">01</span><h3>Which campaign actually brings bookings?</h3><p>Not messages, not likes: bookings. A campaign that brings conversations and no bookings shows up as exactly that.</p></div>
+      <div class="card"><span class="num">02</span><h3>What does a conversation and a booking cost me?</h3><p>Spend divided by conversations, and spend divided by bookings, per campaign and for the whole period. That is the number that says whether an ad makes or loses money.</p></div>
+      <div class="card"><span class="num">03</span><h3>Which trip earns the most?</h3><p>Price per person, deposit, days and price per day side by side, so a four-day trip at 3,200 is not mistaken for a better earner than a one-day trip at 550.</p></div>
+    </div>
+  </section>
+
+  <section id="before">
+    <h2>Before and after</h2>
+    <div class="grid2">
+      <div class="before">
+        <h4>NOW</h4>
+        <ul>
+          <li>Bookings in a WhatsApp chat and a notebook.</li>
+          <li>Paid and unpaid mixed in the same thread.</li>
+          <li>Ad spend in one place, bookings in another, and nothing joining them.</li>
+          <li>The month's numbers assembled by hand at the end of the month.</li>
+        </ul>
+      </div>
+      <div class="after">
+        <h4>WITH BOUSLA</h4>
+        <ul>
+          <li>One page: trips, campaigns, bookings, money.</li>
+          <li>Each booking carries what was paid and what is still owed.</li>
+          <li>Each campaign carries the bookings it brought and what they cost.</li>
+          <li>The page is built from the database when it opens, so it is current.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <h2>The problem</h2>
+    <div class="prose">
+      <p>Most travel companies spend on ads and take bookings from several places at once, but the numbers stay apart: WhatsApp messages here, a spreadsheet there, the ad platform's own report somewhere else. So the owner cannot answer the only two questions that decide next month's budget. <strong>Did that campaign bring bookings, or only conversations? And what did each booking cost me?</strong></p>
+      <p>Without those answers, budget moves on feeling. A campaign that produces chat and no bookings keeps running because it looks busy, and a campaign that quietly fills seats gets cut because nobody counted.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <h2>What it shows</h2>
+    <p class="sec-sub">Four blocks, in the order the owner needs them.</p>
+    <div class="grid2">
+      <div class="card"><h3>Trips</h3><p>Each trip with its price per person, the deposit, the number of days and the price per day, so trips can be compared without a calculator. A trip whose price is not set yet says so instead of pretending to be free.</p></div>
+      <div class="card"><h3>Campaigns</h3><p>For each campaign: spend, conversations, bookings, cost per conversation, cost per booking and conversion rate. Which campaign deserves more budget, and which should be stopped, is on one line.</p></div>
+      <div class="card"><h3>The headline numbers</h3><p>Trips on offer, conversations, bookings, conversion rate, cost per conversation, cost per booking, average booking value and total spend, at the top of the page.</p></div>
+      <div class="card"><h3>The latest bookings</h3><p>Newest first, with people, booking value, what has been paid, the customer's number masked to its first and last four digits, and which campaign the customer came from.</p></div>
+    </div>
+  </section>
+
+  <section id="blank">
+    <h2>A blank is not a zero</h2>
+    <p class="sec-sub">The rule that decides whether a dashboard is worth trusting. When a number is missing, the cell stays empty. It never becomes 0.</p>
+    <div class="zero">
+      <div class="box bad">
+        <div class="lbl">TYPICAL SHEET</div>
+        <div class="row"><span>حملة دهب</span><span></span></div>
+        <div class="row"><span>الإنفاق</span><b class="z">0 جنيه</b></div>
+        <div class="row"><span>محادثات</span><b>12</b></div>
+        <div class="row"><span>كلفة المحادثة</span><b class="z">0 جنيه</b></div>
+        <div class="row" style="border-top:none;padding-top:10px"><span style="color:var(--bad)">Looks free. Becomes the best campaign on the page.</span></div>
+      </div>
+      <div class="box good">
+        <div class="lbl">BOUSLA</div>
+        <div class="row"><span>حملة دهب</span><span></span></div>
+        <div class="row"><span>الإنفاق</span><b class="d">—</b></div>
+        <div class="row"><span>محادثات</span><b>12</b></div>
+        <div class="row"><span>كلفة المحادثة</span><b class="d">—</b></div>
+        <div class="row" style="border-top:none;padding-top:10px"><span style="color:var(--ac)">Says "not known yet", and waits for someone to enter the spend.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>How the numbers get in</h2>
+    <div class="flow">
+      <div class="step"><b>01</b><h4>A row or a message</h4><p>A booking arrives as a row from a sheet, or as a WhatsApp message on the company's number that becomes a row.</p></div>
+      <div class="step"><b>02</b><h4>Into the database</h4><p>It lands in Neon Postgres with the columns kept separate: price, deposit, paid. Ad spend per campaign is recorded the same way.</p></div>
+      <div class="step"><b>03</b><h4>The page builds itself</h4><p>The dashboard is rendered from the database on each request. A new row shows up on the next refresh, and nobody updates the page by hand.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>Why it works for a small company</h2>
+    <div class="grid4">
+      <div class="card"><h3>Live</h3><p>Calculated from the database, not from last month's report.</p></div>
+      <div class="card"><h3>Arabic first</h3><p>The whole interface is right-to-left, in the words the office already uses.</p></div>
+      <div class="card"><h3>Fast and cheap to run</h3><p>A Cloudflare Worker and a Neon database, with no server to rent.</p></div>
+      <div class="card"><h3>Shaped to the company</h3><p>Fields, logo and colours changed to match the business, not the other way round.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>What it costs</h2>
+    <p class="sec-sub">Three levels, because most companies want the middle one. The ranges depend on how much of your data has to be mapped and how much of the layout changes.</p>
+    <table class="price">
+      <thead><tr><th>Level</th><th>What is included</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Basic</td>
+          <td>The dashboard as it is, filled with your own data and published on your domain.<small>Trips, campaigns, headline numbers, latest bookings, Arabic RTL.</small></td>
+          <td>8,000 – 15,000 EGP</td>
+        </tr>
+        <tr>
+          <td>Standard</td>
+          <td>Everything in Basic, plus your fields and branding, a login, and a screen where bookings are entered by hand.<small>This is the one most companies need: it replaces the notebook as well as the report.</small></td>
+          <td>20,000 – 35,000 EGP</td>
+        </tr>
+        <tr>
+          <td>Advanced</td>
+          <td>Everything in Standard, plus a direct connection to Meta and Google Ads and to WhatsApp, reports and export.<small>For a company already spending on several channels at once.</small></td>
+          <td>40,000 – 70,000 EGP</td>
+        </tr>
+        <tr>
+          <td>Monthly, optional</td>
+          <td>Hosting, support, monitoring and small changes, for as long as you want me on it.</td>
+          <td>1,000 – 2,500 EGP / month</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>Half up front, half on delivery.</li>
+      <li>First one or two clients: 30–40% off in exchange for a written testimonial and permission to show the case.</li>
+      <li>Outside Egypt, the same levels run roughly 500 – 5,000 USD, depending on the level.</li>
+      <li>The price is for the result, not the hours: one campaign found spending without producing bookings usually pays for the install.</li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>What it does not do</h2>
+    <p class="sec-sub">Worth knowing before you buy it.</p>
+    <div class="grid2">
+      <div class="card"><h3>It is not accounting software</h3><p>It tracks bookings, what was paid and what is owed. Invoices, tax and a chart of accounts stay with the accountant.</p></div>
+      <div class="card"><h3>Ad numbers are recorded, not magic</h3><p>Spend and conversations per campaign are entered or imported from what the ad platform gives you. Reading Meta and Google directly is part of the Advanced level.</p></div>
+      <div class="card"><h3>One company per install</h3><p>Your own trips, your own customers, your own domain. It is not a multi-tenant platform with logins for many companies.</p></div>
+      <div class="card"><h3>Someone still answers the customer</h3><p>The dashboard shows what happened. It does not replace the person on WhatsApp, and it does not invent numbers to fill a gap.</p></div>
+    </div>
+  </section>
+
+  <section id="ar" class="ar">
+    <h2>الشرح بالعربي</h2>
+    <p class="lead-ar">بوصلة: لوحة تحكم الحجوزات والحملات الإعلانية لشركات الرحلات.</p>
+
+    <h3>المشكلة</h3>
+    <p>أغلب شركات الرحلات بتصرف على الإعلانات وبتستقبل حجوزات من أكتر من مكان، لكن الأرقام متفرقة بين رسايل واتساب وشيتات وتقارير منصات الإعلان. النتيجة إنك مش عارف: الحملة دي جابت حجوزات ولا بس محادثات؟ وكل حجز كلفك كام؟</p>
+
+    <h3>الحل</h3>
+    <p>بوصلة صفحة واحدة بتفتحها من الموبايل أو الكمبيوتر وتشوف فيها وضع شغلك كله لحظة بلحظة:</p>
+    <ul>
+      <li><strong>الرحلات:</strong> كل رحلة بسعر الفرد والعربون وعدد الأيام وسعر اليوم، عشان تقارن بين رحلاتك بسهولة.</li>
+      <li><strong>الحملات الإعلانية:</strong> لكل حملة المصروف، عدد المحادثات، عدد الحجوزات، كلفة المحادثة، كلفة الحجز، ونسبة التحويل. تعرف فوراً أنهي حملة تستاهل تزود ميزانيتها وأنهي لازم توقفها.</li>
+      <li><strong>الأرقام الكبيرة:</strong> ملخص سريع فوق الصفحة بأهم مؤشرات شغلك.</li>
+      <li><strong>آخر الحجوزات:</strong> قائمة بأحدث الحجوزات أول بأول، عشان تتابع الشغل من غير ما تسأل حد.</li>
+    </ul>
+
+    <h3>ليه بوصلة مختلفة</h3>
+    <ul>
+      <li>لحظية: الأرقام بتتحسب من قاعدة البيانات مباشرة، مش من تقرير قديم.</li>
+      <li>عربي بالكامل: الواجهة RTL ومصممة للمستخدم العربي.</li>
+      <li>سريعة جداً: شغالة على Cloudflare Workers، يعني بتفتح في ثواني من أي مكان.</li>
+      <li>بياناتك على قاعدة Neon Postgres، وتتفصّل على شغلك: نغيّر الحقول والشعار والألوان حسب شركتك.</li>
+    </ul>
+
+    <h3>النتيجة</h3>
+    <p>قرارات إعلانية مبنية على أرقام، وتوفير في الصرف على حملات ضعيفة، ووقت أقل في تجميع التقارير.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Want one for your company?</h2>
+    <p>Tell me how many trips you run a month, where your bookings come from now, and how much you spend on ads. I will tell you which level you actually need.</p>
+    <a class="btn p" href="https://wa.me/201207304628?text=Hi%20Eyad%2C%20I%20saw%20Bousla%20on%20your%20site.%20I%20want%20to%20know%20which%20level%20fits%20my%20company." target="_blank" rel="noopener">Message me on WhatsApp</a>
+    <a class="btn s" href="/work/bookline/" style="margin-left:10px">See Bookline, the WhatsApp side</a>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span>© 2026 Eyad Said · Alexandria, Egypt</span>
+  <span>Bousla · بوصلة · product page</span>
+</footer>
+
+<script>
+const TRIPS=[
+ {name:"شرم الشيخ - ٣ أيام",price:2800,dep:400,days:3},
+ {name:"الغردقة - ٤ أيام",price:3200,dep:500,days:4},
+ {name:"دهب - ٣ أيام",price:1900,dep:300,days:3},
+ {name:"الفيوم ووادي الريان - يوم",price:550,dep:150,days:1},
+ {name:"أسوان وأبو سمبل - ٤ أيام",price:5200,dep:800,days:4},
+ {name:"العمرة - ٧ أيام",price:null,dep:1000,days:7}
+];
+const CAMPS=[
+ {name:"حملة الغردقة - نوفمبر",spend:4200,conv:96,book:11},
+ {name:"حملة شرم الشيخ - ديسمبر",spend:3100,conv:74,book:6},
+ {name:"ريتارجت - نوفمبر",spend:900,conv:21,book:2},
+ {name:"حملة دهب - ديسمبر",spend:null,conv:12,book:1}
+];
+const BOOKS=[
+ {trip:"الغردقة - ٤ أيام",pax:2,value:6400,paid:600,phone:"2010****3032",src:"حملة الغردقة - نوفمبر"},
+ {trip:"دهب - ٣ أيام",pax:3,value:5700,paid:900,phone:"2010****4149",src:"حملة دهب - ديسمبر"},
+ {trip:"شرم الشيخ - ٣ أيام",pax:1,value:2800,paid:null,phone:"2010****3213",src:"حملة شرم الشيخ - ديسمبر"},
+ {trip:"أسوان وأبو سمبل - ٤ أيام",pax:2,value:10400,paid:1600,phone:"2010****0731",src:"ريتارجت - نوفمبر"},
+ {trip:"الفيوم ووادي الريان - يوم",pax:2,value:1100,paid:null,phone:"2010****5221",src:"حملة الغردقة - نوفمبر"},
+ {trip:"العمرة - ٧ أيام",pax:2,value:null,paid:2000,phone:"2010****8797",src:"مباشر"}
+];
+const n=v=>v===null||v===undefined?"—":v.toLocaleString("en-US");
+const egp=v=>v===null||v===undefined?"—":v.toLocaleString("en-US")+" جنيه";
+const pct=v=>v===null||v===undefined?"—":(v*100).toFixed(1).replace(".0","")+"%";
+
+const spendKnown=CAMPS.filter(c=>c.spend!==null).reduce((s,c)=>s+c.spend,0);
+const conv=CAMPS.reduce((s,c)=>s+c.conv,0);
+const book=CAMPS.reduce((s,c)=>s+c.book,0);
+const valued=BOOKS.filter(b=>b.value!==null);
+const avg=valued.reduce((s,b)=>s+b.value,0)/valued.length;
+
+document.getElementById("kpis").innerHTML=[
+ ["رحلات معروضة",TRIPS.length,"منها رحلة سعرها مش معروف"],
+ ["محادثات",n(conv),"كل واحد كلّم الشركة"],
+ ["حجوزات",n(book),"من نفس المحادثات"],
+ ["نسبة التحويل",pct(book/conv),"حجوزات ÷ محادثات"],
+ ["كلفة المحادثة",egp(Math.round(spendKnown/conv)),"الإنفاق المعروف ÷ المحادثات"],
+ ["كلفة الحجز",egp(Math.round(spendKnown/book)),"الرقم اللي بيقولك الإعلان مكسب ولا خسران"],
+ ["متوسط قيمة الحجز",egp(Math.round(avg)),"من الحجوزات اللي سعرها معروف"],
+ ["إجمالي الإنفاق",egp(spendKnown),"على ٣ حملات مسجّلة، والرابعة مش مسجّلة"]
+].map(([k,v,s])=>'<div class="kpi"><b>'+k+'</b><strong>'+v+'</strong><small>'+s+'</small></div>').join("");
+
+document.getElementById("camps").innerHTML=CAMPS.map(c=>{
+  const cpc=c.spend===null?null:c.spend/c.conv;
+  const cpb=c.spend===null?null:c.spend/c.book;
+  return '<tr><td>'+c.name+'</td><td>'+(c.spend===null?'<span class="blank">—</span>':n(c.spend))+'</td><td>'+n(c.conv)+'</td><td>'+n(c.book)+'</td><td>'+(cpc===null?'<span class="blank">—</span>':Math.round(cpc).toLocaleString("en-US"))+'</td><td>'+(cpb===null?'<span class="blank">—</span>':Math.round(cpb).toLocaleString("en-US"))+'</td><td>'+pct(c.book/c.conv)+'</td></tr>';
+}).join("");
+
+document.getElementById("trips").innerHTML=TRIPS.map(t=>
+  '<tr><td>'+t.name+'</td><td>'+(t.price===null?'<span class="blank">مش معروف</span>':n(t.price))+'</td><td>'+n(t.dep)+'</td><td>'+t.days+'</td><td>'+(t.price===null?'<span class="blank">—</span>':n(Math.round(t.price/t.days)))+'</td></tr>'
+).join("");
+
+document.getElementById("books").innerHTML=BOOKS.map(b=>
+  '<tr><td>'+b.trip+'</td><td>'+b.pax+'</td><td>'+(b.value===null?'<span class="blank">مش معروف</span>':n(b.value))+'</td><td>'+(b.paid===null?'<span class="muted">مش متسجل</span>':n(b.paid))+'</td><td class="muted">'+b.phone+'</td><td>'+b.src+'</td></tr>'
+).join("");
+</script>
+</body>
+</html>
