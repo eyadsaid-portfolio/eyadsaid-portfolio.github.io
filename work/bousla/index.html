@@ -60,7 +60,7 @@ h3{font-size:20px}
 .app .muted{color:#5d7285}
 .app .blank{color:#b45309;font-weight:600}
 .app .note{margin:12px 20px 0;color:#5d7285;font-size:11.5px;line-height:1.7}
-.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 @media(max-width:860px){.rules{grid-template-columns:1fr 1fr}}
 .rules div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
 .rules b{display:block;font:600 11px 'JetBrains Mono';color:var(--ac);margin-bottom:6px}
@@ -115,6 +115,7 @@ h3{font-size:20px}
 .ar ul{margin:6px 20px 0 0}
 .ar li{padding:3px 0}
 .ar .lead-ar{color:var(--tx);font-size:17px;margin-bottom:18px}
+.layer-label{font:600 11.5px 'JetBrains Mono';color:var(--mut);letter-spacing:.08em;padding:26px 0 0}
 .cta{text-align:center;background:linear-gradient(135deg,#0e1a17,#0e1219);border:1px solid var(--line);border-radius:20px;padding:56px 22px;margin:52px 0}
 .cta h2{margin-bottom:10px}
 .cta p{color:var(--mut);max-width:620px;margin:0 auto 26px}
@@ -133,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
     <div class="tag">PRODUCT · BOOKINGS AND ADS</div>
     <h1>Bousla <span>بوصلة</span><i>.</i></h1>
     <p class="lead">One dashboard for a tour company: every trip with its price and deposit, every ad campaign with its spend and the bookings it brought, and the numbers that say whether your ads are buying customers or only conversations.</p>
-    <p class="sub">Arabic right-to-left, calculated from the database each time the page opens. Built on Cloudflare Workers and Neon Postgres, running today on real trips and real bookings.</p>
+    <p class="sub">Arabic right-to-left, calculated from the database each time the page opens. Built on Cloudflare Workers and Neon Postgres. What is on this page is a working demo on generated numbers; the real build is the one I do with your trips and your bookings.</p>
     <div class="meta">
       <span>Cloudflare Workers</span>
       <span>Neon Postgres</span>
@@ -146,12 +147,43 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
     </div>
   </header>
 
+  <p class="layer-label">الشرح للعميل المصري · IN ENGLISH BELOW</p>
+<section id="ar" class="ar">
+    <h2>الشرح بالعربي</h2>
+    <p class="lead-ar">بوصلة: لوحة تحكم الحجوزات والحملات الإعلانية لشركات الرحلات.</p>
+
+    <h3>المشكلة</h3>
+    <p>أغلب شركات الرحلات بتصرف على الإعلانات وبتستقبل حجوزات من أكتر من مكان، لكن الأرقام متفرقة بين رسايل واتساب وشيتات وتقارير منصات الإعلان. النتيجة إنك مش عارف: الحملة دي جابت حجوزات ولا بس محادثات؟ وكل حجز كلفك كام؟</p>
+
+    <h3>الحل</h3>
+    <p>بوصلة صفحة واحدة بتفتحها من الموبايل أو الكمبيوتر وتشوف فيها وضع شغلك كله لحظة بلحظة:</p>
+    <ul>
+      <li><strong>الرحلات:</strong> كل رحلة بسعر الفرد والعربون وعدد الأيام وسعر اليوم، عشان تقارن بين رحلاتك بسهولة.</li>
+      <li><strong>الحملات الإعلانية:</strong> لكل حملة المصروف، عدد المحادثات، عدد الحجوزات، كلفة المحادثة، كلفة الحجز، ونسبة التحويل. تعرف فوراً أنهي حملة تستاهل تزود ميزانيتها وأنهي لازم توقفها.</li>
+      <li><strong>الأرقام الكبيرة:</strong> ملخص سريع فوق الصفحة بأهم مؤشرات شغلك.</li>
+      <li><strong>آخر الحجوزات:</strong> قائمة بأحدث الحجوزات أول بأول، عشان تتابع الشغل من غير ما تسأل حد.</li>
+    </ul>
+
+    <h3>ليه بوصلة مختلفة</h3>
+    <ul>
+      <li>لحظية: الأرقام بتتحسب من قاعدة البيانات مباشرة، مش من تقرير قديم.</li>
+      <li>عربي بالكامل: الواجهة RTL ومصممة للمستخدم العربي.</li>
+      <li>سريعة جداً: شغالة على Cloudflare Workers، يعني بتفتح في ثواني من أي مكان.</li>
+      <li>بياناتك على قاعدة Neon Postgres، وتتفصّل على شغلك: نغيّر الحقول والشعار والألوان حسب شركتك.</li>
+    </ul>
+
+    <h3>النتيجة</h3>
+    <p>قرارات إعلانية مبنية على أرقام، وتوفير في الصرف على حملات ضعيفة، ووقت أقل في تجميع التقارير.</p>
+  </section>
+
+  <p class="layer-label">THE SCREEN, THE NUMBERS, THE PRICE · IN DETAIL</p>
+
   <section id="demo">
     <div class="demo-head">
       <h2 style="margin:0">The dashboard</h2>
       <span class="sample-note">DEMO DATA · FICTIONAL COMPANY · NOT REAL NUMBERS</span>
     </div>
-    <p class="sec-sub">Same layout as the working product, with a made-up company called نور للسفر and generated numbers: one campaign that works, one that does not, and one whose spend nobody wrote down. Every figure below is calculated from the rows underneath it, so the arithmetic is the real arithmetic. The interface is Arabic because that is how the owner reads it.</p>
+    <p class="sec-sub">Same layout as the build I hand over, with a made-up company called نور للسفر and generated numbers: one campaign that works, one that does not, and one whose spend nobody wrote down. Every figure below is calculated from the rows underneath it, so the arithmetic is the real arithmetic. The interface is Arabic because that is how the owner reads it.</p>
 
     <div class="app">
       <div class="app-top">
@@ -165,7 +197,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
           <thead><tr><th>الحملة</th><th>الإنفاق</th><th>محادثات</th><th>حجوزات</th><th>كلفة المحادثة</th><th>كلفة الحجز</th><th>نسبة التحويل</th></tr></thead>
           <tbody id="camps"></tbody>
         </table>
-        <div class="note">«—» معناها الرقم مش موجود، مش صفر. الحملة اللي صرفها مش مسجّل بتفضل «—» لحد ما حد يدخله، عشان ما تطلعش أرخص حملة وهي أصلاً مش معروفة.</div>
 
         <h4>الرحلات</h4>
         <table>
@@ -185,10 +216,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
     </div>
 
     <div class="rules">
-      <div><b>قاعدة ١</b><span>الفاضي «—» مش صفر. الحملة اللي صرفها مش مسجّل مش بتطلع أرخص حملة.</span></div>
-      <div><b>قاعدة ٢</b><span>كلفة الحجز = إنفاق الحملات ÷ حجوزات الحملات، مش ÷ كل حجوزات الشركة.</span></div>
-      <div><b>قاعدة ٣</b><span>الحجز الملغي بيفضل في القايمة، ومش داخل في الإيراد ولا المقاعد.</span></div>
-      <div><b>قاعدة ٤</b><span>المحصّل من اللي اتدفع فعلاً، والعربون مش إيراد.</span></div>
+      <div><b>قاعدة ١</b><span>كلفة الحجز = إنفاق الحملات ÷ حجوزات الحملات، مش ÷ كل حجوزات الشركة.</span></div>
+      <div><b>قاعدة ٢</b><span>الحجز الملغي بيفضل في القايمة، ومش داخل في الإيراد ولا المقاعد.</span></div>
+      <div><b>قاعدة ٣</b><span>المحصّل من اللي اتدفع فعلاً، والعربون مش إيراد.</span></div>
     </div>
 
     <a class="demo-link" href="https://masar-demo.monerzakareya.workers.dev" target="_blank" rel="noopener">Open the full live demo, built from a real Neon database →</a>
@@ -273,7 +303,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
   <section id="data">
     <h2>How the numbers get in</h2>
     <div class="flow">
-      <div class="step"><b>01</b><h4>A row or a message</h4><p>A booking arrives as a row from a sheet, or as a WhatsApp message on the company's number that becomes a row.</p></div>
+      <div class="step"><b>01</b><h4>From your Excel, and from WhatsApp</h4><p>Your existing bookings come in from the sheet you already keep. New ones arrive as a WhatsApp message on the company's number, read into a row. There is no typing into the dashboard by hand today: a login and a screen to enter a booking or an ad spend are part of the paid setup, quoted before work starts, not something this page includes.</p></div>
       <div class="step"><b>02</b><h4>Into the database</h4><p>It lands in Neon Postgres with the columns kept separate: price, deposit, paid. Ad spend per campaign is recorded the same way.</p></div>
       <div class="step"><b>03</b><h4>The page builds itself</h4><p>The dashboard is rendered from the database on each request. A new row shows up on the next refresh, and nobody updates the page by hand.</p></div>
     </div>
@@ -333,33 +363,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
     </div>
   </section>
 
-  <section id="ar" class="ar">
-    <h2>الشرح بالعربي</h2>
-    <p class="lead-ar">بوصلة: لوحة تحكم الحجوزات والحملات الإعلانية لشركات الرحلات.</p>
-
-    <h3>المشكلة</h3>
-    <p>أغلب شركات الرحلات بتصرف على الإعلانات وبتستقبل حجوزات من أكتر من مكان، لكن الأرقام متفرقة بين رسايل واتساب وشيتات وتقارير منصات الإعلان. النتيجة إنك مش عارف: الحملة دي جابت حجوزات ولا بس محادثات؟ وكل حجز كلفك كام؟</p>
-
-    <h3>الحل</h3>
-    <p>بوصلة صفحة واحدة بتفتحها من الموبايل أو الكمبيوتر وتشوف فيها وضع شغلك كله لحظة بلحظة:</p>
-    <ul>
-      <li><strong>الرحلات:</strong> كل رحلة بسعر الفرد والعربون وعدد الأيام وسعر اليوم، عشان تقارن بين رحلاتك بسهولة.</li>
-      <li><strong>الحملات الإعلانية:</strong> لكل حملة المصروف، عدد المحادثات، عدد الحجوزات، كلفة المحادثة، كلفة الحجز، ونسبة التحويل. تعرف فوراً أنهي حملة تستاهل تزود ميزانيتها وأنهي لازم توقفها.</li>
-      <li><strong>الأرقام الكبيرة:</strong> ملخص سريع فوق الصفحة بأهم مؤشرات شغلك.</li>
-      <li><strong>آخر الحجوزات:</strong> قائمة بأحدث الحجوزات أول بأول، عشان تتابع الشغل من غير ما تسأل حد.</li>
-    </ul>
-
-    <h3>ليه بوصلة مختلفة</h3>
-    <ul>
-      <li>لحظية: الأرقام بتتحسب من قاعدة البيانات مباشرة، مش من تقرير قديم.</li>
-      <li>عربي بالكامل: الواجهة RTL ومصممة للمستخدم العربي.</li>
-      <li>سريعة جداً: شغالة على Cloudflare Workers، يعني بتفتح في ثواني من أي مكان.</li>
-      <li>بياناتك على قاعدة Neon Postgres، وتتفصّل على شغلك: نغيّر الحقول والشعار والألوان حسب شركتك.</li>
-    </ul>
-
-    <h3>النتيجة</h3>
-    <p>قرارات إعلانية مبنية على أرقام، وتوفير في الصرف على حملات ضعيفة، ووقت أقل في تجميع التقارير.</p>
-  </section>
+  
 
   <div class="cta">
     <h2>Want one for your company?</h2>
