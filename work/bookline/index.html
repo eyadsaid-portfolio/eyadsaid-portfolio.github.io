@@ -315,16 +315,22 @@ function findTrip(t){
   for(const tr of TRIPS){ if(t.includes(norm(tr.ar))||t.includes(tr.en.toLowerCase())) return tr; }
   return null;
 }
+const EN={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+function toNum(x){x=String(x).toLowerCase();return EN[x]!==undefined?EN[x]:parseInt(x,10);}
 function findPax(t){
-  let m=t.match(/(\d+)\s*(فرد|افراد|اشخاص|شخص|person|people|pax|persons|seats?|تذاكر)/);
+  let m=t.match(/(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:people|person|persons|pax|seats?|adults?|tickets?)/);
+  if(m) return toNum(m[1]);
+  m=t.match(/(\d+)\s*(فرد|افراد|اشخاص|شخص|كبير|بالغ|تذاكر)/);
   if(m) return parseInt(m[1],10);
-  m=t.match(/(\d+)\s*(كبير|بالغ)/); if(m) return parseInt(m[1],10);
-  for(const w in WORDS){
+  const keys=Object.keys(WORDS).sort((a,b)=>b.length-a.length);
+  for(const w of keys){
     const v=WORDS[w];
     if(v&&t.includes(norm(w))) return v;
   }
-  m=t.match(/(?:for|ل)\s*(\d+)/); if(m) return parseInt(m[1],10);
+  m=t.match(/(?:for|ل)\s*(\d+|one|two|three|four|five|six|seven|eight|nine|ten)/);
+  if(m) return toNum(m[1]);
   if(t.includes("couple")||t.includes("لشخصين")||t.includes("لتنين")) return 2;
+  if(t.includes("لوحدي")||t.includes("لوحدى")||t.includes("just me")) return 1;
   return null;
 }
 function fmt(n){return n.toLocaleString("en-US")}
