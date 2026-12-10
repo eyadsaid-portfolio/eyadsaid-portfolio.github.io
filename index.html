@@ -55,6 +55,9 @@ h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
 .case h3{font-size:24px;margin-bottom:8px}
 .case p{color:var(--mut);font-size:15px}
 .case .t{margin-top:14px;font:400 12px 'JetBrains Mono';color:var(--ac2)}
+.case .pts{margin:12px 0 0;padding-left:18px;color:var(--mut);font-size:14px;line-height:1.55}
+.case .pts li{margin-bottom:6px}
+.case .fine{margin:12px 0 0;color:var(--mut);font-size:13px;line-height:1.5;padding-top:12px;border-top:1px solid var(--line)}
 .about{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;align-items:center}
 .about img{width:100%;border-radius:16px;border:1px solid var(--line);aspect-ratio:1;object-fit:cover}
 .about p{color:var(--mut);margin-bottom:16px}
@@ -146,7 +149,7 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 
 <section id="work"><div class="wrap">
 <h2 class="rv">Selected work</h2>
-<p class="sub rv">Three are real and running: a travel business site, the system that counts its WhatsApp bookings, and the dashboard that keeps its seats and money straight. One is a working product on sample data, not deployed yet. The rest are design samples I built to show range. Each is labelled.</p>
+<p class="sub rv">Three are real and running: a travel business site, the system that counts its WhatsApp bookings, and the dashboard that keeps its seats and money straight. Two are working demos on sample data. The rest are design samples I built to show range. Each is labelled.</p>
 <div class="cases">
 
 <a class="case rv" href="/work/trip-ledger/"><div class="im"><img loading="lazy" src="/img/work-trip-ledger.svg" alt="The Trip Ledger dashboard: bookings, seats, money collected and money still owed above a list of bookings"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Trip Ledger</h3><p>The operator's screen: seats, payments and a booking list that adds up its own money, with an Excel export at the end of the month. Any tour operator, not one business.</p><div class="t">Cloudflare Worker · Neon Postgres · Excel out · Arabic RTL</div></div></a>
@@ -154,6 +157,8 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 <a class="case rv" href="/work/bookline/"><div class="im"><img loading="lazy" src="/img/work-bookline.svg" alt="The Bookline dashboard: bookings, seats sold, revenue, price per seat by trip, campaign conversion and the latest WhatsApp messages"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Bookline</h3><p>WhatsApp booking messages become rows in a dashboard: which trips sell, what a seat earns, and which campaign pays for itself. Running for Haidy Travel, with a live demo on this site.</p><div class="t">WhatsApp Cloud API · Cloudflare Worker · Neon Postgres · Dashboard</div></div></a>
 
 <a class="case rv" href="https://haidytravel.github.io" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="/img/work-haidy-phone.svg" alt="The Haidy Travel site on a phone: the Port Said trip with its price, and a countdown to the next departure"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Haidy Travel</h3><p>Trip booking site for day and overnight trips from Cairo, Alexandria and Mansoura. Trip cards, itineraries, price calculator, and a booking form that prepares the WhatsApp message.</p><div class="t">HTML · CSS · JS · RTL · WhatsApp booking</div></div></a>
+
+<a class="case rv" href="/lamssa/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="/img/work-lamssa.png" alt="The Lamssa booking page in Arabic: the four steps, the day picker and the time slots, with booked slots greyed out"><span class="badge wip">WORKING DEMO</span></div><div class="bd"><h3>Lamssa - Salon Booking System</h3><p>A salon in Alexandria was losing bookings to WhatsApp and double-booking clients. I built a booking system where customers book in 30 seconds with no login, staff share one calendar, and a double-booking is impossible: the demo blocks it in the browser, and the Postgres constraint that enforces it in production ships in schema.sql.</p><ul class="pts"><li>Public booking: service to staff to time, no login, booked slots disappear live</li><li>Admin dashboard: today's bookings, deposits collected vs. remaining, customer notes that follow each client</li><li>WhatsApp confirmations and reminders in Egyptian Arabic, deposits by Vodafone Cash / InstaPay</li></ul><div class="t">HTML · CSS · JavaScript · Supabase (Postgres) · GitHub Pages</div><p class="fine">The demo runs on localStorage; the production Supabase schema is included in schema.sql. Demo business, the salon, staff and customers are fictional seed data; the system is real and you can try to double-book it.</p></div></a>
 
 <a class="case rv" href="/work/mabeet/"><div class="im"><img loading="lazy" src="/img/work-mabeet.png" alt="The Mabeet guest calendar in Arabic: free nights, nights held by another guest, booked nights, the two chosen nights, and the price on every night"><span class="badge wip">WORKING PRODUCT · DEMO DATA</span></div><div class="bd"><h3>Mabeet (مبيت)</h3><p>A booking calendar for one chalet. The guest sees which nights are really free, holds them for 15 minutes and pays by Vodafone Cash; the owner confirms each payment from a dashboard. The same night cannot be booked twice, and that rule lives in the database. Working product on sample data, not deployed yet.</p><div class="t">Python · SQLite · Arabic RTL · 61 automated checks · no dependencies</div></div></a>
 

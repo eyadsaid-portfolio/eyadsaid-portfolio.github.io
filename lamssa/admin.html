@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — صالون لمسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark">ل</span> صالون لمسة</a>
+    <span class="demo-pill">WORKING DEMO · بيانات تجريبية</span>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="book.html">احجزي دلوقتي</a>
+      <a href="my-booking.html">حجزي</a>
+      <a href="admin.html" class="active">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- LOGIN -->
+  <section class="section narrow" id="loginBox">
+    <div class="card">
+      <h1>دخول الأدمن</h1>
+      <p class="muted">حساب تجريبي للعرض — البيانات ظاهرة هنا عشان أي عميل يقدر يجرب اللوحة بنفسه.</p>
+      <div class="notice">اسم المستخدم: <span class="kbd">admin</span><br>كلمة السر: <span class="kbd">lamssa123</span></div>
+      <label for="u">اسم المستخدم</label>
+      <input type="text" id="u" value="admin" dir="ltr" style="text-align:right">
+      <label for="p">كلمة السر</label>
+      <input type="password" id="p" value="lamssa123" dir="ltr" style="text-align:right">
+      <div class="field-err" id="loginErr">البيانات غلط — جرّبي admin / lamssa123</div>
+      <button class="btn btn-plum btn-block" style="margin-top:16px" onclick="doLogin()">دخول ←</button>
+    </div>
+  </section>
+
+  <!-- ADMIN APP -->
+  <section id="app" style="display:none">
+    <div class="section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h1>لوحة تحكم صالون لمسة</h1>
+        <div>
+          <button class="btn btn-ghost btn-sm" onclick="Lamssa.resetDemo(); renderAll(); LamssaUI.toast('تمت إعادة تعيين بيانات العرض.')">↺ إعادة تعيين بيانات العرض</button>
+          <button class="btn btn-ghost btn-sm" onclick="sessionStorage.removeItem('lamssa_admin'); location.reload()">تسجيل خروج</button>
+        </div>
+      </div>
+      <p class="muted small">بيانات تجريبية — الأسماء والأرقام مخترعة للعرض. أي تغيير هنا بيتحفظ في متصفحك بس (localStorage).</p>
+
+      <div class="admin-tabs">
+        <button class="tab on" data-tab="dash" onclick="showTab('dash')">📊 لوحة اليوم</button>
+        <button class="tab" data-tab="cal" onclick="showTab('cal')">🗓️ تقويم الأسبوع</button>
+        <button class="tab" data-tab="bookings" onclick="showTab('bookings')">📋 الحجوزات</button>
+        <button class="tab" data-tab="customers" onclick="showTab('customers')">👩 العملاء</button>
+        <button class="tab" data-tab="settings" onclick="showTab('settings')">⚙️ الخدمات والموظفات</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="tab-dash">
+        <div class="stat-grid" id="stats"></div>
+        <div class="card">
+          <h2>حجوزات النهاردة</h2>
+          <div class="table-wrap"><table id="todayTable"></table></div>
+        </div>
+        <div class="card">
+          <h2>اللي محتاج متابعة دلوقتي</h2>
+          <div id="attention"></div>
+        </div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div id="tab-cal" style="display:none">
+        <div class="card">
+          <h2>تقويم الأسبوع — عمود لكل موظفة</h2>
+          <p class="muted small">أخضر = مؤكد · كهرماني = بانتظار العربون · أحمر = لم تحضر · رمادي = ملغي. اضغطي على أي حجز للتفاصيل.</p>
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="calShift(-7)">← الأسبوع اللي فات</button>
+            <button class="btn btn-ghost btn-sm" onclick="calShift(0)">الأسبوع ده</button>
+            <button class="btn btn-ghost btn-sm" onclick="calShift(7)">الأسبوع الجاي →</button>
+          </div>
+          <div class="cal" id="calendar"></div>
+        </div>
+      </div>
+
+      <!-- BOOKINGS -->
+      <div id="tab-bookings" style="display:none">
+        <div class="card">
+          <h2>كل الحجوزات</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+            <input type="text" id="fSearch" placeholder="ابحثي بالاسم أو رقم الموبايل أو رقم الحجز" style="flex:2;min-width:200px" oninput="renderBookings()">
+            <select id="fStaff" onchange="renderBookings()"><option value="">كل الموظفات</option></select>
+            <select id="fStatus" onchange="renderBookings()">
+              <option value="">كل الحالات</option>
+              <option value="pending_deposit">بانتظار العربون</option>
+              <option value="confirmed">مؤكد</option>
+              <option value="arrived">حضرت</option>
+              <option value="no_show">لم تحضر</option>
+              <option value="cancelled">ملغي</option>
+            </select>
+            <input type="date" id="fDate" onchange="renderBookings()">
+          </div>
+          <div class="table-wrap"><table id="bookingsTable"></table></div>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS -->
+      <div id="tab-customers" style="display:none">
+        <div class="card">
+          <h2>العملاء — الملاحظة بتتبع العميلة</h2>
+          <p class="muted small">دي الميزة اللي الصالونات بتحبها فعلاً: صبغة رقم 6.1، حساسية من الأمونيا — الملاحظة بتظهر كل مرة العميلة تحجز.</p>
+          <div class="table-wrap"><table id="customersTable"></table></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="tab-settings" style="display:none">
+        <div class="card">
+          <h2>الخدمات</h2>
+          <div class="table-wrap"><table id="servicesTable"></table></div>
+          <h3 style="margin-top:18px">إضافة خدمة جديدة</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="nsName" placeholder="اسم الخدمة بالعربي" style="flex:2;min-width:160px">
+            <input type="number" id="nsPrice" placeholder="السعر (جنيه)" style="width:130px">
+            <input type="number" id="nsDur" placeholder="المدة (دقيقة)" style="width:130px">
+            <button class="btn btn-rose btn-sm" onclick="addService()">إضافة</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>الموظفات ومواعيد العمل</h2>
+          <div id="staffSettings"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Booking detail drawer -->
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<footer>
+  <div class="container"><strong>صالون لمسة — سموحة، الإسكندرية</strong><br>
+  <span class="small">بيانات تجريبية للعرض فقط — الأسماء والأرقام مخترعة، ومفيش فلوس حقيقية بتتحرك هنا.</span></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+var calBase = null; // start (Saturday) of the calendar week shown
+
+function doLogin() {
+  var u = document.getElementById('u').value.trim();
+  var p = document.getElementById('p').value;
+  if (u === LAMSSA_SEED.ADMIN.username && p === LAMSSA_SEED.ADMIN.password) {
+    sessionStorage.setItem('lamssa_admin', '1');
+    enterApp();
+  } else {
+    document.getElementById('loginErr').classList.add('show');
+  }
+}
+function enterApp() {
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  var st = Lamssa.load();
+  document.getElementById('fStaff').innerHTML = '<option value="">كل الموظفات</option>' +
+    st.staff.map(function (s) { return '<option value="' + s.id + '">' + LamssaUI.esc(s.name) + '</option>'; }).join('');
+  calBase = new Date();
+  while (calBase.getDay() !== 6) calBase.setDate(calBase.getDate() - 1);
+  renderAll();
+}
+function showTab(name) {
+  document.querySelectorAll('.admin-tabs .tab').forEach(function (t) { t.classList.toggle('on', t.dataset.tab === name); });
+  ['dash', 'cal', 'bookings', 'customers', 'settings'].forEach(function (t) {
+    document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+  });
+  if (name === 'dash') renderDash();
+  if (name === 'cal') renderCalendar();
+  if (name === 'bookings') renderBookings();
+  if (name === 'customers') renderCustomers();
+  if (name === 'settings') renderSettings();
+}
+function renderAll() { renderDash(); renderCalendar(); renderBookings(); renderCustomers(); renderSettings(); }
+
+/* ---------- dashboard ---------- */
+function todayStr() { return Lamssa.dateStr(new Date()); }
+function renderDash() {
+  var st = Lamssa.load();
+  var today = todayStr();
+  var todays = st.bookings.filter(function (b) { return b.date === today && b.status !== 'cancelled'; });
+  var revenue = todays.filter(function (b) { return b.status === 'arrived' || b.status === 'confirmed'; })
+    .reduce(function (s, b) { return s + b.total; }, 0);
+  var depPaid = st.bookings.filter(function (b) { return b.deposit_status === 'paid'; })
+    .reduce(function (s, b) { return s + b.deposit; }, 0);
+  var depDue = st.bookings.filter(function (b) { return Lamssa.isLive(b) && b.deposit_status !== 'paid'; })
+    .reduce(function (s, b) { return s + b.deposit; }, 0);
+  var weekStart = new Date(); weekStart.setDate(weekStart.getDate() - 7);
+  var noShows = st.bookings.filter(function (b) { return b.status === 'no_show' && new Date(b.date + 'T00:00:00') >= weekStart; }).length;
+  var upcoming = st.bookings.filter(function (b) { return Lamssa.isLive(b) && (b.date > today || (b.date === today)); })
+    .sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); })[0];
+  document.getElementById('stats').innerHTML =
+    stat(todays.length, 'حجز النهاردة') + stat(Lamssa.money(revenue), 'إيراد النهاردة المتوقع') +
+    stat(Lamssa.money(depPaid), 'عربون اتجمع') + stat(Lamssa.money(depDue), 'عربون لسه مستني') +
+    stat(noShows, 'لم تحضر (آخر 7 أيام)') +
+    stat(upcoming ? Lamssa.fmtTime12(upcoming.start) + ' · ' + Lamssa.fmtDateAr(upcoming.date) : '—', 'أقرب حجز جاي');
+  document.getElementById('todayTable').innerHTML = tableHead(['الوقت', 'العميلة', 'الخدمة', 'الموظفة', 'الحالة', 'العربون']) +
+    (todays.length ? todays.sort(function (a, b) { return a.start.localeCompare(b.start); }).map(rowHtml).join('') :
+      '<tr><td colspan="6" class="muted">مفيش حجوزات النهاردة — جرّبي تحجزي من <a href="book.html">صفحة الحجز</a>.</td></tr>');
+  var pending = st.bookings.filter(function (b) { return b.status === 'pending_deposit'; });
+  var unpaid = st.bookings.filter(function (b) { return Lamssa.isLive(b) && b.deposit_status === 'unpaid'; });
+  document.getElementById('attention').innerHTML =
+    '<p>⏳ <strong>' + pending.length + '</strong> حجز بانتظار العربون — ابعتي تذكير العربون من تفاصيل الحجز.</p>' +
+    '<p>💰 <strong>' + unpaid.length + '</strong> حجز حي لسه العربون بتاعه موصلش (' + Lamssa.money(depDue) + ').</p>' +
+    '<p>🔴 <strong>' + noShows + '</strong> حالة عدم حضور آخر 7 أيام. ' + LamssaUI.esc(LAMSSA_SEED.SALON.noShowRule) + '</p>';
+}
+function stat(num, lbl) { return '<div class="stat"><div class="num">' + num + '</div><div class="lbl">' + lbl + '</div></div>'; }
+function tableHead(cols) { return '<tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>'; }
+function viewOf(b) { var st = Lamssa.load(); return { service: st.services.find(function (s) { return s.id === b.service_id; }), staff: st.staff.find(function (s) { return s.id === b.staff_id; }), customer: st.customers.find(function (c) { return c.id === b.customer_id; }) }; }
+function rowHtml(b) {
+  var v = viewOf(b);
+  return '<tr class="clickable" onclick="openDrawer(\'' + b.ref + '\')"><td>' + Lamssa.fmtTime12(b.start) + '</td>' +
+    '<td>' + LamssaUI.esc(v.customer.name) + '<br><span class="muted small">' + b.ref + '</span></td>' +
+    '<td>' + LamssaUI.esc(v.service.name_ar) + '</td><td>' + LamssaUI.esc(v.staff.name) + '</td>' +
+    '<td>' + LamssaUI.statusPill(b.status) + '</td><td>' + LamssaUI.depositLabel(b.deposit_status) + '</td></tr>';
+}
+
+/* ---------- calendar ---------- */
+function calShift(days) {
+  if (days === 0) { calBase = new Date(); while (calBase.getDay() !== 6) calBase.setDate(calBase.getDate() - 1); }
+  else calBase.setDate(calBase.getDate() + days);
+  renderCalendar();
+}
+function renderCalendar() {
+  var st = Lamssa.load();
+  var html = '';
+  for (var d = 0; d < 7; d++) {
+    var date = new Date(calBase); date.setDate(date.getDate() + d);
+    var ds = Lamssa.dateStr(date);
+    var closed = date.getDay() === 5;
+    var dayBookings = st.bookings.filter(function (b) { return b.date === ds; })
+      .sort(function (a, b) { return a.start.localeCompare(b.start); });
+    html += '<div class="cal-col"><h4>' + Lamssa.fmtDateAr(ds) + (closed ? ' · مغلق' : '') + '</h4>' +
+      (dayBookings.length ? dayBookings.map(function (b) {
+        var v = viewOf(b);
+        return '<div class="cal-ev ' + b.status + '" onclick="openDrawer(\'' + b.ref + '\')"><strong>' + Lamssa.fmtTime12(b.start) + '</strong> · ' +
+          LamssaUI.esc(v.service.name_ar) + '<br>' + LamssaUI.esc(v.customer.name) + ' — ' + LamssaUI.esc(v.staff.name) + '</div>';
+      }).join('') : '<p class="muted small">مفيش حجوزات</p>') + '</div>';
+  }
+  document.getElementById('calendar').innerHTML = html;
+}
+
+/* ---------- bookings list ---------- */
+function renderBookings() {
+  var st = Lamssa.load();
+  var q = (document.getElementById('fSearch').value || '').trim();
+  var fs = document.getElementById('fStaff').value, fstat = document.getElementById('fStatus').value, fd = document.getElementById('fDate').value;
+  var list = st.bookings.filter(function (b) {
+    var v = viewOf(b);
+    if (fs && b.staff_id !== fs) return false;
+    if (fstat && b.status !== fstat) return false;
+    if (fd && b.date !== fd) return false;
+    if (q) {
+      var hay = (v.customer.name + ' ' + v.customer.phone + ' ' + b.ref).toLowerCase();
+      if (hay.indexOf(q.toLowerCase()) === -1) return false;
+    }
+    return true;
+  }).sort(function (a, b) { return (b.date + b.start).localeCompare(a.date + a.start); });
+  document.getElementById('bookingsTable').innerHTML = tableHead(['التاريخ', 'الوقت', 'العميلة', 'الخدمة', 'الموظفة', 'الحالة', 'العربون', 'الإجمالي']) +
+    (list.length ? list.map(function (b) {
+      var v = viewOf(b);
+      return '<tr class="clickable" onclick="openDrawer(\'' + b.ref + '\')"><td>' + Lamssa.fmtDateAr(b.date) + '</td>' +
+        '<td>' + Lamssa.fmtTime12(b.start) + '</td><td>' + LamssaUI.esc(v.customer.name) + '<br><span class="muted small">' + b.ref + ' · ' + v.customer.phone + '</span></td>' +
+        '<td>' + LamssaUI.esc(v.service.name_ar) + '</td><td>' + LamssaUI.esc(v.staff.name) + '</td>' +
+        '<td>' + LamssaUI.statusPill(b.status) + '</td><td>' + LamssaUI.depositLabel(b.deposit_status) + '</td><td>' + b.total + ' جنيه</td></tr>';
+    }).join('') : '<tr><td colspan="8" class="muted">مفيش نتائج مطابقة.</td></tr>');
+}
+
+/* ---------- customers ---------- */
+function renderCustomers() {
+  var st = Lamssa.load();
+  document.getElementById('customersTable').innerHTML = tableHead(['العميلة', 'الموبايل', 'عدد الزيارات', 'إجمالي الصرف', 'ملاحظات']) +
+    st.customers.map(function (c) {
+      var visits = st.bookings.filter(function (b) { return b.customer_id === c.id && b.status !== 'cancelled'; });
+      var spent = visits.reduce(function (s, b) { return s + b.total; }, 0);
+      return '<tr><td><strong>' + LamssaUI.esc(c.name) + '</strong></td><td dir="ltr">' + c.phone + '</td>' +
+        '<td>' + visits.length + '</td><td>' + Lamssa.money(spent) + '</td>' +
+        '<td><textarea rows="2" style="min-width:200px" onchange="saveNotes(\'' + c.id + '\', this.value)" placeholder="مثال: حساسية من الأمونيا — صبغة رقم 6.1 بس">' + LamssaUI.esc(c.notes || '') + '</textarea></td></tr>';
+    }).join('');
+}
+function saveNotes(id, notes) { Lamssa.adminUpdateNotes(id, notes); LamssaUI.toast('تم حفظ الملاحظة.'); }
+
+/* ---------- settings ---------- */
+function renderSettings() {
+  var st = Lamssa.load();
+  document.getElementById('servicesTable').innerHTML = tableHead(['الخدمة', 'السعر', 'المدة', 'العربون', 'الحالة']) +
+    st.services.map(function (s) {
+      return '<tr><td><strong>' + LamssaUI.esc(s.name_ar) + '</strong><br><span class="muted small">' + LamssaUI.esc(s.name_en) + '</span></td>' +
+        '<td>' + s.price + ' جنيه</td><td>' + s.duration + ' دقيقة</td><td>' + s.deposit + ' جنيه</td>' +
+        '<td><button class="btn btn-ghost btn-sm" onclick="Lamssa.adminToggleService(\'' + s.id + '\'); renderSettings(); renderAll();">' + (s.active ? 'نشطة ✓ — اضغطي للإيقاف' : 'متوقفة — اضغطي للتفعيل') + '</button></td></tr>';
+    }).join('');
+  document.getElementById('staffSettings').innerHTML = st.staff.map(function (m) {
+    return '<div class="card" style="box-shadow:none"><div class="staff-av"><span class="avatar ' + m.avatarClass + '">' + m.initial + '</span>' +
+      '<div><strong>' + LamssaUI.esc(m.name) + '</strong> · ' + LamssaUI.esc(m.role) + '</div></div>' +
+      '<label>مواعيد العمل</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      '<input type="time" value="' + m.start + '" id="st-start-' + m.id + '" style="width:130px">' +
+      '<span>إلى</span><input type="time" value="' + m.end + '" id="st-end-' + m.id + '" style="width:130px">' +
+      '<button class="btn btn-ghost btn-sm" onclick="saveStaffHours(\'' + m.id + '\')">حفظ المواعيد</button></div>' +
+      '<p class="muted small">خدماتها: ' + m.services.map(function (id) { var s = Lamssa.service(id); return s ? LamssaUI.esc(s.name_ar) : ''; }).join('، ') + '</p></div>';
+  }).join('');
+}
+function saveStaffHours(id) {
+  var start = document.getElementById('st-start-' + id).value, end = document.getElementById('st-end-' + id).value;
+  Lamssa.adminUpdateStaff(id, { start: start, end: end });
+  LamssaUI.toast('تم حفظ مواعيد العمل.');
+}
+function addService() {
+  var name = document.getElementById('nsName').value.trim();
+  var price = +document.getElementById('nsPrice').value, dur = +document.getElementById('nsDur').value;
+  if (!name || !price || !dur) { LamssaUI.toast('اكتبي الاسم والسعر والمدة.'); return; }
+  Lamssa.adminAddService({ name_ar: name, name_en: name, price: price, duration: dur });
+  document.getElementById('nsName').value = ''; document.getElementById('nsPrice').value = ''; document.getElementById('nsDur').value = '';
+  renderSettings(); LamssaUI.toast('تمت إضافة الخدمة.');
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(ref) {
+  var v = Lamssa.bookingView(ref); if (!v) return;
+  var b = v.booking;
+  document.getElementById('drawer').innerHTML =
+    '<button class="btn btn-ghost btn-sm" onclick="closeDrawer()">✕ إغلاق</button>' +
+    '<h2 style="margin-top:12px">' + b.ref + ' ' + LamssaUI.statusPill(b.status) + '</h2>' +
+    '<div class="summary">' +
+    '<div class="row"><span>العميلة</span><strong>' + LamssaUI.esc(v.customer.name) + ' · <span dir="ltr">' + v.customer.phone + '</span></strong></div>' +
+    '<div class="row"><span>الخدمة</span><strong>' + LamssaUI.esc(v.service.name_ar) + '</strong></div>' +
+    '<div class="row"><span>الموظفة</span><strong>' + LamssaUI.esc(v.staff.name) + '</strong></div>' +
+    '<div class="row"><span>اليوم</span><strong>' + Lamssa.fmtDateAr(b.date) + '</strong></div>' +
+    '<div class="row"><span>الساعة</span><strong>' + Lamssa.fmtTime12(b.start) + ' – ' + Lamssa.fmtTime12(b.end) + '</strong></div>' +
+    '<div class="row"><span>السعر</span><strong>' + b.total + ' جنيه</strong></div>' +
+    '<div class="row"><span>العربون</span><strong>' + b.deposit + ' جنيه — ' + Lamssa.DEPOSIT_AR[b.deposit_status] + '</strong></div>' +
+    '<div class="row"><span>الباقي</span><strong>' + (b.total - (b.deposit_status === 'paid' ? b.deposit : 0)) + ' جنيه</strong></div></div>' +
+    (v.customer.notes ? '<p class="notice">📝 ملاحظة العميلة: ' + LamssaUI.esc(v.customer.notes) + '</p>' : '') +
+    (b.note ? '<p class="muted small">ملاحظة الحجز: ' + LamssaUI.esc(b.note) + '</p>' : '') +
+    '<h3>إجراءات</h3><div style="display:grid;gap:8px">' +
+    '<button class="btn btn-gold btn-sm" onclick="act(\'' + b.ref + '\',\'deposit\')">✓ تأكيد العربون (فودافون كاش)</button>' +
+    '<button class="btn btn-ghost btn-sm" onclick="act(\'' + b.ref + '\',\'arrived\')">حضرت ✓</button>' +
+    '<button class="btn btn-ghost btn-sm" onclick="act(\'' + b.ref + '\',\'no_show\')">لم تحضر</button>' +
+    '<button class="btn btn-ghost btn-sm" onclick="act(\'' + b.ref + '\',\'cancel\')">إلغاء الحجز</button></div>' +
+    '<h3 style="margin-top:16px">واتساب — رسايل جاهزة من بيانات الحجز</h3><div style="display:grid;gap:8px">' +
+    '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + Lamssa.waDepositConfirmed(b.ref) + '">تأكيد الحجز للعميلة</a>' +
+    '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + Lamssa.waReminder(b.ref) + '">تذكير بالمعاد</a>' +
+    '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + Lamssa.waDepositReminder(b.ref) + '">تذكير بالعربون</a></div>';
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawerBg').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerBg').classList.remove('open');
+}
+function act(ref, kind) {
+  if (kind === 'deposit') { Lamssa.adminConfirmDeposit(ref, 'vodafone_cash'); LamssaUI.toast('تم تأكيد العربون — الحجز بقى مؤكد.'); }
+  if (kind === 'arrived') { Lamssa.adminSetStatus(ref, 'arrived'); LamssaUI.toast('تم تسجيل الحضور.'); }
+  if (kind === 'no_show') { Lamssa.adminSetStatus(ref, 'no_show'); LamssaUI.toast('تم تسجيل عدم الحضور.'); }
+  if (kind === 'cancel') { if (!confirm('إلغاء الحجز ده؟')) return; Lamssa.adminSetStatus(ref, 'cancelled'); LamssaUI.toast('تم إلغاء الحجز — المعاد رجع متاح.'); }
+  closeDrawer(); renderAll();
+}
+
+window.onLamssaStoreChange = function () { renderAll(); };
+if (sessionStorage.getItem('lamssa_admin') === '1') enterApp();
+</script>
+</body>
+</html>

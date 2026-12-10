@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجزي — صالون لمسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark">ل</span> صالون لمسة</a>
+    <span class="demo-pill">WORKING DEMO · بيانات تجريبية</span>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="book.html">احجزي دلوقتي</a>
+      <a href="my-booking.html" class="active">حجزي</a>
+      <a href="admin.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <section class="section">
+    <h1>شوفي حجزك أو ألغيه</h1>
+    <p class="muted">اكتبي رقم الحجز (مثال: LMS-1001) ورقم الموبايل اللي حجزتي بيه. الإلغاء متاح لحد 3 ساعات قبل المعاد — والمعاد بيرجع متاح فوراً.</p>
+
+    <div class="card">
+      <label for="ref">رقم الحجز</label>
+      <input type="text" id="ref" placeholder="LMS-1001" dir="ltr" style="text-align:right">
+      <label for="phone">رقم الموبايل</label>
+      <input type="tel" id="phone" placeholder="01xxxxxxxxx" inputmode="numeric" dir="ltr" style="text-align:right">
+      <div style="margin-top:16px"><button class="btn btn-rose btn-block" onclick="lookup()">عرض الحجز</button></div>
+      <div id="lookupErr" class="field-err"></div>
+    </div>
+
+    <div class="card" id="result" style="display:none">
+      <h2>تفاصيل الحجز</h2>
+      <p><span class="ref" id="rRef"></span> <span id="rStatus"></span></p>
+      <div class="summary" id="rSummary"></div>
+      <p id="rNote" class="muted small"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn-wa" id="rWa" target="_blank" rel="noopener" style="flex:1">أكّدي على واتساب</a>
+        <button class="btn btn-gold" id="rPaid" style="flex:1" onclick="markPaid()">أنا دفعت العربون ✓</button>
+        <button class="btn btn-ghost" id="rCancel" style="flex:1" onclick="cancelMe()">إلغاء الحجز</button>
+      </div>
+      <p class="small muted" id="rCancelNote" style="display:none;margin-top:10px"></p>
+      <a class="btn btn-ghost btn-block" id="rWaCancel" target="_blank" rel="noopener" style="display:none;margin-top:10px">أبلغي الصالون بالإلغاء على واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><strong>صالون لمسة — سموحة، الإسكندرية</strong><br>
+  <span class="small">بيانات تجريبية للعرض فقط — الأسماء والأرقام مخترعة، ومفيش فلوس حقيقية بتتحرك هنا.</span></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+var currentRef = null;
+function lookup() {
+  var ref = document.getElementById('ref').value.trim().toUpperCase();
+  var phone = document.getElementById('phone').value.trim().replace(/[\s-]/g, '');
+  var err = document.getElementById('lookupErr');
+  err.classList.remove('show'); err.textContent = '';
+  var v = Lamssa.bookingView(ref);
+  if (!v) { err.textContent = 'رقم الحجز مش موجود. تأكدي من الرقم (مثال: LMS-1001).'; err.classList.add('show'); return; }
+  if (v.customer.phone !== phone) { err.textContent = 'رقم الموبايل مش مطابق لرقم الحجز.'; err.classList.add('show'); return; }
+  currentRef = ref;
+  var b = v.booking;
+  document.getElementById('rRef').textContent = b.ref;
+  document.getElementById('rStatus').innerHTML = LamssaUI.statusPill(b.status);
+  document.getElementById('rSummary').innerHTML =
+    '<div class="row"><span>الاسم</span><strong>' + LamssaUI.esc(v.customer.name) + '</strong></div>' +
+    '<div class="row"><span>الخدمة</span><strong>' + LamssaUI.esc(v.service.name_ar) + '</strong></div>' +
+    '<div class="row"><span>الموظفة</span><strong>' + LamssaUI.esc(v.staff.name) + '</strong></div>' +
+    '<div class="row"><span>اليوم</span><strong>' + Lamssa.fmtDateAr(b.date) + '</strong></div>' +
+    '<div class="row"><span>الساعة</span><strong>' + Lamssa.fmtTime12(b.start) + ' – ' + Lamssa.fmtTime12(b.end) + '</strong></div>' +
+    '<div class="row"><span>السعر</span><strong>' + b.total + ' جنيه</strong></div>' +
+    '<div class="row"><span>العربون</span><strong>' + b.deposit + ' جنيه — ' + Lamssa.DEPOSIT_AR[b.deposit_status] + '</strong></div>' +
+    '<div class="row"><span>الباقي عند الحضور</span><strong>' + (b.total - (b.deposit_status === 'paid' ? b.deposit : 0)) + ' جنيه</strong></div>';
+  document.getElementById('rNote').textContent = b.note ? 'ملاحظتك: ' + b.note : '';
+  document.getElementById('rWa').href = Lamssa.waConfirmBooking(b.ref);
+  var canCancel = b.status !== 'cancelled' && b.status !== 'arrived' && b.status !== 'no_show';
+  document.getElementById('rCancel').style.display = canCancel ? '' : 'none';
+  document.getElementById('rPaid').style.display = (b.deposit_status === 'unpaid') ? '' : 'none';
+  document.getElementById('rPaid').disabled = false;
+  document.getElementById('rPaid').textContent = 'أنا دفعت العربون ✓';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('rCancelNote').style.display = 'none';
+  document.getElementById('rWaCancel').style.display = 'none';
+}
+function markPaid() {
+  var res = Lamssa.markDepositPaid(currentRef);
+  if (res.ok) { LamssaUI.toast('تم — بانتظار تأكيد العربون من الأدمن.'); lookup(); }
+}
+function cancelMe() {
+  if (!confirm('متأكدة إنك عايزة تلغي الحجز؟ المعاد هيرجع متاح لعميلة تانية.')) return;
+  var phone = document.getElementById('phone').value.trim();
+  var res = Lamssa.cancelBooking(currentRef, phone);
+  var note = document.getElementById('rCancelNote');
+  if (!res.ok) { note.textContent = res.error; note.style.display = 'block'; return; }
+  note.textContent = 'تم إلغاء الحجز، والمعاد رجع متاح فوراً. ' + LAMSSA_SEED.SALON.noShowRule;
+  note.style.display = 'block';
+  document.getElementById('rWaCancel').href = Lamssa.waCancel(currentRef);
+  document.getElementById('rWaCancel').style.display = 'block';
+  document.getElementById('rCancel').style.display = 'none';
+  LamssaUI.toast('تم إلغاء الحجز — المعاد بقى متاح تاني.');
+  lookup();
+}
+(function init() {
+  var q = new URLSearchParams(location.search);
+  if (q.get('ref')) { document.getElementById('ref').value = q.get('ref'); }
+})();
+</script>
+</body>
+</html>

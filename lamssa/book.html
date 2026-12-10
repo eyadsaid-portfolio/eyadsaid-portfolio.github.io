@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احجزي معادك — صالون لمسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mark">ل</span> صالون لمسة</a>
+    <span class="demo-pill">WORKING DEMO · بيانات تجريبية</span>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="book.html" class="active">احجزي دلوقتي</a>
+      <a href="my-booking.html">حجزي</a>
+      <a href="admin.html">لوحة التحكم</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <section class="section">
+    <h1>احجزي معادك</h1>
+    <p class="muted">4 خطوات، 30 ثانية، من غير تسجيل دخول. المعاد المحجوز بيختفي فوراً.</p>
+
+    <div class="steps" id="steps">
+      <div class="step on" data-step="1">1 · الخدمة</div>
+      <div class="step" data-step="2">2 · الموظفة</div>
+      <div class="step" data-step="3">3 · اليوم والمعاد</div>
+      <div class="step" data-step="4">4 · بياناتك</div>
+    </div>
+
+    <div id="error" class="notice" style="display:none;border-color:#e0a3a3;background:var(--red-bg)"></div>
+
+    <!-- STEP 1 : service -->
+    <div id="step1" class="card">
+      <h2>اختاري الخدمة</h2>
+      <div class="grid" id="serviceList"></div>
+    </div>
+
+    <!-- STEP 2 : staff -->
+    <div id="step2" class="card" style="display:none">
+      <h2>اختاري الموظفة</h2>
+      <p class="muted">كل موظفة بتعمل خدمات معينة — اللي مش بتعمل الخدمة دي مش هتظهر.</p>
+      <div class="grid" id="staffList"></div>
+      <button class="btn btn-ghost" onclick="goStep(1)">← رجوع للخدمة</button>
+    </div>
+
+    <!-- STEP 3 : date + time -->
+    <div id="step3" class="card" style="display:none">
+      <h2>اختاري اليوم والمعاد</h2>
+      <p class="muted">الجمعة مغلق. المعاد اللي اتحجز بيبقى رمادي ومش قابل للضغط.</p>
+      <div class="dates" id="dateList"></div>
+      <div class="slots" id="slotList"></div>
+      <p class="muted small" id="slotHint">اختاري يوم الأول.</p>
+      <button class="btn btn-ghost" onclick="goStep(2)">← رجوع للموظفة</button>
+    </div>
+
+    <!-- STEP 4 : details -->
+    <div id="step4" class="card" style="display:none">
+      <h2>بياناتك</h2>
+      <div class="summary" id="bookingSummary"></div>
+      <label for="custName">الاسم</label>
+      <input type="text" id="custName" placeholder="مثال: منى علي" autocomplete="name">
+      <label for="custPhone">رقم الموبايل (11 رقم، يبدأ بـ 01)</label>
+      <input type="tel" id="custPhone" placeholder="01xxxxxxxxx" inputmode="numeric" autocomplete="tel" dir="ltr" style="text-align:right">
+      <div class="field-err" id="phoneErr">رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01.</div>
+      <label for="custNote">ملاحظة (اختياري)</label>
+      <textarea id="custNote" rows="2" placeholder="مثال: عندي حساسية من صبغة معينة"></textarea>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn-rose" style="flex:1" onclick="confirmBooking()">تأكيد الحجز ←</button>
+        <button class="btn btn-ghost" onclick="goStep(3)">← رجوع</button>
+      </div>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div id="done" class="card" style="display:none">
+      <h2>🎉 حجزك اتأكد!</h2>
+      <p class="muted">رقم حجزك — احتفظي بيه، هتحتاجيه عشان تشوفي حجزك أو تلغيه.</p>
+      <p style="text-align:center"><span class="ref" id="doneRef"></span></p>
+      <div class="summary" id="doneSummary"></div>
+      <h3 style="margin-top:16px">ادفعي العربون عشان نثبّت المعاد</h3>
+      <p>فودافون كاش (تجريبي): <strong dir="ltr">0100 000 0000</strong><br>
+      إنستاباي (تجريبي): <strong dir="ltr">lamssa-demo@instapay</strong><br>
+      <span class="muted small">أرقام تجريبية للعرض فقط — مفيش فلوس حقيقية بتتحرك هنا.</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-wa" id="waConfirm" target="_blank" rel="noopener" style="flex:1">أكّدي على واتساب</a>
+        <button class="btn btn-gold" id="paidBtn" style="flex:1" onclick="markPaid()">أنا دفعت العربون ✓</button>
+      </div>
+      <p class="small muted" id="paidNote" style="display:none;margin-top:10px">تمام! حجزك بقى «بانتظار تأكيد العربون» — الأدمن هيأكده، وهتقدري تشوفي الحالة من <a href="my-booking.html">صفحة حجزي</a>.</p>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="my-booking.html" style="flex:1">شوفي حجزك</a>
+        <a class="btn btn-ghost" href="book.html" style="flex:1">حجز جديد</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><strong>صالون لمسة — سموحة، الإسكندرية</strong><br>
+  <span class="small">بيانات تجريبية للعرض فقط — الأسماء والأرقام مخترعة، ومفيش فلوس حقيقية بتتحرك هنا.</span></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+var sel = { serviceId: null, staffId: null, date: null, start: null };
+var lastBookingRef = null;
+
+function showErr(msg) {
+  var e = document.getElementById('error');
+  if (!msg) { e.style.display = 'none'; e.textContent = ''; return; }
+  e.textContent = msg; e.style.display = 'block';
+  e.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function setSteps(n) {
+  document.querySelectorAll('#steps .step').forEach(function (el) {
+    var s = +el.dataset.step;
+    el.classList.toggle('on', s === n);
+    el.classList.toggle('done', s < n);
+  });
+}
+function goStep(n) {
+  ['step1', 'step2', 'step3', 'step4', 'done'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
+  document.getElementById('step' + n).style.display = 'block';
+  setSteps(n); showErr(null);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderServices() {
+  var st = Lamssa.load();
+  document.getElementById('serviceList').innerHTML = st.services.filter(function (s) { return s.active; }).map(function (s) {
+    return '<button class="pick' + (sel.serviceId === s.id ? ' selected' : '') + '" onclick="pickService(\'' + s.id + '\')">' +
+      '<div style="display:flex;justify-content:space-between;gap:10px"><span class="name">' + LamssaUI.esc(s.name_ar) + '</span>' +
+      '<span class="price">' + s.price + ' جنيه</span></div>' +
+      '<div class="dur">' + LamssaUI.esc(s.name_en) + ' · ' + s.duration + ' دقيقة · عربون ' + s.deposit + ' جنيه</div></button>';
+  }).join('');
+}
+function pickService(id) { sel.serviceId = id; sel.staffId = null; sel.date = null; sel.start = null; renderServices(); renderStaff(); goStep(2); }
+
+function renderStaff() {
+  var members = Lamssa.staffForService(sel.serviceId);
+  var html = '<button class="pick' + (sel.staffId === 'any' ? ' selected' : '') + '" onclick="pickStaff(\'any\')">' +
+    '<div class="name">✨ أي حد متاح</div><div class="dur">النظام يختار أول موظفة فاضية في المعاد اللي تختاريه</div></button>';
+  html += members.map(function (m) {
+    return '<button class="pick' + (sel.staffId === m.id ? ' selected' : '') + '" onclick="pickStaff(\'' + m.id + '\')">' +
+      '<div class="staff-av"><span class="avatar ' + m.avatarClass + '">' + m.initial + '</span><div>' +
+      '<div class="name">' + LamssaUI.esc(m.name) + '</div><div class="dur">' + LamssaUI.esc(m.role) + ' · ' +
+      Lamssa.fmtTime12(m.start) + ' – ' + Lamssa.fmtTime12(m.end) + '</div></div></div></button>';
+  }).join('');
+  document.getElementById('staffList').innerHTML = html;
+}
+function pickStaff(id) { sel.staffId = id; sel.date = null; sel.start = null; renderStaff(); renderDates(); goStep(3); }
+
+function renderDates() {
+  var days = Lamssa.bookableDates(14);
+  document.getElementById('dateList').innerHTML = days.map(function (d) {
+    var dt = new Date(d.date + 'T00:00:00');
+    var dow = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'][dt.getDay()];
+    return '<button class="date-chip' + (sel.date === d.date ? ' selected' : '') + (d.closed ? ' closed' : '') + '"' +
+      (d.closed ? ' disabled title="مغلق يوم الجمعة"' : ' onclick="pickDate(\'' + d.date + '\')"') + '>' +
+      '<div class="dow">' + dow + '</div><div class="dnum">' + dt.getDate() + '</div>' +
+      '<div class="dow">' + (d.closed ? 'مغلق' : ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][dt.getMonth()]) + '</div></button>';
+  }).join('');
+  renderSlots();
+}
+function pickDate(date) { sel.date = date; sel.start = null; renderDates(); }
+function renderSlots() {
+  var box = document.getElementById('slotList'), hint = document.getElementById('slotHint');
+  if (!sel.date) { box.innerHTML = ''; hint.textContent = 'اختاري يوم الأول.'; return; }
+  var st = Lamssa.load();
+  var svc = Lamssa.service(sel.serviceId);
+  var members = sel.staffId === 'any' ? Lamssa.staffForService(sel.serviceId)
+    : [Lamssa.staff(sel.staffId)].filter(Boolean);
+  var hintTxt = '';
+  var html = '';
+  // Build the full day grid from the earliest start to latest end, 30-min steps.
+  var dayStart = Math.min.apply(null, members.map(function (m) { return Lamssa.toMinutes(m.start); }));
+  var dayEnd = Math.max.apply(null, members.map(function (m) { return Lamssa.toMinutes(m.end); }));
+  var anyFree = false;
+  for (var t = dayStart; t + svc.duration <= dayEnd; t += 30) {
+    var hhmm = ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
+    var free = Lamssa.getSlots(sel.serviceId, sel.staffId, sel.date).indexOf(hhmm) !== -1;
+    if (free) anyFree = true;
+    html += '<button class="slot' + (sel.start === hhmm ? ' selected' : '') + '"' + (free ? ' onclick="pickSlot(\'' + hhmm + '\')"' : ' disabled') + '>' + Lamssa.fmtTime12(hhmm) + '</button>';
+  }
+  box.innerHTML = html;
+  hint.textContent = anyFree ? 'المعاد الرمادي اتحجز خلاص. اختاري معاد متاح.' : 'مفيش مواعيد متاحة في اليوم ده — جرّبي يوم تاني.';
+}
+function pickSlot(t) { sel.start = t; renderSlots(); renderSummary(); goStep(4); }
+
+function renderSummary() {
+  var svc = Lamssa.service(sel.serviceId);
+  var staffName = sel.staffId === 'any' ? 'أي حد متاح' : (Lamssa.staff(sel.staffId) || {}).name;
+  document.getElementById('bookingSummary').innerHTML =
+    '<div class="row"><span>الخدمة</span><strong>' + LamssaUI.esc(svc.name_ar) + ' · ' + svc.duration + ' دقيقة</strong></div>' +
+    '<div class="row"><span>الموظفة</span><strong>' + LamssaUI.esc(staffName) + '</strong></div>' +
+    '<div class="row"><span>اليوم</span><strong>' + Lamssa.fmtDateAr(sel.date) + '</strong></div>' +
+    '<div class="row"><span>الساعة</span><strong>' + Lamssa.fmtTime12(sel.start) + '</strong></div>' +
+    '<div class="row"><span>السعر</span><strong>' + svc.price + ' جنيه</strong></div>' +
+    '<div class="row"><span>العربون (50%)</span><strong>' + svc.deposit + ' جنيه</strong></div>' +
+    '<div class="row"><span>الباقي عند الحضور</span><strong>' + (svc.price - svc.deposit) + ' جنيه</strong></div>';
+}
+
+function confirmBooking() {
+  var name = document.getElementById('custName').value.trim();
+  var phone = document.getElementById('custPhone').value.trim();
+  var note = document.getElementById('custNote').value.trim();
+  var phoneInput = document.getElementById('custPhone');
+  var phoneErr = document.getElementById('phoneErr');
+  if (!Lamssa.validEgyptPhone(phone)) { phoneInput.classList.add('invalid'); phoneErr.classList.add('show'); return; }
+  phoneInput.classList.remove('invalid'); phoneErr.classList.remove('show');
+  // Fresh guard: re-check availability at submit time (stale-tab protection).
+  var res = Lamssa.createBooking({ serviceId: sel.serviceId, staffId: sel.staffId, date: sel.date, start: sel.start, name: name, phone: phone, note: note });
+  if (!res.ok) {
+    var msg = res.error;
+    if (res.nearest) msg += ' أقرب معاد متاح مع نفس الموظفة النهاردة: ' + Lamssa.fmtTime12(res.nearest) + '.';
+    showErr(msg);
+    if (res.nearest) { sel.start = res.nearest; renderSlots(); }
+    return;
+  }
+  lastBookingRef = res.booking.ref;
+  var v = Lamssa.bookingView(res.booking.ref);
+  document.getElementById('doneRef').textContent = res.booking.ref;
+  document.getElementById('doneSummary').innerHTML =
+    '<div class="row"><span>الخدمة</span><strong>' + LamssaUI.esc(v.service.name_ar) + '</strong></div>' +
+    '<div class="row"><span>الموظفة</span><strong>' + LamssaUI.esc(v.staff.name) + '</strong></div>' +
+    '<div class="row"><span>اليوم</span><strong>' + Lamssa.fmtDateAr(v.booking.date) + '</strong></div>' +
+    '<div class="row"><span>الساعة</span><strong>' + Lamssa.fmtTime12(v.booking.start) + ' – ' + Lamssa.fmtTime12(v.booking.end) + '</strong></div>' +
+    '<div class="row"><span>السعر</span><strong>' + v.booking.total + ' جنيه</strong></div>' +
+    '<div class="row"><span>العربون</span><strong>' + v.booking.deposit + ' جنيه — ' + Lamssa.DEPOSIT_AR[v.booking.deposit_status] + '</strong></div>' +
+    '<div class="row"><span>الباقي عند الحضور</span><strong>' + (v.booking.total - v.booking.deposit) + ' جنيه</strong></div>';
+  document.getElementById('waConfirm').href = Lamssa.waConfirmBooking(res.booking.ref);
+  document.getElementById('step4').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  setSteps(4);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  LamssaUI.toast('تم الحجز! رقم حجزك ' + res.booking.ref);
+}
+function markPaid() {
+  if (!lastBookingRef) return;
+  var res = Lamssa.markDepositPaid(lastBookingRef);
+  if (res.ok) {
+    document.getElementById('paidBtn').disabled = true;
+    document.getElementById('paidBtn').textContent = 'تم الإبلاغ عن الدفع ✓';
+    document.getElementById('paidNote').style.display = 'block';
+    LamssaUI.toast('تم — حجزك بقى بانتظار تأكيد العربون من الأدمن.');
+  }
+}
+
+// Cross-tab: if a slot is taken in another tab, refresh this tab's slots.
+window.onLamssaStoreChange = function () { if (sel.date) renderSlots(); };
+
+// Preselect service from ?service=…
+(function init() {
+  var q = new URLSearchParams(location.search);
+  var pre = q.get('service');
+  if (pre && Lamssa.service(pre)) { sel.serviceId = pre; renderServices(); renderStaff(); goStep(2); }
+  else { renderServices(); setSteps(1); }
+})();
+</script>
+</body>
+</html>
