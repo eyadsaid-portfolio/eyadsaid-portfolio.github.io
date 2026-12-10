@@ -49,7 +49,8 @@ h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
 .case:hover img{transform:scale(1.06)}
 .case .badge{position:absolute;top:14px;left:14px;font:600 11px 'JetBrains Mono';padding:5px 10px;border-radius:99px;background:rgba(7,9,13,.85);color:var(--ac);border:1px solid var(--line)}
 .case .badge.s{color:var(--ac2)}
-.case .sample{position:absolute;top:14px;left:14px;font:500 11px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:rgba(7,9,13,.72);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+.case .badge.wip{color:var(--warn);border-color:rgba(255,180,84,.35)}
+.sample{position:absolute;top:14px;left:14px;font:500 11px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:rgba(7,9,13,.72);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
 .case .bd{padding:22px 24px 26px}
 .case h3{font-size:24px;margin-bottom:8px}
 .case p{color:var(--mut);font-size:15px}
@@ -145,7 +146,7 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 
 <section id="work"><div class="wrap">
 <h2 class="rv">Selected work</h2>
-<p class="sub rv">Three are real and running: a travel business site, the system that counts its WhatsApp bookings, and the dashboard that keeps its seats and money straight. The rest are design samples I built to show range. Each is labelled.</p>
+<p class="sub rv">Three are real and running: a travel business site, the system that counts its WhatsApp bookings, and the dashboard that keeps its seats and money straight. One is a working product on sample data, not deployed yet. The rest are design samples I built to show range. Each is labelled.</p>
 <div class="cases">
 
 <a class="case rv" href="/work/trip-ledger/"><div class="im"><img loading="lazy" src="/img/work-trip-ledger.svg" alt="The Trip Ledger dashboard: bookings, seats, money collected and money still owed above a list of bookings"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Trip Ledger</h3><p>The operator's screen: seats, payments and a booking list that adds up its own money, with an Excel export at the end of the month. Any tour operator, not one business.</p><div class="t">Cloudflare Worker · Neon Postgres · Excel out · Arabic RTL</div></div></a>
@@ -153,6 +154,8 @@ footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-s
 <a class="case rv" href="/work/bookline/"><div class="im"><img loading="lazy" src="/img/work-bookline.svg" alt="The Bookline dashboard: bookings, seats sold, revenue, price per seat by trip, campaign conversion and the latest WhatsApp messages"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Bookline</h3><p>WhatsApp booking messages become rows in a dashboard: which trips sell, what a seat earns, and which campaign pays for itself. Running for Haidy Travel, with a live demo on this site.</p><div class="t">WhatsApp Cloud API · Cloudflare Worker · Neon Postgres · Dashboard</div></div></a>
 
 <a class="case rv" href="https://haidytravel.github.io" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="/img/work-haidy-phone.svg" alt="The Haidy Travel site on a phone: the Port Said trip with its price, and a countdown to the next departure"><span class="badge">REAL PROJECT</span></div><div class="bd"><h3>Haidy Travel</h3><p>Trip booking site for day and overnight trips from Cairo, Alexandria and Mansoura. Trip cards, itineraries, price calculator, and a booking form that prepares the WhatsApp message.</p><div class="t">HTML · CSS · JS · RTL · WhatsApp booking</div></div></a>
+
+<a class="case rv" href="/work/mabeet/"><div class="im"><img loading="lazy" src="/img/work-mabeet.png" alt="The Mabeet guest calendar in Arabic: free nights, nights held by another guest, booked nights, the two chosen nights, and the price on every night"><span class="badge wip">WORKING PRODUCT · DEMO DATA</span></div><div class="bd"><h3>Mabeet (مبيت)</h3><p>A booking calendar for one chalet. The guest sees which nights are really free, holds them for 15 minutes and pays by Vodafone Cash; the owner confirms each payment from a dashboard. The same night cannot be booked twice, and that rule lives in the database. Working product on sample data, not deployed yet.</p><div class="t">Python · SQLite · Arabic RTL · 61 automated checks · no dependencies</div></div></a>
 
 <a class="case rv" href="/work/darb-shipping/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&fit=crop&w=900&q=70" alt="Container ship loaded by cranes at a port"><span class="sample">Sample</span></div><div class="bd"><h3>Al Darb Al Sarie (shipping)</h3><p>Arabic one-page sample for a freight and storage company: route table, services and a quote request form. Fictional company, built to show the Arabic layout.</p><div class="t">HTML · CSS · JS · Arabic RTL · Quote form</div></div></a>
 
